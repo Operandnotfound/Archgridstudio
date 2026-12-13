@@ -29,7 +29,7 @@ npm run dev            # http://localhost:4321
 | `npm run build:prod` | Build that **fails** until every placeholder is resolved, then assembles `deploy/` |
 | `npm run verify` | PHP lint · source lint · typecheck · unit tests · HTML audit · axe audit |
 | `npm test` | Unit tests (matcher, KB integrity, 122 phrasing variants) |
-| `npm run test:e2e` | Playwright, desktop + mobile, 114 tests |
+| `npm run test:e2e` | Playwright, desktop + mobile, 114 tests (build first; needs Chromium) |
 | `npm run test:php` | PHP validation contract (runs on any PHP 8.2 host) |
 | `npm run audit` | Lighthouse over the built site, mobile + desktop, writes `.audit/` |
 | `npm run a11y` | axe-core over every built page |

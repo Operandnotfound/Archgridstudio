@@ -2,6 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * E2E runs against the static build (`dist/`), served by `astro preview`.
+ * Build first (`npm run build:preview`), then `npx playwright install chromium && npm run test:e2e`.
  * The PHP API is not part of the static preview, so tests that submit the
  * enquiry form intercept `/api/enquiry.php` and assert the client contract;
  * the server side is covered by `tests/php/` against a real PHP host.
