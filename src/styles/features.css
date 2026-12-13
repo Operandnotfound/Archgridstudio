@@ -431,6 +431,64 @@ html[data-motion='reduced'] .hand-cursor { display: none !important; }
   font-size: var(--f--1);
 }
 
+/* ---- Client preview badge (GitHub Pages build only) ---------------------- */
+.preview-badge {
+  position: fixed;
+  left: var(--s-4);
+  bottom: var(--s-4);
+  z-index: calc(var(--z-chat) - 1);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 260px;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid rgb(217 180 95 / 0.45);
+  border-left-width: 3px;
+  border-radius: var(--r-sm);
+  background: rgb(11 11 12 / 0.92);
+  color: var(--c-text-muted);
+  font-size: var(--f--1);
+  line-height: 1.35;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+}
+.preview-badge strong {
+  font-family: var(--font-vintage);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+  font-size: var(--f--1);
+}
+.preview-badge__close {
+  position: absolute;
+  top: 4px; right: 6px;
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--c-text-faint);
+  cursor: pointer;
+  font-size: var(--f--1);
+}
+.preview-badge__close:hover { color: var(--c-warm-white); }
+html[data-preview='true'] .preview-badge[hidden] { display: none; }
+@media (max-width: 900px) { .preview-badge { display: none; } }
+
+.form-topic-note--preview { border-left-color: var(--c-stone); background: rgb(189 178 160 / 0.1); }
+
+.preview-success {
+  margin-top: var(--s-5);
+  padding: var(--s-6);
+  border: 1px solid rgb(217 180 95 / 0.4);
+  border-radius: var(--r-md);
+  background: rgb(185 142 62 / 0.08);
+}
+.preview-success__summary {
+  margin-block: var(--s-3) var(--s-3);
+  font-family: var(--font-display);
+  font-size: var(--f-3);
+  color: var(--c-warm-white);
+}
+.preview-success p:last-child { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+
 /* ---- Chatbot ------------------------------------------------------------- */
 .chat-launcher {
   position: fixed;

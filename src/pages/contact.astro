@@ -126,7 +126,27 @@ const nowMs = Date.now();
           Fields marked <span style="color:var(--c-gold-light)">*</span> are required.
         </p>
 
+        {import.meta.env.PREVIEW === '1' && (
+          <p class="form-topic-note form-topic-note--preview" role="note">
+            This is a client preview. The form validates exactly as the live one
+            does, then shows what a submission would look like — nothing is sent
+            and no data is stored.
+          </p>
+        )}
         <p class="form-topic-note" data-topic-note hidden></p>
+
+        <div class="preview-success" data-preview-success hidden tabindex="-1" role="status">
+          <p class="eyebrow">Demonstration only</p>
+          <p class="preview-success__summary" data-preview-summary></p>
+          <p class="text-muted">
+            On the live site this step saves the enquiry, emails the studio and sends
+            you an acknowledgement. Nothing has been sent from this preview.
+          </p>
+          <p>
+            <a class="btn btn--ghost btn--sm" href="/thank-you/">See the thank-you page</a>
+            <a class="btn btn--ghost btn--sm" href="/">Back to the homepage</a>
+          </p>
+        </div>
         <div class="form-status form-status--error" data-form-error hidden role="alert"></div>
 
         <form

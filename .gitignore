@@ -27,3 +27,6 @@ Thumbs.db
 # downloadable review artefacts (generated, not source)
 archgridstudio-client-preview.zip
 *.zip
+
+# GitHub Pages preview output (built by npm run build:pages, published by CI)
+preview-pages/

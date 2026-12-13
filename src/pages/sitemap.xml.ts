@@ -5,6 +5,12 @@ import { canonical } from '../lib/seo';
 import { services } from '../data/services';
 
 export const GET: APIRoute = async () => {
+  if (import.meta.env.PREVIEW === '1') {
+    return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n', {
+      headers: { 'Content-Type': 'application/xml; charset=utf-8', 'X-Robots-Tag': 'noindex' },
+    });
+  }
+
   const offered = new Set(offeredServices().map((s) => s.slug));
 
   const staticPaths: Array<[string, number, string, string]> = [

@@ -92,7 +92,30 @@ function applyTopic(form: HTMLFormElement): void {
   }
 }
 
+
+/**
+ * Preview only: nothing is sent anywhere. The visitor sees exactly what a real
+ * submission looks like, and the panel says plainly that this is a demonstration.
+ */
+function showPreviewConfirmation(form: HTMLFormElement): void {
+  const panel = form.parentElement?.querySelector<HTMLElement>('[data-preview-success]');
+  if (!panel) return;
+  const summary = panel.querySelector<HTMLElement>('[data-preview-summary]');
+  const name = form.querySelector<HTMLInputElement>('[name="name"]')?.value.trim() ?? '';
+  const type = form.querySelector<HTMLInputElement>('input[name="project_type"]:checked')?.value ?? '';
+  if (summary) {
+    summary.textContent = [name ? `Thank you, ${name}.` : 'Thank you.', type ? `Your ${type} project would now be with the studio.` : 'Your enquiry would now be with the studio.'].join(' ');
+  }
+  form.hidden = true;
+  panel.hidden = false;
+  panel.focus?.();
+  panel.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
 export function initEnquiryForm(): void {
+  // The GitHub Pages client preview has no PHP, so the form validates and then
+  // shows a demonstration confirmation instead of pretending to deliver.
+  const preview = document.documentElement.dataset.preview === 'true';
   document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach((form) => {
     applyTopic(form);
     const status = form.parentElement?.querySelector<HTMLElement>('[data-form-error]') ?? null;
@@ -243,6 +266,12 @@ export function initEnquiryForm(): void {
           if (index >= 0 && index !== current) gotoStep(index);
         }
         focusProblem(problem);
+        return;
+      }
+
+      if (preview) {
+        event.preventDefault();
+        showPreviewConfirmation(form);
         return;
       }
 

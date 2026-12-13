@@ -59,7 +59,21 @@ function initStickyCta(): void {
   update();
 }
 
+
+/** Client preview: the badge is dismissible and the choice lasts the session. */
+function initPreviewBadge(): void {
+  const badge = document.querySelector<HTMLElement>('.preview-badge');
+  if (!badge) return;
+  const close = badge.querySelector<HTMLButtonElement>('[data-preview-dismiss]');
+  if (sessionStorage.getItem('archgrid:preview-badge') === 'hidden') badge.hidden = true;
+  close?.addEventListener('click', () => {
+    badge.hidden = true;
+    sessionStorage.setItem('archgrid:preview-badge', 'hidden');
+  });
+}
+
 const run = (): void => {
+  initPreviewBadge();
   initHeader();
   initConsent();
   initReveals();

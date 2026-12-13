@@ -296,3 +296,21 @@ live in `private/` — so a rollback never loses enquiries.
 | Assets 404 after upload | Hidden files skipped | Re-upload with “show hidden files” enabled |
 | Site shows `__CONFIRM_*__` | Preview bundle published | Rebuild with `npm run build:prod` after filling config |
 | Cron never runs | Wrong PHP path | Copy the exact command hPanel offers in the Cron UI |
+
+
+---
+
+## 10. Optional: the GitHub Pages client preview
+
+This is not the production deployment — it is a shareable, static copy for review.
+
+1. Confirm `npm run build:pages` succeeds locally (`preview-pages/` is produced and
+   validated).
+2. Repository → **Settings → Pages → Source: GitHub Actions**.
+3. Push to `main` (or run the “Client preview (GitHub Pages)” workflow manually).
+4. The URL is `https://<owner>.github.io/Archgridstudio/`.
+
+What differs from production: noindex everywhere, empty sitemap, disallow-all
+robots.txt, demonstration-only enquiry form, preview badge. No database, SMTP, cron or
+PHP is involved. Never treat the preview URL as the live site, and never point the
+canonical domain at it.

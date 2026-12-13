@@ -118,6 +118,39 @@ version.
 
 ---
 
+## Shareable client preview (GitHub Pages)
+
+A second, static build exists for showing the site to a client without handing over
+hosting or a database. It is the same 33 pages and the same interactions — spiral,
+gallery, Zero-G, assistant — with three deliberate differences:
+
+| On the preview | Why |
+| --- | --- |
+| Every page is `noindex, nofollow`, and `robots.txt` disallows everything | The preview must never compete with the live domain or be found in search |
+| The enquiry form validates and then shows a demonstration confirmation | Pages has no PHP, so nothing is sent; the panel says so plainly |
+| A dismissible "Client preview" badge sits bottom-left on desktop | So a client never mistakes the concept visuals for delivered work |
+
+```bash
+npm run build:pages     # PREVIEW=1 astro build + rewrite for the project path
+npm run preview:pages   # serve it at http://localhost:4322/Archgridstudio/
+```
+
+`scripts/build-pages-preview.mjs` rewrites every root-absolute URL to
+`/Archgridstudio/`, points canonical/OG/JSON-LD URLs at the Pages host, adds
+`.nojekyll`, and then **validates the result**: every internal link, image, font,
+script and CSS `url()` must resolve inside the output tree, or the script exits 1.
+`scripts/check-spec.mjs` refuses to grade a preview build, because its noindex and
+empty sitemap are correct there and wrong for production.
+
+Publishing is handled by `.github/workflows/pages.yml` on every push to `main` or to
+the working branch. It needs **one** action from the repository owner, which a token
+cannot do: **Settings → Pages → Build and deployment → Source: GitHub Actions**. After
+that the site appears at `https://<owner>.github.io/Archgridstudio/`.
+
+Note: GitHub only publishes Pages from a **private** repository on a paid plan. If the
+setting is refused, either make the repository public (it contains no secrets — only
+`php/private/.env.example`) or upgrade the account.
+
 ## Deployment in one paragraph
 
 Run `npm run build:prod`, then upload `deploy/public_html/*` to `public_html/` and

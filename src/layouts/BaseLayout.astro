@@ -52,18 +52,22 @@ const img = absImage(image);
 // the confirmation of it) already owns the page.
 const showStickyCta = path !== '/contact/' && path !== '/thank-you/';
 const preload = preloadImage ? absImage(preloadImage) : null;
+// Client preview (GitHub Pages). No PHP is reachable there, so the build marks
+// the document, suppresses indexing and shows a badge; the form demonstrates a
+// submission instead of posting one.
+const preview = import.meta.env.PREVIEW === '1';
 ---
 
 <!doctype html>
-<html lang="en-IN" data-tier="2" class="no-js">
+<html lang="en-IN" data-tier="2" class="no-js" data-preview={preview ? 'true' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-    {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    {(noindex || preview) && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && !preview && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
 
     <meta name="theme-color" content="#0B0B0C" />
     <meta name="color-scheme" content="dark" />
@@ -104,6 +108,13 @@ const preload = preloadImage ? absImage(preloadImage) : null;
   </head>
   <body class={bodyClass || undefined} data-hero={heroImage ? 'true' : undefined}>
     <a class="skip-link" href="#main">Skip to main content</a>
+    {preview && (
+      <aside class="preview-badge" aria-label="Preview notice">
+        <strong>Client preview</strong>
+        <span>Illustrative concept visuals · enquiries are not delivered</span>
+        <button type="button" class="preview-badge__close" data-preview-dismiss aria-label="Hide preview notice">✕</button>
+      </aside>
+    )}
     <canvas id="webgl-stage" aria-hidden="true" tabindex="-1"></canvas>
     <div class="gold-wipe" aria-hidden="true"></div>
 

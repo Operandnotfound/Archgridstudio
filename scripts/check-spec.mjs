@@ -48,6 +48,19 @@ if (!existsSync(dist)) {
   console.error('dist/ not found — run the build first.');
   process.exit(1);
 }
+
+/*
+ * The GitHub Pages preview is deliberately noindex, with an empty sitemap and a
+ * disallow-all robots.txt. Those are correct there and wrong here, so refuse to
+ * grade that artefact instead of reporting false failures.
+ */
+if (readFileSync(join(dist, 'index.html'), 'utf8').includes('data-preview="true"')) {
+  console.error(
+    'dist/ is the Pages preview build (noindex, demo form, empty sitemap).\n' +
+      'Run a normal build first:  npx astro build  (or npm run build:preview)',
+  );
+  process.exit(1);
+}
 walk(dist);
 
 const parseCache = new Map();
