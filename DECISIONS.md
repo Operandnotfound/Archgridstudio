@@ -384,3 +384,38 @@ Actions**. GitHub only publishes Pages from private repositories on a paid plan;
 setting is refused, the repository must be made public (it holds no secrets — only
 `php/private/.env.example`) or the account upgraded. Recorded here so the constraint is
 not rediscovered later.
+
+## D40. Baseline lock, contract and snapshot (R0)
+The refinement programme changes code the client has already accepted, so the
+accepted behaviour is pinned before anything is touched: tag `baseline-v1` on
+the branch head, a copy of the production build in `.baseline/dist-v1/`
+(git-ignored), and two zero-dependency scripts.
+
+`scripts/baseline-contract.mjs` is the gate: 21 checks over all 33 pages, exit 1
+on any new failure, wired into `npm run verify` and `npm run build:pages` so a
+regression blocks deployment. Three choices inside it are deliberate:
+
+1. **Two defects are tracked, not fixed.** The contract found that `404.html`
+   canonicalises to `/404/` and that gallery captions are injected by JS, so the
+   served HTML carries the "Illustrative concept visual" label only in an
+   `aria-label`. Both are real, both are registered as D-09 and D-10 for R1.
+   Rather than weaken the checks or silently fix them during a lock phase, they
+   are listed in `KNOWN_BASELINE` with a defect id; a failure that is not listed
+   still fails the gate.
+2. **Canonicals are rule-based per mode.** Production must equal
+   `https://archgridstudio.com` + the route. The preview is served from
+   `/Archgridstudio/` and may canonicalise there (D39), so the preview rule
+   requires one consistent origin and a path that ends with the route. This is
+   a definition, not a relaxation: the path is still asserted.
+3. **The base path is a parameter**, never a constant in the site: `--base
+   /Archgridstudio` proves C13, that no internal URL escapes the sub-path.
+
+`scripts/baseline-snapshot.mjs` records size instead of judging it, writing
+`baseline-metrics.json` (per-page HTML/image/JS/CSS bytes, every emitted bundle
+with its gzip size and group). Budgets are printed and flagged, never enforced
+here, because the contract is the gate and two tools that fail the build for
+different reasons is how gates get disabled.
+
+Browser measurements are outside this environment's reach (no Chromium, no
+egress to `github.io`), so every report labels them `NOT RUN` with the exact
+command the owner should run.
