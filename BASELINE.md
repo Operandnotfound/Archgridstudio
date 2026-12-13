@@ -99,7 +99,7 @@ Append one row per phase. Never rewrite earlier rows.
 
 | Phase | Commit | Concern | Contract at hand-off | Rollback |
 | --- | --- | --- | --- | --- |
-| R0 | (this commit) | baseline lock: tag, contract, snapshot, gate wiring | 19/21 clean, 2 tracked, 0 failing | `git revert <sha>` |
+| R0 | `a9bdd22` | baseline lock: tag, contract, snapshot, gate wiring | 19/21 clean, 2 tracked, 0 failing | `git revert a9bdd22` |
 
 ## Reproduce the lock
 
