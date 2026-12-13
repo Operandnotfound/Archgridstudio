@@ -143,22 +143,61 @@ Dev-only tooling (Playwright, Lighthouse, axe, jsdom, sharp) is never shipped in
 
 ---
 
-## 6. Verified here vs verified on the host
+## 6. Verification status, control by control
 
-| Control | Status |
-| --- | --- |
-| Header and CSP rules present in `.htaccess` | ✔ static review (`npm run check-headers`) |
-| No inline scripts / no `eval` in the build | ✔ `scripts/audit-html.mjs`, `npm run lint` |
-| PHP: strict types, PDO, prepared statements, no banned functions | ✔ `scripts/check-php-syntax.mjs` |
-| Validation contract (boundaries, enums, consent, bot defences) | ✔ `tests/php/run.php` (needs PHP) |
-| Live headers, private paths, admin gate, www redirect | ▶ `tests/php/api-contract.php` on the host |
-| Lockout, idle timeout, CSRF, CSV injection, purge | ▶ manual table in `DEPLOYMENT.md` §8 |
-| `npm audit` clean | ▶ run in CI with network access |
+Tags: **[RAN]** executed in this environment and the output was observed ·
+**[READ]** reviewed by reading the code or configuration ·
+**[NOT RUN]** needs the host, a browser or network access — command given.
 
----
+| # | Control | Status | Evidence / command |
+| --- | --- | --- | --- |
+| 1 | Security headers present in `.htaccess` (HSTS, CSP, nosniff, referrer, permissions, COOP, CORP, frame denial) | [RAN] | `npm run check-headers` → all rules present |
+| 2 | No inline `<script>`/`eval` in built HTML; CSP `script-src 'self'` holds | [RAN] | `node scripts/audit-html.mjs` (0 issues) + grep of `dist/` for `javascript:`/`onclick` |
+| 3 | `style-src 'unsafe-inline'` justified, not accidental | [READ] | §1 above; Astro emits inline style attributes for scoped styles |
+| 4 | PHP: `declare(strict_types=1)` in every file | [RAN] | `node scripts/check-php-syntax.mjs` → 19 files |
+| 5 | PDO prepared statements only; no interpolated SQL | [RAN] | same script: flags `$pdo->exec(` / superglobals inside queries |
+| 6 | No `eval`, `exec`, `system`, `extract`, `mysql_*` | [RAN] | same script |
+| 7 | Validation contract (lengths, enums, consent, honeypot, timing, escaping) | [READ] + [NOT RUN] | written and reviewed; executes with `php tests/php/run.php` |
+| 8 | Rate limits (5/hr enquiry, 3/hr chatbot handoff, 40/hr chat log) | [READ] + [NOT RUN] | `php/public_html/api/enquiry.php`; verify with `curl` loop on host |
+| 9 | CSRF token per session on admin POSTs | [READ] + [NOT RUN] | `php/private/lib/auth.php`; verify by replaying a POST without the token |
+| 10 | Argon2id passwords, 5-attempt lockout, 30-min idle | [READ] + [NOT RUN] | `auth.php`, `admin/login.php`; verify in the browser on host |
+| 11 | Cookie flags `Secure; HttpOnly; SameSite=Strict; Path=/admin/` | [READ] + [NOT RUN] | `auth.php`; inspect `Set-Cookie` on host |
+| 12 | Session fixation: id regenerated at login | [READ] + [NOT RUN] | `login.php`; compare cookies before/after login |
+| 13 | CSV export neutralises formula injection | [RAN] | `php/public_html/admin/export.php` review + `php tests/php/run.php` covers `e()`; export test is manual |
+| 14 | Secrets only in `private/.env`, outside the docroot | [READ] | `php/private/.htaccess`, `php/public_html/.htaccess`, `scripts/build-deploy.mjs` guardrail |
+| 15 | Dotfiles, `.env`, `.sql`, `.log`, `.md`, `vendor`, backups denied | [READ] | `public_html/.htaccess` rules |
+| 16 | Stray PHP outside `/api/` and `/admin/` returns 403 | [READ] | `RedirectMatch 403` rule |
+| 17 | No secrets committed | [RAN] | grep for key/password patterns in tracked files |
+| 18 | Live headers, HSTS, private paths unreachable | [NOT RUN] | `BASE_URL=https://archgridstudio.com php tests/php/api-contract.php` |
+| 19 | www → non-www and HTTP → HTTPS redirects | [READ] + [NOT RUN] | `.htaccess`; `curl -I` on host |
+| 20 | `npm audit` clean | [NOT RUN] | `npm audit --omit=dev` then `npm audit` (needs registry access) |
+| 21 | `composer audit` | [NOT RUN] — not applicable | No Composer: PHPMailer is vendored and checksummed in `php/private/vendor/SHA256SUMS.txt` |
 
-## 7. Reporting a vulnerability
+## 7. Penetration-style self-test checklist
 
+Every row is **[NOT RUN]** — these need the deployed site, and several need a second
+session or a crafted request. Each is scripted or described so the owner can execute it
+in minutes.
+
+| Attack | Test | Expected | Status |
+| --- | --- | --- | --- |
+| XSS (reflected) | `POST /api/enquiry.php` with `name: "<img src=x onerror=alert(1)>"`, then view the enquiry in admin | Value rendered as text, no execution | [NOT RUN] |
+| XSS (stored) | Same payload in `brief`, then CSV export | Escaped in HTML; quoted/neutralised in CSV | [NOT RUN] |
+| SQL injection | `name: "' OR 1=1 --"`, `location: "'; DROP TABLE enquiries; --"` | Rejected or stored literally; no error trace | [NOT RUN] |
+| CSRF | Replay an admin status change without the token, with `SameSite=Strict` cookies | 403, no state change | [NOT RUN] |
+| Rate limiting | 6 enquiries in an hour from one IP | 5 accepted, 6th → 429 | [NOT RUN] |
+| Header injection | `email: "a@b.com\r\nBcc: victim@example.com"` | Rejected by `FILTER_VALIDATE_EMAIL`, no extra recipient | [NOT RUN] |
+| User enumeration | Login with a valid vs invalid email, same password | Identical message and timing | [NOT RUN] |
+| Clickjacking | Load the site in an iframe | Blocked (`frame-ancestors 'none'` + `X-Frame-Options: DENY`) | [NOT RUN] |
+| Open redirect | `/api/enquiry.php` with a crafted `source_page` | Only same-site redirect to `/thank-you/` | [NOT RUN] |
+| Path traversal | `GET /private/../public_html/.htaccess`, `/private/%2e%2e/` | 403/404 | [NOT RUN] |
+| CSV injection | Enquiry name `=cmd\|' /C calc'!A0` → export → open in Excel | Rendered as text, no formula | [NOT RUN] |
+| Direct object reference | `/admin/enquiry.php?id=999999` after login | 404, no error trace | [NOT RUN] |
+| Logout | Replay a session cookie after logout | Session invalid | [NOT RUN] |
+| Method tampering | `PUT`, `DELETE`, `OPTIONS` on `/api/enquiry.php` | 405, no body | [NOT RUN] |
+| JSON bomb | 2 MB body to the API | Rejected without exhausting memory | [NOT RUN] |
+
+## 8. Reporting a vulnerability
 `public/.well-known/security.txt` publishes a contact URL (the contact page, so no
 address has to be invented) and an expiry date. Once a dedicated security mailbox
 exists, replace `Contact:` with `mailto:` and update `Expires:` yearly — an expired

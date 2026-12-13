@@ -22,6 +22,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = join(root, 'public/images/source');
 const outDir = join(root, 'public/images/generated');
 
+/**
+ * Descriptive, stable filenames in the URL — the deck's own naming example
+ * (archgrid-studio-modular-kitchen-concept) rather than a bare key.
+ */
+const fileBase = (name) => `archgrid-studio-${name}-concept`;
+
 const WIDTHS = [320, 480, 768];
 const EXPECTED = [
   'living-room',
@@ -104,15 +110,19 @@ async function main() {
 
     const sources = {};
     for (const width of effective) {
-      const base = join(outDir, `${name}-${width}`);
+      const base = join(outDir, `${fileBase(name)}-${width}`);
       await sharp(source).resize({ width, withoutEnlargement: false, kernel: 'lanczos3' }).avif({ quality: 58, effort: 5 }).toFile(`${base}.avif`);
       await sharp(source).resize({ width, withoutEnlargement: false }).webp({ quality: 78, effort: 5 }).toFile(`${base}.webp`);
       await sharp(source).resize({ width, withoutEnlargement: false }).jpeg({ quality: 80, mozjpeg: true }).toFile(`${base}.jpg`);
-      sources[width] = { avif: `/images/generated/${name}-${width}.avif`, webp: `/images/generated/${name}-${width}.webp`, jpg: `/images/generated/${name}-${width}.jpg` };
+      sources[width] = {
+        avif: `/images/generated/${fileBase(name)}-${width}.avif`,
+        webp: `/images/generated/${fileBase(name)}-${width}.webp`,
+        jpg: `/images/generated/${fileBase(name)}-${width}.jpg`,
+      };
     }
 
     const lqip = await sharp(source).resize({ width: 24 }).blur(1.2).webp({ quality: 40 }).toBuffer();
-    const texture = await sharp(source).resize({ width: 1024, height: 1024, fit: 'cover' }).webp({ quality: 74 }).toFile(join(outDir, `${name}-texture.webp`));
+    const texture = await sharp(source).resize({ width: 1024, height: 1024, fit: 'cover' }).webp({ quality: 74 }).toFile(join(outDir, `${fileBase(name)}-texture.webp`));
 
     manifest[name] = {
       alt: ALT[name] ?? name,
@@ -121,7 +131,7 @@ async function main() {
       widths: effective,
       sources,
       lqip: `data:image/webp;base64,${lqip.toString('base64')}`,
-      texture: `/images/generated/${name}-texture.webp`,
+      texture: `/images/generated/${fileBase(name)}-texture.webp`,
       textureBytes: texture.size,
       lowResolution: nativeWidth < 1200,
     };

@@ -51,9 +51,9 @@ const cssGz = css.reduce((n, f) => n + f.gz, 0);
 
 // Hero image: the preloaded hero variant.
 const heroCandidates = [
-  join(dist, 'images/generated/living-room-768.avif'),
-  join(dist, 'images/generated/living-room-768.webp'),
-  join(dist, 'images/generated/living-room-768.jpg'),
+  join(dist, 'images/generated/archgrid-studio-living-room-concept-768.avif'),
+  join(dist, 'images/generated/archgrid-studio-living-room-concept-768.webp'),
+  join(dist, 'images/generated/archgrid-studio-living-room-concept-768.jpg'),
 ];
 const heroSizes = heroCandidates.filter((p) => existsSync(p)).map((p) => ({ path: p, size: statSync(p).size }));
 const hero = heroSizes.sort((a, b) => b.size - a.size)[0] ?? { path: '(none)', size: 0 };

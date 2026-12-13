@@ -51,6 +51,7 @@ export async function initSpiral(): Promise<void> {
   const stage = root.querySelector<HTMLElement>('[data-spiral-stage]');
   const progressBar = root.querySelector<HTMLElement>('[data-spiral-progress]');
   const counter = root.querySelector<HTMLElement>('[data-spiral-counter]');
+  const ring = root.querySelector<HTMLElement>('[data-spiral-ring]');
   const prevBtn = root.querySelector<HTMLButtonElement>('[data-spiral-prev]');
   const nextBtn = root.querySelector<HTMLButtonElement>('[data-spiral-next]');
   const total = stations.length;
@@ -74,8 +75,14 @@ export async function initSpiral(): Promise<void> {
         station.style.setProperty('--sy', `${p.y.toFixed(1)}px`);
       }
     });
-    if (progressBar) progressBar.style.setProperty('--p', `${((active + 1) / total) * 100}%`);
-    if (counter) counter.textContent = `${String(active + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    const fraction = (active + 1) / total;
+    if (progressBar) {
+      progressBar.style.setProperty('--p', `${fraction * 100}%`);
+      progressBar.setAttribute('aria-valuenow', String(active + 1));
+      progressBar.setAttribute('aria-valuetext', `Station ${active + 1} of ${total}`);
+    }
+    if (ring) ring.style.setProperty('--ring', String(fraction));
+    if (counter) counter.textContent = `Station ${active + 1} of ${total}`;
     root.dataset.index = String(active);
   };
 

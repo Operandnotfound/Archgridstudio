@@ -206,3 +206,86 @@ in the footer, the consent banner and the sitemap, and it is unambiguous in sear
 results. Canonical, breadcrumbs and internal links all use the same path — no alias is
 offered, since a duplicate route would need its own canonical and redirect chain for no
 benefit.
+
+## D28. Image files renamed; manifest keys deliberately kept
+
+The file on disk is now `archgrid-studio-living-room-concept-768.avif` — self-describing
+when it is seen out of context (a saved file, a CDN log, a client's download). The JSON
+manifest keeps the bare key `living-room`, because the key is a *content* identifier and
+appears in `alt`, captions and the content schema; renaming it would have churned every
+call site for no reader benefit. `src/lib/images.ts` is the single resolver
+(`imageUrl`, `textureUrl`, `largestWidth`) and throws on an unknown key, so a typo fails
+the build rather than emitting a broken `src`. `scripts/check-budgets.mjs` names the hero
+file explicitly to keep the budget honest.
+
+## D29. The sticky enquiry bar is a mobile-only second chance, not a second CTA
+
+It exists because the brief asked for a thumb-zone action, and it is deliberately
+constrained: shown only ≤ 900 px wide, only after 520 px of scroll (so it never covers the
+hero CTA), removed entirely on `/contact/` and `/thank-you/` (where it would be noise or
+absurd), hidden while the consent banner or the assistant panel is open (so it can never
+stack on another floating layer), and hidden again near the page end where the closing CTA
+already sits. It is a plain `<a>` to `/contact/`, so it works with JavaScript disabled —
+in which case it simply never appears. No new copy, no new promise.
+
+## D30. The step form's no-JS contract is the source of truth
+
+Three `<fieldset data-form-step>` elements are always in the HTML. JavaScript adds the
+stepper by setting `form.dataset.stepper='true'`, which is what CSS keys on to hide
+non-current steps. Without JavaScript nothing hides, the progress line stays hidden, and
+the form posts all fields natively to `/api/enquiry.php` — one POST, server-side
+validation, no loss. This ordering matters: the enhancement is additive, so a broken
+script degrades to a longer form rather than a form that cannot be submitted. The same
+rule protects the server-error path: when the API returns field errors the script jumps
+to the step that owns the first failing field instead of leaving the visitor on step 3
+with no visible explanation.
+
+## D31. Service clusters group the page, they do not gate the service list
+
+`clusters` in `src/data/services.ts` gives each service one `cluster`, and every surface
+that lists services derives its order from that array — `/services/`, the spiral, the form
+picker. A cluster with no offered service disappears entirely rather than rendering an
+empty heading, and `offered: false` still removes the service itself. So the grouping can
+never resurrect a service the owner has switched off, and it can never leave a ghost
+header behind.
+
+## D32. Duplicate paragraphs are a build failure, with named exceptions
+
+`scripts/check-duplicates.mjs` fails when a paragraph over 140 characters appears on two
+pages. Exemptions are explicit, never silent: `ALLOWED` holds shared sentences that must
+repeat (the delivery-model neutrality line), and meta descriptions/standfirsts/card
+excerpts are excluded by value and by class, because a summary legitimately appears once
+on a listing and once on the page it summarises. It runs after both builds and inside
+`npm run verify`. Current result: 194 distinct paragraphs across 33 pages, zero repeats.
+
+## D33. Two documentation sets, two jobs
+
+`CONTENT_SOURCES.md` answers “where did these words come from” for every page, splitting
+deck-derived fact from general guidance. `UX_LAWS.md` answers “why is it shaped like
+this” with the file and selector to check for each law. Neither repeats the other, and
+neither repeats `CONTENT_INVENTORY.md` (what exists) or `CONTENT_TODO.md` (what is
+missing). Splitting them keeps each short enough to be read at the point of use.
+
+## D34. Verification claims carry a tag, or they carry no number
+
+`AUDIT.md` and `SECURITY.md` now tag every claim **[RAN]**, **[READ]** or
+**NOT MEASURED - run: `<command>`**. Where this environment had no browser, PHP runtime or
+network, the document says so and gives the command and the pass threshold instead of an
+estimated figure. Lighthouse, Playwright, the PHP validation suite, the live HTTP contract
+and the enquiry pipeline all sit in that bucket; they are on the go-live checklist, and the
+host-run results replace the placeholder rows. An audit that cannot be reproduced is not
+an audit.
+
+## D35. The hand cursor has five states, and each one means something
+
+The cursor is original SVG, drawn beside the native pointer and never instead of it, so
+nothing depends on it. Its states are semantic rather than decorative: `point` on links and
+buttons, `grab`/`grabbing` on the gallery (driven by the gallery's own `data-dragging`
+flag), `push` over the Zero-G area, `write` over any text field — where the hand tips into a
+writing grip and a gold quill nib with an ink flourish appears — and `wave` over the
+assistant launcher, with two gold greeting arcs. The shapes are pure CSS transforms and
+keyframes on an inner `<svg>`, so the outer element keeps its lag-follow transform; every
+animation is disabled under reduced motion and the reduce-effects toggle, which leaves the
+static shape intact and therefore still informative. If the cursor fails to load, nothing
+is lost: the native pointer is still there and every state has a text or visual equivalent
+elsewhere on the page.

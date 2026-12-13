@@ -126,6 +126,33 @@ test.describe('design gallery', () => {
   });
 });
 
+test.describe('sticky enquiry bar', () => {
+  test('appears in the thumb zone on mobile only, and never on the form page', async ({ page }) => {
+    await seed(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/about/');
+    const bar = page.locator('[data-sticky-cta]');
+    await expect(bar).toBeHidden();
+    await page.mouse.wheel(0, 900);
+    await expect(bar).toBeVisible();
+    await expect(bar).toHaveAttribute('href', '/contact/');
+    // The assistant launcher must stay clickable alongside it.
+    await expect(page.locator('[data-chat-launcher]')).toBeVisible();
+
+    await page.goto('/contact/');
+    await page.mouse.wheel(0, 900);
+    await expect(page.locator('[data-sticky-cta]')).toHaveCount(0);
+  });
+
+  test('is absent on desktop', async ({ page }) => {
+    await seed(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/about/');
+    await page.mouse.wheel(0, 900);
+    await expect(page.locator('[data-sticky-cta]')).toBeHidden();
+  });
+});
+
 test.describe('error and utility routes', () => {
   test('404 page is branded and links home', async ({ page }) => {
     const response = await page.goto('/this-page-does-not-exist/');

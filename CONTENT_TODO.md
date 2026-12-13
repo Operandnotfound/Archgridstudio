@@ -84,7 +84,8 @@ name, run `npm run optimize-images`, and update `imageAlt` where it is used in
 
 ## 4. Real project case studies (portfolio)
 
-`src/content/projects/` is intentionally empty, and `/projects/` shows a labelled
+`src/content/projects/` contains only `_template.md` (inert: `permissions: false`,
+`verified: false`, and filtered out of every listing by id). `/projects/` shows a labelled
 concept gallery instead. To publish real work:
 
 1. Add `src/content/projects/<slug>.md` with `verified: true`, `permissions: true`,
@@ -142,3 +143,27 @@ articles.
 - [ ] Legal pages reviewed (`LEGAL_REVIEW.md`) and `policyVersion` bumped if changed.
 - [ ] Social URLs either real or left unverified.
 - [ ] Any remaining concept visual is still labelled “Illustrative concept visual”.
+- [ ] `npm run verify` passes end to end, including the duplicate-paragraph check.
+- [ ] Host-run suites recorded in `AUDIT.md` §2 (Lighthouse, Playwright, PHP, live HTTP).
+
+---
+
+## 9. What to review in this revision (v2)
+
+The second pass implemented nine UX laws and restructured the parts of the site the owner
+will actually touch. These are the things worth a look before sign-off — none of them
+introduce a business fact, so none of them block the placeholder gate.
+
+| Area | What changed | Where to look |
+| --- | --- | --- |
+| Services grouping | The ten services are now shown in three clusters — **Spaces**, **Finishes and joinery**, **Envelope and systems** | `/services/`, the Action Spiral labels on `/`, and the service picker on `/contact/` |
+| Enquiry form | Three steps (About you / The project / Brief and timing) instead of one long page | `/contact/` — try it on a phone, and once with JavaScript disabled |
+| Mobile enquiry bar | A thumb-zone “Discuss your project” bar appears after scrolling, on mobile only | `/about/` on a phone |
+| Spiral progress | A ring plus “Station n of 10” so the sequence has a visible end | `/` |
+| Thank-you page | A gold-leaf bloom marks the end of the journey | `/thank-you/` (submit a test enquiry, or visit it directly) |
+| Image files | Renamed to `archgrid-studio-<subject>-concept-<width>.<ext>` so a downloaded file explains itself | `public/images/generated/` |
+| Docs | `UX_LAWS.md`, `CONTENT_SOURCES.md`, `THIRD_PARTY.md` added; `AUDIT.md` and `SECURITY.md` retagged | Repository root |
+
+If a cluster name does not match how you describe your own work, change the `name` in
+`clusters` (`src/data/services.ts`) — every surface follows it automatically. Likewise, the
+form's three step titles live in one place in `src/pages/contact.astro`.

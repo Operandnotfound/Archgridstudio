@@ -2,12 +2,21 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Figure from '../../components/Figure.astro';
-import { services } from '../../data/services';
+import { services, clusters } from '../../data/services';
 import { offeredServices, site } from '../../config/site.config';
 import { graph, organizationSchema, websiteSchema, breadcrumbSchema, faqSchema, canonical } from '../../lib/seo';
 
 const offeredSlugs = new Set(offeredServices().map((s) => s.slug));
 const list = services.filter((s) => offeredSlugs.has(s.slug));
+// Grouped per Miller's law: three labelled clusters, never a wall of ten.
+const grouped = clusters
+  .map((cluster) => ({
+    ...cluster,
+    items: cluster.slugs
+      .map((slug) => list.find((service) => service.slug === slug))
+      .filter((service): service is (typeof services)[number] => Boolean(service)),
+  }))
+  .filter((cluster) => cluster.items.length > 0);
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services/' },
@@ -82,23 +91,33 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="section section--tight" aria-label="Service list">
+  <section class="section section--tight" aria-labelledby="service-list">
     <div class="container container--wide">
-      <div class="grid grid--2">
-        {list.map((service) => (
-          <article class="card reveal" style="padding:0; overflow:hidden; gap:0">
-            <a href={`/services/${service.slug}/`} style="display:block; text-decoration:none; color:inherit">
-              <Figure name={service.image.split('/').pop()!} ratio="16-9" sizes="(max-width:900px) 92vw, 44vw" />
-              <div style="padding:clamp(var(--s-5),2.4vw,var(--s-7)); display:grid; gap:var(--s-3)">
-                <span class="card__index">{service.number}</span>
-                <h2 style="font-size:var(--f-3); margin:0">{service.title}</h2>
-                <p class="card__body" style="margin:0">{service.summary}</p>
-                <span class="card__more">Explore service →</span>
-              </div>
-            </a>
-          </article>
-        ))}
-      </div>
+      <h2 id="service-list" class="visually-hidden">Service list</h2>
+      {grouped.map((cluster) => (
+        <div class="cluster" data-cluster={cluster.id}>
+          <div class="cluster__head">
+            <h3 class="cluster__title">{cluster.label}</h3>
+            <p class="cluster__blurb">{cluster.blurb}</p>
+            <span class="cluster__count">{cluster.items.length} {cluster.items.length === 1 ? 'service' : 'services'}</span>
+          </div>
+          <div class="grid grid--2">
+            {cluster.items.map((service) => (
+              <article class="card reveal" style="padding:0; overflow:hidden; gap:0">
+                <a href={`/services/${service.slug}/`} style="display:block; text-decoration:none; color:inherit">
+                  <Figure name={service.image.split('/').pop()!} ratio="16-9" sizes="(max-width:900px) 92vw, 44vw" />
+                  <div style="padding:clamp(var(--s-5),2.4vw,var(--s-7)); display:grid; gap:var(--s-3)">
+                    <span class="card__index">{service.number}</span>
+                    <h4 style="font-size:var(--f-3); margin:0">{service.title}</h4>
+                    <p class="card__body" style="margin:0">{service.summary}</p>
+                    <span class="card__more">Explore service →</span>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 

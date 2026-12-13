@@ -30,6 +30,50 @@ export interface Service {
   articles: string[];
 }
 
+/**
+ * Miller's law grouping: ten services are never shown as an undifferentiated
+ * wall. The same three clusters are used on the hub, in the Action Spiral, and
+ * in the enquiry form's service picker.
+ */
+export interface ServiceCluster {
+  id: 'spaces' | 'finishes' | 'envelope';
+  label: string;
+  blurb: string;
+  slugs: string[];
+}
+
+export const clusters: ServiceCluster[] = [
+  {
+    id: 'spaces',
+    label: 'Spaces',
+    blurb: 'Whole-space design, and the residential and commercial work it is applied to.',
+    slugs: ['interior-design-and-execution', 'residential-projects', 'commercial-projects'],
+  },
+  {
+    id: 'finishes',
+    label: 'Finishes and joinery',
+    blurb: 'Ceilings, floors, walls and built-in work — the surfaces that decide how a room feels and ages.',
+    slugs: [
+      'false-ceiling-and-electrical',
+      'tiles-and-flooring',
+      'epoxy-flooring',
+      'wall-design-and-finishes',
+      'wooden-and-modular',
+    ],
+  },
+  {
+    id: 'envelope',
+    label: 'Envelope and systems',
+    blurb: 'Openings, glazing and comfort systems that the rest of the design has to respect.',
+    slugs: ['aluminium-and-glass', 'hvac-solutions'],
+  },
+];
+
+/** Cluster a service belongs to, or undefined for an unknown slug. */
+export function clusterFor(slug: string): ServiceCluster | undefined {
+  return clusters.find((cluster) => cluster.slugs.includes(slug));
+}
+
 export const services: Service[] = [
   {
     slug: 'interior-design-and-execution',

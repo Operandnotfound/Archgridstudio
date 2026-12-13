@@ -5,6 +5,7 @@ import Figure from '../../components/Figure.astro';
 import { getCollection, render } from 'astro:content';
 import { site, isVerified } from '../../config/site.config';
 import { serviceBySlug } from '../../data/services';
+import { imageUrl } from '../../lib/images';
 import {
   graph, organizationSchema, websiteSchema, breadcrumbSchema, articleSchema,
 } from '../../lib/seo';
@@ -45,7 +46,7 @@ const jsonLd = graph([
     headline: entry.data.title,
     description: entry.data.description,
     path: `/insights/${entry.id}/`,
-    image: `/images/generated/${entry.data.image}-768.jpg`,
+    image: imageUrl(entry.data.image),
     datePublished: published,
     dateModified: modified,
   }),

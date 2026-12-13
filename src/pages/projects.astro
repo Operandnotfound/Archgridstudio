@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Figure from '../components/Figure.astro';
+import { imageUrl } from '../lib/images';
 import images from '../data/images.json';
 import { portfolio, site } from '../config/site.config';
 import { graph, organizationSchema, websiteSchema, breadcrumbSchema, canonical } from '../lib/seo';
@@ -25,14 +26,18 @@ const galleryItems = [
 ];
 
 const items = galleryItems.map((item) => ({
-  src: `/images/generated/${item.key}-768.jpg`,
+  src: imageUrl(item.key),
   alt: (images as Record<string, { alt: string }>)[item.key]!.alt,
   caption: `${item.caption} — illustrative concept visual`,
   service: item.service,
   serviceHref: item.serviceHref,
 }));
 
-const realProjects = (await getCollection('projects')).filter((p) => p.data.verified && p.data.permissions);
+// `_template` documents the schema and stays in the collection so the folder is
+// never empty; it is excluded here and, independently, by its own flags.
+const realProjects = (await getCollection('projects')).filter(
+  (p) => p.id !== '_template' && p.data.verified && p.data.permissions,
+);
 const title = portfolio.realProjectsVerified && realProjects.length > 0 ? 'Projects' : 'Design Gallery: Concept Visuals';
 
 const jsonLd = graph([

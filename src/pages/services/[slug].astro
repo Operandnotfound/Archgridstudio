@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Figure from '../../components/Figure.astro';
 import { services, serviceBySlug } from '../../data/services';
+import { imageUrl } from '../../lib/images';
 import { offeredServices } from '../../config/site.config';
 import {
   graph, organizationSchema, websiteSchema, breadcrumbSchema, serviceSchema, faqSchema,
@@ -43,7 +44,7 @@ const jsonLd = graph([
     description: service.metaDescription,
     path: `/services/${service.slug}/`,
     serviceType: service.title,
-    image: `/images/generated/${service.image.split('/').pop()}-768.jpg`,
+    image: imageUrl(service.image.split('/').pop()!),
   }),
   faqSchema(service.faqs),
 ]);
@@ -64,7 +65,7 @@ const deliverNote =
   description={service.metaDescription}
   path={`/services/${service.slug}/`}
   image="/images/og/archgrid-studio.jpg"
-  preloadImage={`/images/generated/${service.image.split('/').pop()}-768.jpg`}
+  preloadImage={imageUrl(service.image.split('/').pop()!)}
   jsonLd={jsonLd}
 >
   <section class="page-hero">

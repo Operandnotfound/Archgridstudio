@@ -35,6 +35,7 @@ npm run dev            # http://localhost:4321
 | `npm run a11y` | axe-core over every built page |
 | `npm run lint` | Source lint + PHP static review |
 | `npm run check-links` | Internal links, assets and fragments |
+| `npm run check-duplicates` | Fails if a substantial paragraph repeats across pages |
 | `npm run check-headers` | `.htaccess` security/caching rules |
 | `npm run smoke-test` | Post-deploy HTTP checks (`-- --base https://…`) |
 

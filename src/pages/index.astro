@@ -3,7 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Figure from '../components/Figure.astro';
 import Botanical from '../components/Botanical.astro';
 import Laurel from '../components/Laurel.astro';
-import { services } from '../data/services';
+import { services, clusterFor } from '../data/services';
+import { imageUrl } from '../lib/images';
 import { offeredServices, trust } from '../config/site.config';
 import { graph, organizationSchema, websiteSchema, localBusinessSchema } from '../lib/seo';
 import { getCollection } from 'astro:content';
@@ -23,7 +24,7 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
   title="Interior Design & Execution Studio | ARCHGRID STUDIO"
   description="ARCHGRID STUDIO designs and coordinates interiors, ceilings, flooring, joinery, glazing and finishes — thoughtful design, functional planning and careful execution."
   path="/"
-  heroImage="/images/generated/living-room-768.jpg"
+  heroImage={imageUrl('living-room')}
   jsonLd={jsonLd}
 >
   <!-- HERO -->
@@ -111,6 +112,7 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
                 <span class="spiral__num">{service.number}</span>
               </div>
               <div>
+                <span class="spiral__cluster">{clusterFor(service.slug)?.label ?? 'Service'}</span>
                 <h3 class="spiral__title">{service.title}</h3>
                 <p class="spiral__desc">{service.summary}</p>
               </div>
@@ -122,10 +124,16 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
 
       <div class="spiral__controls">
         <button type="button" class="spiral__nav" data-spiral-prev aria-label="Previous service station">←</button>
-        <div class="spiral__progress" data-spiral-progress role="progressbar" aria-label="Station progress" aria-valuemin="1" aria-valuemax={spiralServices.length} aria-valuenow="1">
+        <div class="spiral__progress" data-spiral-progress role="progressbar" aria-label="Station progress" aria-valuemin={1} aria-valuemax={spiralServices.length} aria-valuenow={1} aria-valuetext={`Station 1 of ${spiralServices.length}`}>
           <span></span>
         </div>
-        <span class="spiral__counter" data-spiral-counter>01 / {String(spiralServices.length).padStart(2, '0')}</span>
+        <span class="spiral__ring" data-spiral-ring aria-hidden="true">
+          <svg viewBox="0 0 36 36" focusable="false">
+            <circle class="spiral__ring-track" cx="18" cy="18" r="15" />
+            <circle class="spiral__ring-fill" cx="18" cy="18" r="15" />
+          </svg>
+        </span>
+        <span class="spiral__counter" data-spiral-counter>Station 1 of {spiralServices.length}</span>
         <button type="button" class="spiral__nav" data-spiral-next aria-label="Next service station">→</button>
       </div>
     </div>

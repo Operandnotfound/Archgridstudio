@@ -14,6 +14,15 @@ const HAND_SVG = `
     <path class="hand-line" d="M10.4 27.6c1.6 2.4 3.4 4.6 5.4 6.6" opacity="0.7"/>
     <path class="hand-line" d="M15 12.2c1.4.8 2.6 1.8 3.4 3" opacity="0.55"/>
   </g>
+  <g class="hand-quill" aria-hidden="true">
+    <path class="quill-nib" d="M17.5 29.5 9.2 47.8"/>
+    <path class="quill-barb" d="M17.5 29.5c-2.6 4.9-5.2 9.1-8.3 12.4 3.6-.7 6.4-2.6 8.3-5.4"/>
+    <path class="quill-ink" d="M4.6 51.2c4.4-2.4 8.2-2.2 11.6.4-3.6 2.2-7.6 1.9-11.6-.4Z"/>
+  </g>
+  <g class="hand-wave" aria-hidden="true">
+    <path class="wave-arc wave-arc--1" d="M41 14.5c3.2-2.4 6.6-3.2 10.2-2.4"/>
+    <path class="wave-arc wave-arc--2" d="M42.5 21c3.4-1 6.6-.7 9.6 1"/>
+  </g>
 </svg>`;
 
 type CursorState = 'default' | 'point' | 'grab' | 'grabbing' | 'push' | 'write' | 'wave';

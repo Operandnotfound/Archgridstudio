@@ -346,7 +346,64 @@ html[data-motion='reduced'] .zerog__stage { display: flex; flex-wrap: wrap; just
   transition: opacity var(--d-fast);
 }
 .hand-cursor[data-state='grab'] .hand-cursor__label,
-.hand-cursor[data-state='push'] .hand-cursor__label { opacity: 1; }
+.hand-cursor[data-state='push'] .hand-cursor__label,
+.hand-cursor[data-state='write'] .hand-cursor__label,
+.hand-cursor[data-state='wave'] .hand-cursor__label { opacity: 1; }
+
+/* Quill: over a text field the hand tips into a writing grip and an ink
+   flourish appears below the fingertip. Never hides the caret or the field. */
+.hand-cursor svg {
+  transform-origin: 19px 29px;
+  transition: transform var(--d-fast) var(--ease-out);
+}
+.hand-quill, .hand-wave { opacity: 0; transition: opacity var(--d-fast) var(--ease-out); }
+.hand-cursor[data-state='write'] svg { transform: rotate(-26deg); }
+.hand-cursor[data-state='write'] .hand-quill { opacity: 1; }
+.hand-cursor[data-state='write'] .hand-fill { fill: rgb(246 241 231 / 0.7); }
+.hand-cursor .quill-nib { fill: none; stroke: var(--c-gold-light); stroke-width: 1.4; stroke-linecap: round; }
+.hand-cursor .quill-barb { fill: rgb(217 180 95 / 0.28); stroke: var(--c-gold-light); stroke-width: 0.8; }
+.hand-cursor .quill-ink { fill: rgb(185 142 62 / 0.55); }
+.hand-cursor[data-state='write'] .quill-ink {
+  transform-origin: 10px 50px;
+  animation: quill-ink var(--d-slow) var(--ease-out) both;
+}
+@keyframes quill-ink {
+  from { transform: scale(0.2); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Wave: over the assistant launcher the hand tilts and two gold greeting arcs
+   pulse outward. Additive only; the launcher's own focus ring is untouched. */
+.hand-cursor[data-state='wave'] svg { transform: rotate(14deg); animation: hand-wave 1.5s var(--ease-in-out) infinite; }
+.hand-cursor[data-state='wave'] .hand-wave { opacity: 1; }
+.hand-cursor .wave-arc {
+  fill: none;
+  stroke: var(--c-gold-light);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  transform-origin: 34px 24px;
+}
+.hand-cursor[data-state='wave'] .wave-arc--1 { animation: wave-arc 1.5s var(--ease-out) infinite; }
+.hand-cursor[data-state='wave'] .wave-arc--2 { animation: wave-arc 1.5s var(--ease-out) 0.22s infinite; }
+@keyframes hand-wave {
+  0%, 100% { transform: rotate(10deg); }
+  30%      { transform: rotate(22deg); }
+  60%      { transform: rotate(2deg); }
+}
+@keyframes wave-arc {
+  0%   { transform: scale(0.7); opacity: 0; }
+  35%  { opacity: 0.9; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+
+/* Reduced motion and the reduce-effects toggle keep the shapes but drop the
+   animation, so the state is still legible without movement. */
+html[data-motion='reduced'] .hand-cursor .quill-ink,
+html[data-motion='reduced'] .hand-cursor .wave-arc,
+html[data-motion='reduced'] .hand-cursor[data-state='wave'] svg,
+[data-reduce-effects='true'] .hand-cursor .quill-ink,
+[data-reduce-effects='true'] .hand-cursor .wave-arc,
+[data-reduce-effects='true'] .hand-cursor[data-state='wave'] svg { animation: none !important; }
 
 @media (hover: none), (pointer: coarse) { .hand-cursor { display: none !important; } }
 html[data-motion='reduced'] .hand-cursor { display: none !important; }
@@ -459,3 +516,324 @@ html[data-transition='wipe'] .gold-wipe { animation: gold-sweep 620ms var(--ease
 /* ---- 404 ---------------------------------------------------------------- */
 .error-page { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: var(--s-9) var(--space-gutter); }
 .error-page__code { font-family: var(--font-display); font-size: clamp(6rem, 22vw, 14rem); line-height: 0.8; color: transparent; -webkit-text-stroke: 1px var(--c-gold); }
+
+/* ==========================================================================
+   UX-law additions
+   Miller clusters · Goal-gradient ring · Progressive form · Sticky CTA ·
+   Peak-end bloom
+   ========================================================================== */
+
+/* --- Miller: labelled clusters on the services hub ----------------------- */
+
+.cluster + .cluster {
+  margin-top: clamp(var(--s-8), 5vw, var(--s-11));
+}
+
+.cluster__head {
+  display: grid;
+  gap: var(--s-2);
+  margin-bottom: var(--s-6);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid rgb(185 142 62 / 0.22);
+}
+
+.cluster__title {
+  font-family: var(--font-display);
+  font-size: var(--f-4);
+  margin: 0;
+}
+
+.cluster__blurb {
+  color: var(--c-text-muted);
+  max-width: 62ch;
+  margin: 0;
+}
+
+.cluster__count {
+  font-family: var(--font-ui);
+  font-size: var(--f--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+}
+
+/* --- Miller: cluster label on each spiral station ------------------------ */
+
+.spiral__cluster {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: var(--f--1);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+  margin-bottom: var(--s-2);
+}
+
+/* --- Miller: grouped service picker in the form -------------------------- */
+
+.cluster-picker {
+  margin-top: var(--s-4);
+}
+
+.cluster-picker__label {
+  font-family: var(--font-ui);
+  font-size: var(--f--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-text-faint);
+  margin: 0 0 var(--s-2);
+}
+
+/* --- Goal-gradient: progress ring beside the station counter ------------- */
+
+.spiral__ring {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.spiral__ring svg {
+  width: 34px;
+  height: 34px;
+  transform: rotate(-90deg);
+}
+
+.spiral__ring circle {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.spiral__ring-track {
+  stroke: rgb(246 241 231 / 0.16);
+}
+
+.spiral__ring-fill {
+  stroke: var(--c-gold-light);
+  stroke-linecap: round;
+  stroke-dasharray: 94.25;
+  stroke-dashoffset: calc(94.25 - (94.25 * var(--ring, 0.1)));
+  transition: stroke-dashoffset var(--d-base) var(--ease-out);
+}
+
+/* --- Goal-gradient: form step indicator ---------------------------------- */
+
+.form-steps {
+  display: grid;
+  gap: var(--s-3);
+  margin-bottom: var(--s-6);
+}
+
+.form-steps__progress {
+  font-family: var(--font-ui);
+  font-size: var(--f--1);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+  margin: 0;
+}
+
+.form-steps__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--f--1);
+  color: var(--c-text-faint);
+}
+
+.form-steps__list li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.form-steps__list li span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgb(185 142 62 / 0.4);
+  font-size: 0.75rem;
+}
+
+.form-steps__list li[data-state='active'] {
+  color: var(--c-text);
+}
+
+.form-steps__list li[data-state='active'] span {
+  background: var(--grad-gold);
+  color: var(--c-ink);
+  border-color: transparent;
+}
+
+.form-steps__list li[data-state='done'] span {
+  border-color: var(--c-gold-light);
+  color: var(--c-gold-light);
+}
+
+.form-steps__hint {
+  font-size: var(--f--1);
+  color: var(--c-text-faint);
+  margin: 0;
+}
+
+.form-step[hidden] {
+  display: none;
+}
+
+.form-step__legend {
+  font-family: var(--font-display);
+  font-size: var(--f-3);
+  color: var(--c-text);
+  padding: 0;
+  margin-bottom: var(--s-5);
+}
+
+/* Without JS every step is visible, so the indicator must not imply a flow
+   that does not exist. It is hidden until the script enables it. */
+.form-steps__progress,
+.form-steps__list,
+.form-steps__hint {
+  display: none;
+}
+
+[data-stepper] .form-steps__progress {
+  display: block;
+}
+
+[data-stepper] .form-steps__list {
+  display: flex;
+}
+
+[data-stepper] .form-steps__hint {
+  display: block;
+}
+
+.form-nav {
+  display: flex;
+  gap: var(--s-4);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: var(--s-7);
+}
+
+/* --- Fitts: mobile sticky enquiry bar ------------------------------------ */
+
+.sticky-cta {
+  position: fixed;
+  left: var(--s-4);
+  right: calc(var(--s-4) + 72px); /* clears the chat launcher */
+  bottom: calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  min-height: var(--h-md);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--c-text);
+  background: linear-gradient(180deg, rgb(23 19 11 / 0.96), rgb(11 11 12 / 0.98));
+  border: 1px solid rgb(185 142 62 / 0.55);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(246 241 231 / 0.12);
+}
+
+.sticky-cta[hidden] {
+  display: none;
+}
+
+.sticky-cta__label {
+  font-family: var(--font-ui);
+  font-size: var(--f-0);
+  letter-spacing: 0.06em;
+  color: var(--c-gold-light);
+}
+
+.sticky-cta__sub {
+  font-size: 0.6875rem;
+  color: var(--c-text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.has-sticky-cta {
+  padding-bottom: calc(var(--h-md) + var(--s-6));
+}
+
+/* --- Peak-end: gold-leaf bloom on the thank-you page --------------------- */
+
+.thankyou {
+  position: relative;
+  overflow: clip;
+}
+
+.bloom {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.bloom__core {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(217 180 95 / 0.28), transparent 68%);
+  filter: blur(6px);
+  animation: bloom-core 1600ms var(--ease-out) both;
+}
+
+.bloom__leaf {
+  position: absolute;
+  width: 10px;
+  height: 26px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--grad-gold);
+  opacity: 0;
+  transform: rotate(calc(var(--i) * 30deg)) translateY(-18px) scale(0.4);
+  animation: bloom-leaf 1400ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 55ms);
+}
+
+@keyframes bloom-core {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bloom-leaf {
+  0% { opacity: 0; transform: rotate(calc(var(--i) * 30deg)) translateY(-10px) scale(0.3); }
+  55% { opacity: 0.95; }
+  100% {
+    opacity: 0.55;
+    transform: rotate(calc(var(--i) * 30deg)) translateY(-132px) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom__core,
+  .bloom__leaf {
+    animation: none;
+    opacity: 0.5;
+    transform: rotate(calc(var(--i) * 30deg)) translateY(-118px);
+  }
+}
+
+html[data-reduce-effects='true'] .bloom__core,
+html[data-reduce-effects='true'] .bloom__leaf {
+  animation: none;
+  opacity: 0.45;
+}
+
+@media (max-width: 900px) {
+  .form-nav .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

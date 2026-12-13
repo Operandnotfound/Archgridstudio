@@ -9,8 +9,15 @@ import Figure from '../components/Figure.astro';
   path="/thank-you/"
   noindex={true}
 >
-  <section class="section" style="padding-top:calc(var(--header-h) + var(--s-10))">
-    <div class="container container--narrow" style="text-align:center">
+  <section class="section thankyou" style="padding-top:calc(var(--header-h) + var(--s-10))">
+    <!-- Peak-end: a single gold-leaf bloom, decorative and motion-safe. -->
+    <div class="bloom" aria-hidden="true">
+      {Array.from({ length: 12 }).map((_, i) => (
+        <span class="bloom__leaf" style={`--i:${i}`}></span>
+      ))}
+      <span class="bloom__core"></span>
+    </div>
+    <div class="container container--narrow" style="text-align:center; position:relative">
       <p class="vintage-label">Received</p>
       <h1 style="margin-block:var(--s-4) var(--s-5)">Thank you — your enquiry is with the studio</h1>
       <p class="lead" style="margin-inline:auto; max-width:52ch">

@@ -48,6 +48,9 @@ const fullTitle = title.includes('ARCHGRID STUDIO')
     : title;
 const url = canonical(path);
 const img = absImage(image);
+// Fitts's law: a thumb-zone enquiry bar everywhere except where the form (or
+// the confirmation of it) already owns the page.
+const showStickyCta = path !== '/contact/' && path !== '/thank-you/';
 const preload = preloadImage ? absImage(preloadImage) : null;
 ---
 
@@ -111,6 +114,13 @@ const preload = preloadImage ? absImage(preloadImage) : null;
       </main>
       <Footer />
     </div>
+
+    {showStickyCta && (
+      <a class="sticky-cta" data-sticky-cta href="/contact/" hidden>
+        <span class="sticky-cta__label">Discuss Your Project</span>
+        <span class="sticky-cta__sub">Share your brief — the team reads every enquiry</span>
+      </a>
+    )}
 
     <ConsentBanner />
     <ChatWidget />

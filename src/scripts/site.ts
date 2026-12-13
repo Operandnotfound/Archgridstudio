@@ -12,6 +12,53 @@ import { initChat } from './chat';
 import { initWebGL } from './webgl-loader';
 import { initEnquiryForm } from './form';
 
+/**
+ * Mobile sticky enquiry bar (Fitts's law).
+ *
+ * Shown only on small screens, only after the visitor has read past the first
+ * screenful, and never while the consent banner or the assistant panel owns the
+ * bottom of the viewport. It is an <a>, so it works without this file at all.
+ */
+function initStickyCta(): void {
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  if (!bar) return;
+
+  const smallScreen = window.matchMedia('(max-width: 900px)');
+  const banner = document.querySelector<HTMLElement>('#consent-banner');
+  const chat = document.querySelector<HTMLElement>('.chat-panel');
+  let visible = false;
+
+  const update = (): void => {
+    const bannerOpen = banner?.getAttribute('data-open') === 'true';
+    const chatOpen = chat?.getAttribute('data-open') === 'true';
+    const atEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 240;
+    const shouldShow =
+      smallScreen.matches && window.scrollY > 520 && !bannerOpen && !chatOpen && !atEnd;
+    if (shouldShow === visible) return;
+    visible = shouldShow;
+    bar.hidden = !shouldShow;
+    document.body.classList.toggle('has-sticky-cta', shouldShow);
+  };
+
+  let frame = 0;
+  const schedule = (): void => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      update();
+    });
+  };
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  smallScreen.addEventListener('change', schedule);
+  // Consent and chat toggle data-open without scrolling.
+  const observer = new MutationObserver(update);
+  if (banner) observer.observe(banner, { attributes: true, attributeFilter: ['data-open'] });
+  if (chat) observer.observe(chat, { attributes: true, attributeFilter: ['data-open'] });
+  update();
+}
+
 const run = (): void => {
   initHeader();
   initConsent();
@@ -25,6 +72,7 @@ const run = (): void => {
   initCursor();
   initChat();
   initEnquiryForm();
+  initStickyCta();
   initWebGL();
 
   // The Action Spiral pulls GSAP only on pages that contain one.
