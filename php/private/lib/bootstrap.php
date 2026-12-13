@@ -212,9 +212,15 @@ function client_ip(): string
     return '0.0.0.0';
 }
 
+/**
+ * IP and user-agent hashes use their own salt when it is set, so the salt can be
+ * rotated without changing APP_KEY (and therefore without invalidating sessions
+ * or signed values). Falls back to APP_KEY so an existing deployment keeps
+ * working, and to a development constant only when neither is configured.
+ */
 function salted_hash(string $value): string
 {
-    $salt = env('APP_KEY', 'archgrid-dev-salt');
+    $salt = env('IP_HASH_SALT', env('APP_KEY', 'archgrid-dev-salt'));
     return hash_hmac('sha256', $value, (string) $salt);
 }
 

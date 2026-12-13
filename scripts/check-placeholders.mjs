@@ -31,6 +31,24 @@ const configSource = readFileSync(join(root, 'src/config/site.config.ts'), 'utf8
 const placeholderMatches = [...configSource.matchAll(/'(__CONFIRM[A-Z_]*)__'/g)].map((m) => m[1]);
 const uniquePlaceholders = [...new Set(placeholderMatches)];
 
+/*
+ * Confirmation flags that are booleans rather than placeholder strings. They are
+ * listed separately so the report is honest about what is still a decision, not
+ * just what is still a blank: the canonical domain, the delivery model for each
+ * of the ten services, and the local-SEO opt-in.
+ */
+const pending = [];
+if (!/canonicalHostVerified:\s*true/.test(configSource)) {
+  pending.push('canonicalHostVerified — confirm the domain and that no other variant must stay live');
+}
+const deliveryPlaceholders = (configSource.match(/deliveryModel:\s*'__CONFIRM__'/g) ?? []).length;
+if (deliveryPlaceholders > 0) {
+  pending.push(`deliveryModel — ${deliveryPlaceholders} of 10 services still have no in-house/partner decision`);
+}
+if (!/realProjectsVerified:\s*true/.test(configSource)) {
+  pending.push('portfolio.realProjectsVerified — optional; the gallery stays labelled "Concept Visuals" until real projects exist');
+}
+
 /* -------------------------------------------------------------------------- */
 /* 2. Walk dist for leaked placeholders and banned claims                      */
 /* -------------------------------------------------------------------------- */
@@ -111,6 +129,11 @@ if (unresolved > 0) {
   lines.push(`${GREEN}✔ All config values verified — no placeholders remain.${RESET}`);
 }
 
+if (pending.length > 0) {
+  lines.push(`${YELLOW}Decisions still open: ${pending.length}${RESET}`);
+  for (const item of pending) lines.push(`  ${YELLOW}•${RESET} ${item}`);
+}
+
 if (leaks.length > 0) {
   lines.push(`${RED}Placeholders leaked into rendered HTML:${RESET}`);
   for (const file of leaks) lines.push(`  ${RED}✖${RESET} ${file.replace(root, '.')}`);
@@ -136,6 +159,10 @@ if (mode === 'fail') {
       `\n${DIM}Resolve every value in src/config/site.config.ts (set the real value and verified: true).${RESET}\n` +
         `${DIM}Preview builds are allowed to proceed with warnings: npm run build:preview${RESET}`,
     );
+    process.exit(1);
+  }
+  if (pending.length > 0) {
+    console.error(`${RED}Production build blocked: ${pending.length} decision(s) still open.${RESET}\n${printed}`);
     process.exit(1);
   }
   console.log(printed);

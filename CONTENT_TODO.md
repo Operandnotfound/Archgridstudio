@@ -22,7 +22,7 @@ Open the file, replace each `__CONFIRM_*__` string with the real value, and set
 | `address` | `__CONFIRM_ADDRESS__` | Contact page, `LocalBusiness`, Google Business Profile consistency | Full postal address, or leave unverified if there is no client-facing office |
 | `phone` | `__CONFIRM_PHONE__` | Header, contact page, footer, `tel:` links, schema | E.164 or local format; used verbatim in `tel:` |
 | `whatsapp` | `__CONFIRM_WHATSAPP__` | Contact page, `wa.me` link | Digits only for the link; display value may include spacing |
-| `email` | `__CONFIRM_EMAIL__` | Contact page, footer, `mailto:` | Must be the same mailbox as `MAIL_TO` in `private/.env` |
+| `email` | `__CONFIRM_EMAIL__` | Contact page, footer, `mailto:` | Must be the same mailbox as `MAIL_TO_COMPANY` in `private/.env` |
 | `businessHours` | `__CONFIRM_BUSINESS_HOURS__` | Contact page, assistant's location answer | e.g. “Monday–Saturday, 10:00–19:00 IST” |
 | `gstin` | `__CONFIRM_GSTIN__` | Footer legal block, quotations reference | Leave unverified if not registered; the row then hides |
 | `cin` | `__CONFIRM_CIN__` | Footer legal block | Only for a registered company |
@@ -105,7 +105,7 @@ work end to end:
 | Value | Consequence if missing |
 | --- | --- |
 | `DB_*` | `/healthz.php` returns 503; enquiries cannot be stored |
-| `SMTP_*`, `MAIL_FROM`, `MAIL_TO` | Enquiries store, but both emails fail and queue for retry |
+| `SMTP_*`, `MAIL_FROM`, `MAIL_TO_COMPANY` | Enquiries store, but both emails fail and queue for retry |
 | `IP_HASH_SALT` | Rate limiting cannot be trusted; generate a long random value |
 | `TURNSTILE_*` | Only if you decide to enable Cloudflare Turnstile |
 
@@ -123,6 +123,9 @@ Full instructions: `DEPLOYMENT.md` §4.
 | Warranty wording | Currently “stated in writing in your quotation and handover documents” — confirm that is the real policy |
 | Turnaround wording | Currently “a staged programme after the survey” — no durations published by design |
 | Insight articles | Ten articles written from general practice knowledge; a named reviewer is required before the byline appears |
+| Service introductions | Each service page carries a 500–800 word introduction. Read them for tone and for any claim you would not make; the deck's scope is unchanged, the explanatory detail is general guidance |
+| Process grouping | The eight steps are presented as “Brief and design” (1–4) and “Build and hand over” (5–8). The deck lists seven steps; the eighth separates handover from documentation. Rename the groups if you prefer your own language |
+| Chat handoff wording | The assistant's enquiry links carry a topic into the form, which ticks the matching service and seeds an editable first line. Check the sentences are ones you would write |
 
 ---
 

@@ -32,15 +32,16 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
     <div class="container container--wide">
       <div class="hero__grid">
         <div>
-          <p class="eyebrow">Architecture · Interiors · Execution</p>
+          <p class="eyebrow">Architecture · Interior Design · Execution</p>
           <h1 class="hero__title">
-            Designing spaces.<br />
-            <em>Creating experiences.</em>
+            Designing Spaces.<br />
+            <em>Creating Experiences.</em>
           </h1>
           <p class="lead">
-            An architecture, interior design and coordinated execution studio.
-            Every project begins with how the space is used, and ends with a
-            room that behaves the way the drawing promised.
+            Architecture, interior design and coordinated execution for
+            residential and commercial environments. We bring together
+            thoughtful planning, considered materials and practical project
+            coordination to shape spaces around the way people live and work.
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg" href="/contact/">Discuss Your Project</a>
@@ -136,6 +137,9 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
         <span class="spiral__counter" data-spiral-counter>Station 1 of {spiralServices.length}</span>
         <button type="button" class="spiral__nav" data-spiral-next aria-label="Next service station">→</button>
       </div>
+      <p class="spiral__skip-wrap">
+        <a class="spiral__skip" href="#service-list">Skip to list view</a>
+      </p>
     </div>
   </section>
 
@@ -158,8 +162,8 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
     </div>
   </section>
 
-  <!-- SERVICES GRID -->
-  <section class="section" aria-labelledby="services-title">
+  <!-- SERVICES GRID (target of the spiral's "Skip to list view" control) -->
+  <section class="section" id="service-list" aria-labelledby="services-title">
     <div class="container container--wide">
       <div style="display:flex; flex-wrap:wrap; gap:var(--s-4); justify-content:space-between; align-items:end; margin-bottom:var(--s-9)">
         <div>

@@ -55,6 +55,13 @@ const steps = [
   },
 ];
 
+// Two visible groups of four (Miller's law). The step text is unchanged; only
+// the presentation gains a label, so an eight-step process reads as two halves.
+const groups = [
+  { title: 'Brief and design', offset: 0, steps: steps.slice(0, 4) },
+  { title: 'Build and hand over', offset: 4, steps: steps.slice(4) },
+];
+
 const documentation = [
   'Written brief and agreed scope',
   'Survey notes and site photographs',
@@ -113,16 +120,28 @@ const jsonLd = graph([
   <section class="section" aria-labelledby="steps-title">
     <div class="container">
       <h2 id="steps-title" style="margin-bottom:var(--s-8)">The eight steps</h2>
-      <ol class="timeline" role="list" style="gap:var(--s-9)">
-        {steps.map((step, i) => (
-          <li class="timeline__step">
-            <span class="timeline__num">Step {String(i + 1).padStart(2, '0')}</span>
-            <h3 style="margin-top:var(--s-2)">{step.title}</h3>
-            <p class="text-muted" style="margin-top:var(--s-3); max-width:62ch">{step.body}</p>
-            <p class="badge badge--gold" style="margin-top:var(--s-4)">Deliverable: {step.deliverable}</p>
-          </li>
+      <!-- Miller's law: eight steps, grouped four and four. The Ariadne thread
+           runs down the wrapper so progress is continuous across both groups. -->
+      <div class="process-flow" data-thread>
+        {groups.map((group, gi) => (
+          <section class="process-group" aria-labelledby={`process-group-${gi}`}>
+            <h3 class="process-group__title" id={`process-group-${gi}`}>
+              <span aria-hidden="true">{String(gi + 1).padStart(2, '0')}</span>
+              {group.title}
+            </h3>
+            <ol class="timeline" role="list" style="gap:var(--s-9)">
+              {group.steps.map((step, i) => (
+                <li class="timeline__step">
+                  <span class="timeline__num">Step {String(group.offset + i + 1).padStart(2, '0')}</span>
+                  <h4 class="timeline__title" style="margin-top:var(--s-2)">{step.title}</h4>
+                  <p class="text-muted" style="margin-top:var(--s-3); max-width:62ch">{step.body}</p>
+                  <p class="badge badge--gold" style="margin-top:var(--s-4)">Deliverable: {step.deliverable}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
         ))}
-      </ol>
+      </div>
     </div>
   </section>
 

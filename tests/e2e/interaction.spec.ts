@@ -126,6 +126,43 @@ test.describe('design gallery', () => {
   });
 });
 
+test.describe('spiral and assistant handoff', () => {
+  test('spiral offers a skip control that lands on the services list', async ({ page }) => {
+    await seed(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const skip = page.locator('.spiral__skip');
+    await expect(skip).toBeVisible();
+    await skip.click();
+    await expect(page).toHaveURL(/#service-list$/);
+    await expect(page.locator('#service-list')).toBeInViewport();
+    await expect(page.locator('#service-list a[href^="/services/"]').first()).toBeVisible();
+  });
+
+  test('a chat topic arrives in the form without retyping it', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        'archgrid:consent',
+        JSON.stringify({ version: '1.0.0', necessary: true, analytics: false, timestamp: new Date().toISOString() }),
+      );
+    });
+    await page.goto('/contact/?topic=svc-epoxy');
+    await expect(page.locator('[data-topic-note]')).toBeVisible();
+    await expect(page.locator('[data-topic-note]')).toContainText('epoxy flooring');
+    await expect(page.locator('[name="brief"]')).toHaveValue(/epoxy flooring/);
+    await expect(page.locator('input[name="services[]"][value="epoxy-flooring"]')).toBeChecked();
+    // A visitor can clear it and nothing breaks.
+    await page.locator('[name="brief"]').fill('');
+    await expect(page.locator('[name="brief"]')).toHaveValue('');
+  });
+
+  test('an unknown topic parameter changes nothing', async ({ page }) => {
+    await page.goto('/contact/?topic=not-a-real-topic');
+    await expect(page.locator('[data-topic-note]')).toBeHidden();
+    await expect(page.locator('[name="brief"]')).toHaveValue('');
+  });
+});
+
 test.describe('sticky enquiry bar', () => {
   test('appears in the thumb zone on mobile only, and never on the form page', async ({ page }) => {
     await seed(page);

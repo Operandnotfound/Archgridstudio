@@ -64,6 +64,20 @@ in business · team members · qualifications · professional registrations ·
 certifications · insurance · awards · testimonials · ratings · completed projects ·
 client names · prices · timelines · warranty terms · in-house vs partner delivery.
 
+## 3a. Service introductions (500–800 words each)
+
+The deck's service paragraphs are 80–120 words. The brief requires a unique 500–800 word
+introduction per service page, so each page carries six to eight paragraphs of **general
+guidance** around the deck's scope: what the trade actually involves, what goes wrong,
+and which decisions belong on a drawing rather than on site. Every added paragraph obeys
+§4 below. Verified lengths (rendered, 2026-12-13): aluminium 510, residential 512,
+wooden 520, false ceiling 531, tiles 534, interior 554, epoxy 552, HVAC 552, commercial
+556, wall 576.
+
+The deck's keyword clusters (pages 5–6) are stored in `src/data/keywords.json` and used
+two ways: as editorial targets checked by `scripts/check-keywords.mjs`, and as the
+mapping in `SEO_PLAYBOOK.md` §3. They are never printed as a keyword list on a page.
+
 ## 4. Expansion rules applied to every added passage
 
 1. Describes *how a decision is made*, not how well the studio has performed.

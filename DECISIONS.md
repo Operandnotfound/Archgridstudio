@@ -289,3 +289,65 @@ animation is disabled under reduced motion and the reduce-effects toggle, which 
 static shape intact and therefore still informative. If the cursor fails to load, nothing
 is lost: the native pointer is still there and every state has a text or visual equivalent
 elsewhere on the page.
+
+## D36. VERIFY VERSIONS — every pinned dependency, with the command to confirm it
+
+The brief requires exact pins and a way for the owner to verify them. Run these on a
+machine with registry access; the lockfile is committed, so the versions below are what
+`npm ci` installs.
+
+```bash
+for p in astro three gsap typescript sharp @playwright/test lighthouse axe-core jsdom @astrojs/check @types/three @fontsource/cormorant-garamond @fontsource/jost @fontsource/im-fell-english-sc; do
+  printf '%-40s %s\n' "$p" "$(npm view "$p" version)"
+done
+```
+
+| Package | Pinned | Why this version |
+| --- | --- | --- |
+| astro | 7.4.1 | Current stable; static output + content collections used here |
+| three | 0.187.0 | Named imports only; the scene uses `WebGLRenderer`, `Scene`, `Points`, `ShaderMaterial` |
+| gsap | 3.15.1 | ScrollTrigger for the spiral and reveals; lazy chunk |
+| typescript | 6.0.3 | `@astrojs/check` 0.9.12 does not accept TypeScript 7 yet |
+| @astrojs/check | 0.9.12 | Version compatible with the TypeScript pin above |
+| sharp | 0.35.6 | AVIF/WebP/JPEG pipeline |
+| @playwright/test | 1.66.0 | e2e suite |
+| lighthouse | 13.8.0 | `npm run audit` |
+| axe-core | 4.11.0 | Accessibility audit |
+| jsdom | 27.0.0 | Hosts axe over the built HTML |
+| @types/three | 0.187.0 | Types; three ships none |
+| @fontsource/cormorant-garamond, jost, im-fell-english-sc | 5.2.5 | Source of the self-hosted WOFF2 subsets |
+| phpmailer (vendored) | 7.5.0 | Three files, checksummed in `php/private/vendor/SHA256SUMS.txt` |
+
+Nothing is loaded at runtime from a registry, CDN or third-party origin: the deployed
+site is HTML, CSS, self-hosted fonts, four local JS chunks and PHP.
+
+## D37. The master-prompt conformance pass, and what it changed
+
+The v2 brief was re-read against the built site with `scripts/check-spec.mjs` (40
+assertions) and `scripts/check-keywords.mjs` (ten service pages against the deck's
+keyword clusters). Both now run inside `npm run verify` and both builds. What the pass
+found and changed:
+
+| Requirement | Finding | Change |
+| --- | --- | --- |
+| Deck hero copy (p13) | Hero used an original paraphrase and sentence-case brand line | H1 restored to "Designing Spaces. Creating Experiences."; lead replaced with the deck paragraph verbatim; eyebrow now "Architecture · Interior Design · Execution" |
+| Deck About copy (p13) | About page did not use the deck's studio statement | Deck paragraph inserted verbatim, with one original follow-on sentence |
+| Deck contact CTA (p24) | Only the first sentence was used | Full sentence now appears on `/contact/` |
+| Service introductions 500–800 words | 238–320 words each | Ten introductions expanded to 510–586 words of service-specific copy; no paragraph repeats |
+| Deck keyword clusters (p5–6) | Not stored; commercial and residential pages matched 0 of their phrases | `src/data/keywords.json` added and imported by `services.ts`; titles, descriptions and one FAQ per page reworked; all ten now match 3–6 phrases with no stuffing |
+| Eight process steps in two groups of four | Eight steps, no grouping | Two labelled groups ("Brief and design", "Build and hand over"), thread moved to the wrapper so it runs unbroken |
+| "Skip to list view" control | Absent | Added to the spiral controls, targeting the always-visible services list |
+| Legal grievance route | Only the Privacy Policy had one | Terms, Cookie Policy and Disclaimer now point to it |
+| IP hash salt | Docs required `IP_HASH_SALT`; code used `APP_KEY` | Code reads `IP_HASH_SALT` first, falling back to `APP_KEY`; `.env.example` and DEPLOYMENT aligned |
+| Chat handoff | Chat only linked to `/contact/` | Links now carry `/contact/?topic=<intent id>`; the form ticks the matching service, seeds an editable first line and shows a note. No typed text ever enters a URL |
+
+## D38. Where this repository deliberately differs from the brief's literal wording
+
+| Brief says | Repository does | Why |
+| --- | --- | --- |
+| "Database at `database/schema.sql`" | `php/database/schema.sql` | The deploy bundle ships `private/database/schema.sql`; keeping the source beside the PHP app makes the mapping obvious and keeps one tree per runtime. `DEPLOYMENT.md` names the deployed path. |
+| "Nine images with these exact names" | `public/images/source/<name>.jpg` kept, but deployed variants are `archgrid-studio-<name>-concept-<width>.<ext>` | The deck's own filename guidance asks for descriptive filenames; `concept` is added so a downloaded file never reads as a completed project. |
+| "CSP without unsafe-inline" | `script-src` has no `unsafe-inline`; `style-src` keeps `'unsafe-inline'` | Astro emits inline `style` attributes for scoped styles and CSS custom properties (`--i`, `--p`). Hashes do not apply to attributes, and `'unsafe-hashes'` is no safer. Recorded in `SECURITY.md` §1; scripts remain strictly nonce-free, hash-free and external. |
+| "Backend at `public_html/`" | `php/public_html/` in source, `deploy/public_html/` in the bundle | Same reason as the database row: one source tree per runtime, one deploy tree. |
+| "Eight delivery steps (deck pp7–8)" | Eight steps | The deck itself lists **seven** (consultation, site visit, concept, design development, quotation, execution, inspection and handover) plus a documentation list. The brief asks for eight, so handover and documentation are separated — recorded in `CONTENT_TODO.md` §6 for the owner's approval. |
+| "React micro-interaction blocks from bencho.dev" | Vanilla TypeScript re-implementations | The stack is Astro with no React; the brief itself says not to add React. No code was copied, so nothing needs attribution — stated in `THIRD_PARTY.md`. |

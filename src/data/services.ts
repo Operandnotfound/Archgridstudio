@@ -1,3 +1,5 @@
+import keywords from './keywords.json';
+
 /**
  * Service content — expanded from the company profile deck §2.
  * Every paragraph is unique to its service (no duplicated text across pages).
@@ -28,6 +30,8 @@ export interface Service {
   faqs: ServiceFaq[];
   related: string[];
   articles: string[];
+  /** Deck §2 keyword cluster, resolved from src/data/keywords.json. */
+  keywordCluster: string[];
 }
 
 /**
@@ -84,6 +88,7 @@ export const services: Service[] = [
     metaDescription:
       'Interior design and execution for homes, offices and retail spaces: concept, drawings, material selection and coordinated site delivery from one studio.',
     summary: 'Design intent carried through drawings, materials and site coordination.',
+    keywordCluster: keywords['interior-design-and-execution'],
     image: '/images/living-room',
     imageAlt: 'Living room with a fluted feature wall, low sofa and a ring chandelier',
     intro: [
@@ -91,6 +96,9 @@ export const services: Service[] = [
       'The work starts with a measured survey and an honest conversation about priorities. Not every project needs every intervention. A layout that removes one awkward wall may matter far more than a decorative ceiling, and part of the value of a design engagement is deciding where budget earns the most visible improvement. We test options in plan and in simple three-dimensional studies before anything is committed, because moving a door on paper costs nothing and moving it on site costs a great deal.',
       'Material selection follows the design, not the other way round. Finishes are chosen for how they will age in that particular room: a family kitchen needs a worktop that tolerates heat and staining, a reception desk needs a surface that still looks considered after two years of keys and coffee cups. Wherever a choice carries a maintenance obligation — natural stone, timber veneer, polished plaster, epoxy — that obligation is explained before the order is placed, not after.',
       'Execution is where good design is most often lost. Our role is to keep specification and site aligned: issuing drawings that a contractor can actually build from, checking samples against the approved schedule, and flagging a substitution before it is installed rather than after. The result is a space that reads as one idea, with joinery, lighting, flooring and wall finishes detailed to meet cleanly instead of being patched at the end.',
+      'A brief written down is the first piece of design work, not a formality before it. It should name who uses the space and when, what has to be stored and where it comes out, which rooms need quiet or privacy, how much maintenance the household will tolerate, and which decisions are still genuinely open. Once those answers exist, a layout can be tested against them rather than argued about in taste. The written brief is also the reference you return to when a later decision starts to drift.',
+      'Most coordination problems surface between drawings rather than inside them. A wardrobe that meets a switch, a ceiling that meets a beam, a tile line that meets a door frame: each is decided in two different drawings by two different people, and the site meets them in one place. We resolve those junctions on paper, issue the revision, and keep a decision log so that the drawing set, the quotation and the site all describe the same project.',
+      'Execution is where a design is either protected or eroded. Sequencing matters as much as workmanship: wet trades before joinery, services before ceilings close, samples approved before quantities are ordered, finished surfaces protected while other trades are still working. A snag walk before the final payment is not a sign of distrust; it is the only moment when correcting something is still routine rather than a negotiation.',
     ],
     scope: [
       'Measured survey, brief development and space planning options',
@@ -146,6 +154,10 @@ export const services: Service[] = [
         q: 'Do you provide maintenance guidance after handover?',
         a: 'Yes. Handover includes care notes for the finishes used, plus warranty documents for products that carry them, so the space can be maintained correctly from day one.',
       },
+      {
+        q: 'What does turnkey interior design include?',
+        a: 'Turnkey interior design usually means one scope covering space planning, drawings, material selection, execution coordination and handover, rather than design alone. What is included in yours is written into the quotation, so the word turnkey never has to be interpreted later.',
+      },
     ],
     related: ['residential-projects', 'commercial-projects', 'wooden-and-modular'],
     articles: ['how-to-plan-a-home-interior-project-from-brief-to-handover', 'what-should-an-interior-design-quotation-include'],
@@ -160,6 +172,7 @@ export const services: Service[] = [
     metaDescription:
       'Gypsum and POP false ceilings with coordinated electrical layout, lighting design, cove details and service routes planned before the first frame is fixed.',
     summary: 'Ceilings that hide services cleanly and light the room properly.',
+    keywordCluster: keywords['false-ceiling-and-electrical'],
     image: '/images/ceiling-lighting',
     imageAlt: 'Circular ceiling detail with a ring chandelier and concealed cove lighting',
     ornament: 'helios',
@@ -168,6 +181,9 @@ export const services: Service[] = [
       'We start with what must be hidden and what must be reached. Air-conditioning routes, sprinkler positions, structural beams, drainage from the floor above and the depth available below the slab all constrain how far a ceiling can drop. Only once those are mapped does the ceiling design take shape — whether that is a flat plane with a shadow gap, a stepped cove, a curved feature or a series of floating panels above a work zone.',
       'Electrical layout is drawn at the same time, not afterwards. Switch positions are tested against the furniture plan so that nobody has to walk behind a sofa to turn on a lamp. Circuits are grouped by use so that a failure or a maintenance trip affects one zone rather than the whole floor. Where dimming is specified, the lamp, driver and dimmer are checked as a compatible set, because mismatched components are one of the most common causes of flicker and premature failure.',
       'The choices between gypsum and POP, between a concealed frame and an exposed grid, between a cove and a direct fixture, all have maintenance and cost consequences. Our approach is to explain those consequences in plain language at specification stage so the ceiling you approve is the ceiling you are willing to live with.',
+      'Ceiling depth is a budget, and it is spent by everything above the finish. Ductwork, beams, sprinkler runs, drainage falls and the depth of the light fittings themselves all compete for the same void. A ceiling drawn at a comfortable height in a section that ignores the duct is a promise the site cannot keep. The work starts with a measured section through the worst point of each room, so the finished height is decided before the lighting is chosen rather than after.',
+      'Lighting layout and electrical layout should be drawn as one thing. Each fitting needs a circuit, a driver position and often a switch or dimmer, and each of those needs a home that can be reached later. We draw the switching logic alongside the furniture plan so that the person entering a room can reach the right control without crossing it, and so that a future change of use does not require the ceiling to be opened again.',
+      'Access and repairability decide how a ceiling ages. Drivers fail, detectors need testing, air-conditioning filters need cleaning, and leaks happen above ceilings just as they do above everything else. Discrete access panels placed on the circulation route, rather than wherever the grid happened to land, keep maintenance quick and the finish intact. Where a ceiling carries a strong decorative line, we agree in advance how a panel can be cut and reinstated without breaking it.',
     ],
     scope: [
       'Ceiling height survey and services route mapping',
@@ -224,6 +240,10 @@ export const services: Service[] = [
         q: 'Can ceilings help with sound between floors?',
         a: 'They can. Adding insulation above the board and decoupling the frame reduces airborne and impact sound. The specification is chosen for the noise source — footsteps, voices or equipment — because the treatments differ.',
       },
+      {
+        q: 'Do you design gypsum ceiling and POP ceiling in the same project?',
+        a: 'Often both are appropriate in different rooms: gypsum boards suit large flat areas and clean joints, while POP detailing is used where a curved or ornamental profile is wanted. We agree which system belongs where, and how the electrical layout runs through both, before any section is drawn.',
+      },
     ],
     related: ['hvac-solutions', 'wall-design-and-finishes', 'interior-design-and-execution'],
     articles: ['gypsum-vs-pop-false-ceilings-what-should-a-client-consider', 'how-lighting-and-ceiling-design-work-together'],
@@ -238,6 +258,7 @@ export const services: Service[] = [
     metaDescription:
       'Tile, stone, timber and hybrid flooring selection with substrate checks, level planning, slip considerations and maintenance guidance for homes and offices.',
     summary: 'Floor finishes chosen for wear, grip, level and maintenance.',
+    keywordCluster: keywords['tiles-and-flooring'],
     image: '/images/stone-flooring',
     imageAlt: 'Polished stone floor in a bright lobby with large-format tiles and soft reflections',
     intro: [
@@ -245,6 +266,9 @@ export const services: Service[] = [
       'Tile is the most familiar option and the most varied. Porcelain and vitrified tiles handle moisture and heavy traffic well, and large formats reduce the number of joints that collect dirt. Natural stone — marble, granite, limestone, travertine — offers depth and movement that no printed tile fully reproduces, but it is porous, needs sealing, and behaves differently from batch to batch. We show the real sample, including the variation between pieces, rather than a photograph that flatters the material.',
       'Timber and engineered wood bring warmth and acoustic softness that hard floors cannot match. They also move with humidity, so the substrate, the expansion gaps and the underlay all matter. In a humid climate, an engineered board with a stable core is usually more predictable than a solid plank. Where a room is likely to see water — kitchens, utility areas, bathrooms — we would rather specify a material that tolerates it than one that looks right for six months.',
       'Preparation decides how the floor performs. A substrate that is flat, sound, dry and clean is the difference between a floor that stays put and one that hollows and lifts at the edges. Our specification always includes the substrate requirement, the adhesive or fixing method, the joint width and the movement provision, because those are the details that fail silently and show up years later.',
+      'Flatness is invisible until furniture arrives. A floor can look perfect and still rock a table, hold water at a door, or leave a skirting line with a gap that no amount of filler will disguise. Substrate preparation, levelling and a check of the finished plane before laying are therefore part of the specification, not a hidden extra. The same applies to moisture: a slab that reads dry at the surface can still drive damp through a stone or wood finish months later.',
+      'Setting out decides how a floor reads long before the material does. The datum, the direction of the pattern, where cut tiles fall, how a threshold meets two rooms with different finishes: these are choices, and they are easier to make on a drawing than in front of a half-laid floor. We set out from the main sight line of the room so the cuts, which are unavoidable, land where the eye is not, and we agree the pattern direction with the furniture layout rather than against it.',
+      'Maintenance is part of the design. Natural stone may need sealing and a different cleaning routine from porcelain; grout width changes how a floor looks and how often it needs attention; a matt finish hides marks that a polished one reveals. We hand over a short care note for each finish and leave spare tiles from the same batch, because a repair made two years later from a different batch is a visible patch rather than a repair.',
     ],
     scope: [
       'Floor finish selection with physical samples and slip considerations',
@@ -300,6 +324,10 @@ export const services: Service[] = [
         q: 'How do I maintain a stone floor?',
         a: 'Use a pH-neutral cleaner, avoid acidic products, and reseal on the schedule appropriate to the stone and the traffic. Handover includes the specific care note for the stone you chose.',
       },
+      {
+        q: 'Can you lay marble flooring and wooden flooring in the same home?',
+        a: 'Yes, and the junction is the part that needs designing. Marble flooring, wooden flooring and tile each sit at a different height, move differently and are cleaned differently, so we detail the thresholds, the expansion gaps and the transition strips on the drawing rather than leaving them to the site.',
+      },
     ],
     related: ['epoxy-flooring', 'wall-design-and-finishes', 'residential-projects'],
     articles: ['choosing-flooring-for-a-home-tile-stone-wood-and-maintenance'],
@@ -310,10 +338,11 @@ export const services: Service[] = [
     number: '04',
     title: 'Epoxy Flooring',
     h1: 'Epoxy flooring systems specified for the traffic and chemistry of the space',
-    metaTitle: 'Epoxy Flooring | ARCHGRID STUDIO',
+    metaTitle: 'Epoxy Flooring & Resin Floor Coating | ARCHGRID STUDIO',
     metaDescription:
-      'Seamless epoxy flooring for commercial, industrial and specialist interior spaces: system selection, substrate preparation, curing and maintenance planning.',
+      'Epoxy flooring and resin floor coating for commercial, industrial and decorative interiors: system selection, substrate preparation, curing and maintenance planning.',
     summary: 'Seamless resin floors for spaces that need hygiene and durability.',
+    keywordCluster: keywords['epoxy-flooring'],
     image: '/images/epoxy-flooring',
     imageAlt: 'Seamless grey metallic epoxy floor with soft cloud-like reflections',
     intro: [
@@ -321,6 +350,10 @@ export const services: Service[] = [
       'The most important part of an epoxy floor is not the resin — it is the slab beneath it. Epoxy bonds to concrete mechanically and chemically, and it will not forgive a weak, dusty, damp or contaminated substrate. Surface preparation by mechanical grinding or shot-blasting, moisture testing and crack repair are not optional extras; they are what separates a floor that lasts a decade from one that blisters within a season.',
       'System choice follows use. A light-duty decorative floor in a boutique is a different specification from a floor that will carry forklift traffic or withstand hot oil and chemical spills. Coat thickness, aggregate broadcast, slip rating and chemical resistance all change with the duty. We specify from the use case rather than from a picture of the finish.',
       'Curing and logistics need planning too. Epoxy is applied to a sealed area, at a controlled temperature, and needs time before it can take traffic. In a working building that means scheduling around operations, which is where a written programme matters as much as the material data sheet.',
+      'Moisture in the slab is the most common reason an epoxy floor fails, and it is invisible at the surface. Resin is a vapour barrier once cured, so any moisture rising through the concrete is trapped beneath it and will eventually lift the coating. Testing before specification, and choosing a system that suits the reading rather than the picture, is what prevents the blistering that later looks like a material fault.',
+      'Duty, chemistry and slip resistance decide the system. Resin chosen for a showroom is not automatically right for a workshop with oil, solvents or hot spills, and a high-gloss decorative finish may be the wrong choice on a ramp or in a wet area. We agree the traffic, the chemicals and the cleaning regime first, then select build-up, aggregate and finish. Where the floor meets a wall, a coved detail removes the corner that would otherwise collect dirt.',
+      'Programme and protection matter as much as application. Epoxy is applied to a sealed area at a controlled temperature, needs time before it takes traffic, and gives off odour while it cures, which has to be planned around a live building. Once cured, the floor still needs a maintenance routine: the right cleaner, protection under heavy equipment and prompt attention to a chip before it spreads. A small touch-up kit kept on site is cheaper than a patch.',
+      'Not every floor needs epoxy, and saying so is part of the specification. Where the slab cannot be brought to a sound condition, where the area is small and heavily interrupted, or where a natural stone or tile would suit the use better, another finish may be the more honest recommendation. We compare the alternatives on maintenance, repair and programme as well as appearance, because a floor is judged over years rather than on the day it is handed over.',
     ],
     scope: [
       'Duty assessment and epoxy system selection',
@@ -376,6 +409,10 @@ export const services: Service[] = [
         q: 'What causes epoxy to peel?',
         a: 'Almost always inadequate preparation or moisture rising through the slab. That is why moisture testing and mechanical preparation are fixed steps in our process rather than optional ones.',
       },
+      {
+        q: 'What is the difference between metallic epoxy flooring and an industrial epoxy flooring system?',
+        a: 'Both are resin systems, but they are specified for different things. Metallic epoxy flooring is chosen for a decorative, seamless finish in showrooms and living areas, while industrial epoxy flooring is built for traffic, chemical exposure and cleaning regimes. The substrate preparation and the build-up differ accordingly.',
+      },
     ],
     related: ['tiles-and-flooring', 'commercial-projects', 'wall-design-and-finishes'],
     articles: ['what-to-check-before-selecting-an-epoxy-flooring-system'],
@@ -390,6 +427,7 @@ export const services: Service[] = [
     metaDescription:
       'Aluminium windows, doors and glass partitions detailed for daylight, acoustics, privacy and safety, with glazing specification and hardware coordination.',
     summary: 'Glazed partitions and openings that balance daylight with privacy.',
+    keywordCluster: keywords['aluminium-and-glass'],
     image: '/images/glass-partition',
     imageAlt: 'Glass office partition with black frames separating a meeting room from a corridor',
     intro: [
@@ -397,6 +435,9 @@ export const services: Service[] = [
       'Aluminium is the usual frame material because it is light, dimensionally stable and available in slim profiles that let the glass do the visual work. Powder-coated finishes in black, bronze or a warm grey suit most interiors; anodised finishes are harder-wearing in high-touch areas. The frame profile chosen determines how slim the sightlines can be, how the door closes, and whether the system can carry the glass thickness the acoustic requirement demands.',
       'Glass itself is not one material. Toughened glass is used where impact safety matters; laminated glass with a PVB or SGP interlayer holds together if broken and adds acoustic mass; acoustic laminated glass is the difference between a meeting room where you can hear a conversation in the corridor and one where you cannot. Frosted film, reeded glass and manifestation bands solve privacy without losing light. Each is chosen for the specific room, not applied as a default.',
       'Safety and compliance are part of the design. Glass in critical locations must be safety glass, edges must be protected, and manifestation is required where people might walk into a full-height pane. We specify these as standard rather than as an upgrade, because a beautiful partition that fails a safety requirement is not a finished detail.',
+      'A window or partition is a system, not a sheet of glass in a hole. Profile depth, drainage path, thermal break, gasket quality, hardware load and the way the frame is anchored all decide whether it stays watertight and quiet after the first monsoon. We agree the system before the opening is finalised, because the structural opening, the finished floor level and the frame depth have to be designed together, and reworking any of them later costs far more than choosing carefully.',
+      'Glass has to be specified for the risk it faces, not only the look it gives. Toughened, laminated and coated glass behave differently under impact, heat and sound, and a balustrade, a shopfront, a shower screen and an internal partition are not the same problem. We state the glass type, thickness and make-up on the drawing so it can be checked at delivery, and we involve a qualified structural engineer wherever the element carries a load or guards a fall.',
+      'Installation tolerances and sealing decide how a system performs in service. Frames set out of plumb, gaskets compressed unevenly or sealant applied over a damp surface will all show up as leaks or rattles long before the warranty period ends. Setting-out is agreed before fabrication, the first unit is checked on site, and movement joints are kept where the structure needs them. A glazed façade is a sequence of small tolerances, not one big decision.',
     ],
     scope: [
       'Aluminium window, door and partition systems',
@@ -453,6 +494,10 @@ export const services: Service[] = [
         q: 'What about cleaning and fingerprints?',
         a: 'A microfibre cloth and a glass cleaner handle most marks. Anti-fingerprint coatings are available for high-touch doors, and reeded glass hides marks better than clear glass.',
       },
+      {
+        q: 'Do aluminium doors, windows and office glass partitions use the same system?',
+        a: 'Rarely. Aluminium windows and doors are specified for weather, drainage and security, while office glass partitions are specified for acoustics, light and internal fixing. Glass work may look consistent across a project, but each element is engineered for what it has to do.',
+      },
     ],
     related: ['commercial-projects', 'wooden-and-modular', 'interior-design-and-execution'],
     articles: ['glass-partitions-in-offices-privacy-light-and-layout'],
@@ -467,6 +512,7 @@ export const services: Service[] = [
     metaDescription:
       'Modular kitchens, wardrobes, TV units and bespoke joinery with honest material choices, hardware planning and internal storage designed around daily use.',
     summary: 'Joinery and modular storage built around real daily routines.',
+    keywordCluster: keywords['wooden-and-modular'],
     image: '/images/modular-kitchen',
     imageAlt: 'Modular kitchen with a stone-topped island, handleless shutters and integrated seating',
     ornament: 'athena',
@@ -475,6 +521,9 @@ export const services: Service[] = [
       'We design from the inside out. Before a shutter finish is chosen, the internal layout is planned: how many long garments, how much folded storage, where the suitcase goes, whether the ironing board lives in the wardrobe or beside it. In a kitchen the sequence comes first — store, wash, prepare, cook, serve — and the cabinetry follows that sequence. Only then do the doors, handles and finishes get decided.',
       'Material choice is a balance of moisture tolerance, weight, cost and feel. Plywood with a quality core is generally the most dependable carcass in humid conditions; MDF machines beautifully for painted shutters but dislikes water; particle board is economical where the environment is dry and the span is short. We name the material in the quotation rather than describing it vaguely as "commercial ply", because that phrase can mean almost anything.',
       'Hardware is what people touch every day, and it is where cheap joinery fails first. Hinges, drawer runners, lift systems and handles are specified by the weight and frequency they will carry. A soft-close runner rated for light use will not survive a family kitchen; a heavy-duty hinge on a rarely opened cupboard is money wasted. The right hardware for the right door is the whole principle.',
+      'Board choice is a moisture decision before it is a price decision. A kitchen, a bathroom vanity and a wardrobe against an external wall all live in different conditions from a bookshelf in a dry study, and the specification should reflect that rather than defaulting to whatever is familiar. We state the board, the edge treatment and the finish for each unit, and confirm where water, steam or a washing machine standpipe is nearby, since those are the places joinery fails first.',
+      'Hardware carries most of the daily experience of joinery. A door that closes softly, a drawer that runs smoothly when full and a shutter that still aligns after years of use are the result of hinges, channels and lifts chosen for the weight they actually carry. We list the hardware by function and load, not only by brand, and we agree what happens if a component is discontinued, because mechanisms do change and a fitted kitchen should not depend on a single supplier staying still.',
+      'Measurement comes after the finishes, not before them. A carcass dimensioned from a bare shell will not fit once flooring and ceiling are in, and a wardrobe measured before the skirting is fixed will need a scribe that nobody allowed for. We measure after the wet trades and the floor are complete, check the walls for plumb and the corners for square, and agree the visible tolerances in writing so there is a shared expectation of what a scribe can and cannot hide.',
     ],
     scope: [
       'Modular kitchens with work-triangle planning',
@@ -531,6 +580,10 @@ export const services: Service[] = [
         q: 'Do you make custom sizes?',
         a: 'Yes. Units are fabricated to measured sizes so gaps, services and ceiling heights are accommodated properly instead of being closed with oversized fillers.',
       },
+      {
+        q: 'Can a modular kitchen design and custom wardrobes be planned together?',
+        a: 'They should be. The modular kitchen, wardrobe design and any custom furniture are measured after the flooring and ceiling are complete, share the same board and edge specification, and are sequenced so that one trade is not cutting into another trade\'s finished work.',
+      },
     ],
     related: ['interior-design-and-execution', 'wall-design-and-finishes', 'residential-projects'],
     articles: ['modular-kitchen-planning-layout-storage-and-finish-decisions', 'wardrobe-planning-internal-storage-shutters-and-hardware'],
@@ -545,6 +598,7 @@ export const services: Service[] = [
     metaDescription:
       'Feature walls, panelling, texture paints, wallpapers and polished plaster specified for durability, repairability and the light in each room.',
     summary: 'Feature walls and finishes detailed for durability and repair.',
+    keywordCluster: keywords['wall-design-and-finishes'],
     image: '/images/fluted-feature-wall',
     imageAlt: 'Fluted timber feature wall behind a slim console with warm accent lighting',
     intro: [
@@ -552,6 +606,10 @@ export const services: Service[] = [
       'A feature wall is a decision about emphasis. Fluted panelling adds depth and rhythm and can hide an uneven wall; a textured plaster gives a soft, continuous surface that changes through the day; wallpaper brings pattern and colour at a lower cost but needs a smoother substrate and a careful installation. Using one strong treatment in a room and letting everything else recede almost always reads better than treating every wall as a feature.',
       'Durability differs enormously. Paint is cheap and repairable; a textured finish is beautiful but difficult to patch invisibly; veneer panelling is warm but sensitive to humidity and direct sun; vinyl wallpaper tolerates cleaning better than paper. We match the finish to the room — a hallway needs scrub resistance, a bedroom can afford something more delicate.',
       'Lighting changes everything. A dark matte finish in a north-facing room can feel heavy; a gloss finish under a downlight can produce glare. We review finish samples in the actual room at different times of day where possible, because a colour that looks perfect in a showroom can read quite differently at home.',
+      'Light is the first finish. The same texture reads as a soft wash in a north-facing room and as a hard shadow under a downlight, and a paint that looks calm on a large sample can look chalky or plasticky once it is across a whole wall. We review finish samples in the room they are going into, at the time of day the room is most used, and we agree the sheen level as well as the colour, because sheen is what most people notice without being able to name.',
+      'Each finish family has its own repair story, and that story is part of the choice. Paint can be touched in; wallpaper rarely can without a visible join; a veneer panel can be replaced as a panel but not patched; a textured coating can be reworked by a skilled hand but never matched invisibly. We say plainly how each wall will age and how it will be repaired, so that the finish chosen for a hallway with prams and bicycles is not the same as the one chosen for a feature wall in a quiet room.',
+      'Walls are shared by almost every trade, which is why sequencing decides the result. Electrical boxes, air-conditioning pipes, television brackets, concealed cisterns and wall lights all land on the same surface, and each one is a patch waiting to happen if it arrives after the finish. We fix the positions first, complete the walls, then protect them while the joinery and the flooring finish, and we schedule the final coat as late as the programme allows.',
+      'Sampling is where the arguments are avoided. A painted board, a texture mock-up and a panel offcut reviewed in daylight and under the room light will settle more decisions than a page of descriptions, and they give everyone the same reference when the work is on site. Where a finish needs a specialist applicator, we agree the sample that applicator will work to, so that the approved sample and the delivered wall are the same thing.',
     ],
     scope: [
       'Feature walls in fluted timber, veneer, laminate and MDF profiles',
@@ -608,6 +666,10 @@ export const services: Service[] = [
         q: 'Can we use wallpaper in a bathroom?',
         a: 'Only with a product rated for humid environments and a well-ventilated room. In most bathrooms a moisture-tolerant paint or tile is the more reliable choice.',
       },
+      {
+        q: 'When should we choose fluted wall panels instead of texture paint?',
+        a: 'Fluted wall panels add depth and shadow, and suit a feature wall design where the lighting will graze the surface. Texture paint is quieter, easier to repair and works across large areas. We compare both in the actual light of the room before the finish is fixed.',
+      },
     ],
     related: ['false-ceiling-and-electrical', 'wooden-and-modular', 'tiles-and-flooring'],
     articles: ['how-lighting-and-ceiling-design-work-together'],
@@ -618,10 +680,11 @@ export const services: Service[] = [
     number: '08',
     title: 'Commercial Projects',
     h1: 'Commercial interiors planned around operations, not just appearance',
-    metaTitle: 'Commercial Interior Projects | ARCHGRID STUDIO',
+    metaTitle: 'Commercial Interior Design & Office Fit Out | ARCHGRID STUDIO',
     metaDescription:
-      'Office, retail and hospitality interior fit-outs planned around workflow, acoustics, services and phased delivery that keeps your business running.',
+      'Commercial interior design and office fit out for workplaces, retail and showrooms: space planning, services coordination and phased delivery around a live business.',
     summary: 'Offices and retail fit-outs planned around how the business runs.',
+    keywordCluster: keywords['commercial-projects'],
     image: '/images/office-interior',
     imageAlt: 'Open-plan office with glass meeting rooms, timber slat ceiling and task lighting',
     intro: [
@@ -629,6 +692,10 @@ export const services: Service[] = [
       'We begin with the operational brief: headcount and growth, meeting culture, privacy needs, storage, deliveries, staff facilities, opening hours and any constraints from the landlord or the building services. From that we produce a layout that can be tested against a real working day, not just a mood board. Circulation widths, sightlines and the position of noisy or private functions are settled early because they are expensive to change later.',
       'Acoustics and services separate a professional fit-out from a decorative one. A glass meeting room needs an acoustic strategy; an open ceiling needs a plan for reverberation; a server or comms room needs cooling and access. Lighting is designed to the task — screen-based work, retail display and food service all need different colour temperatures and illuminance levels.',
       'Phasing is often the deciding factor. Many clients cannot vacate the premises, so work is sequenced around trading hours, temporary partitions and weekend milestones. A realistic programme that acknowledges the constraint is more valuable than an optimistic one that ignores it.',
+      'Operations rarely pause for a fit-out. A working office, a trading showroom or a clinic with appointments has to keep serving people while the space around it changes, which makes phasing part of the design rather than a site instruction. We agree which areas can close and when, what happens to noise and dust, how deliveries and waste move through the building, and which works can only happen outside business hours, then build the programme around those constraints.',
+      'The customer journey and the durability of the specification are the same conversation. A reception, a waiting area and a corridor are read in the first thirty seconds and then used by hundreds of people a week, so the finishes that look best under a rendering may not be the ones that survive trolleys, cleaning chemicals and direct sun. We match finish to exposure, plan wayfinding so that a first-time visitor does not need to ask, and keep the brand expression where it will actually be seen.',
+      'Commercial work brings more consultants into the same drawing. Fire safety, accessibility, ventilation, electrical capacity and the rules of the building owner all constrain what can be built, and each has an owner. We coordinate our drawings with those consultants, confirm what the base build provides before assuming it, and record the assumptions in the quotation so that responsibility is clear. Where a compliance decision belongs to a specialist, we say so rather than absorbing it silently.',
+      'Handover in a commercial project is also a handover of knowledge. The people who will clean, secure and maintain the space are usually not the people who commissioned it, so the file has to make sense to them: finish schedules, cleaning guidance, equipment locations, access panels and the names of who to call about what. A building that is easy to operate is part of the design, not an administrative afterthought.',
     ],
     scope: [
       'Workplace strategy, space planning and test-fits',
@@ -685,6 +752,10 @@ export const services: Service[] = [
         q: 'How is a commercial project priced?',
         a: 'As an itemised quotation after the brief and survey, with a clear scope, exclusions and a change-order route. We do not publish a per-square-foot figure because it would be misleading across such different briefs.',
       },
+      {
+        q: 'Do you take on retail interior design and showroom interior design as well as office fit out?',
+        a: 'Yes. Commercial interior design work covers offices, retail interior design, showroom interior design and workspace design, and the same phased approach applies: what stays open, what closes, and how the customer or staff route is protected during the work.',
+      },
     ],
     related: ['aluminium-and-glass', 'epoxy-flooring', 'interior-design-and-execution'],
     articles: ['planning-an-office-fit-out-with-minimal-operational-disruption'],
@@ -695,10 +766,11 @@ export const services: Service[] = [
     number: '09',
     title: 'Residential Projects',
     h1: 'Residential interiors designed for the way your household actually lives',
-    metaTitle: 'Residential Interior Projects | ARCHGRID STUDIO',
+    metaTitle: 'Residential Interior Design & Execution | ARCHGRID STUDIO',
     metaDescription:
-      'Home interiors for apartments, villas and renovations: layout, storage, lighting and finishes planned around family routines and long-term maintenance.',
+      'Residential interior design and execution for apartments and houses: space planning, storage, lighting and finishes, including full house renovation and single-room work.',
     summary: 'Homes planned around family routines and long-term upkeep.',
+    keywordCluster: keywords['residential-projects'],
     image: '/images/residential-exterior',
     imageAlt: 'Modern two-storey residence at dusk with warm interior lighting and a landscaped entrance',
     intro: [
@@ -706,6 +778,9 @@ export const services: Service[] = [
       'We start with the household, not the style. How many people, what ages, whether anyone works from home, how often guests stay, whether there are pets, what is stored and where. A layout that suits a couple working from home is wrong for a family with two young children, even in the same apartment. The plan is tested against a weekday morning and a weekend evening before it is drawn in detail.',
       'Storage is planned as a system rather than a series of cupboards. Entry storage for shoes and keys, utility storage for cleaning equipment, seasonal storage for luggage and bedding, and everyday storage within easy reach in each room. When storage is planned by category, the visible surfaces stay clear, which is what makes a home look considered long after the photographs are taken.',
       'Renovations add their own layer of complexity: what can be kept, what must be replaced, and how to live through the work. We survey the existing services honestly, because a bathroom that looks fine may have pipework at the end of its life. Where something can be retained and refurbished rather than replaced, we say so — it is usually better for both budget and waste.',
+      'Storage is easier to plan by category than by volume. Clothes, shoes, linen, luggage, cleaning equipment, pantry stock, utensils and the things that only come out twice a year all behave differently, and a wardrobe designed around a total number of shelves will not suit any of them. We list the categories with the household, size the internal divisions to the things that will actually go in them, and keep a share of adjustable shelving for what changes later.',
+      'Renovating a home that people are living in is a logistics problem as much as a design one. Dust control, protection of retained finishes, a working kitchen or bathroom for as long as possible, and a clear sequence for when each room becomes unavailable all decide whether a family can stay through the work. We agree that sequence in writing, keep a single point of contact on site, and plan the noisy trades for the hours that disturb least.',
+      'A home also has to accommodate change. A study that becomes a nursery, a parent who stays for longer, a lift that may be needed later, a business run from the dining table: none of these can be predicted exactly, but the wiring, the door widths and the positions of services can be planned so that adapting the space later does not mean opening it up. We design the fixed elements for the long term and let the furniture carry the flexibility.',
     ],
     scope: [
       'Full-home interiors for apartments, villas and independent houses',
@@ -762,6 +837,10 @@ export const services: Service[] = [
         q: 'What should we decide before work starts?',
         a: 'Layout, finishes, appliances and any built-in equipment. Late changes to those are the most common cause of delay, so we work through them at design stage with a decision list.',
       },
+      {
+        q: 'Do you handle apartment interior design, house renovation and single-room work?',
+        a: 'Yes. Residential interior design can cover a full apartment interior design or house renovation, or a focused piece of work such as living room design, bedroom interior design or a kitchen upgrade, with the scope written to match what the household actually needs.',
+      },
     ],
     related: ['interior-design-and-execution', 'wooden-and-modular', 'tiles-and-flooring'],
     articles: ['how-to-plan-a-home-interior-project-from-brief-to-handover', 'wardrobe-planning-internal-storage-shutters-and-hardware'],
@@ -772,10 +851,11 @@ export const services: Service[] = [
     number: '10',
     title: 'HVAC Solutions',
     h1: 'HVAC solutions coordinated with the ceiling and the room',
-    metaTitle: 'HVAC Solutions | ARCHGRID STUDIO',
+    metaTitle: 'HVAC Solutions & Air Conditioning | ARCHGRID STUDIO',
     metaDescription:
-      'Air-conditioning and ventilation planning coordinated with ceiling design, duct routes and interior layouts for comfortable, quiet, efficient rooms.',
+      'HVAC solutions coordinated with ceiling design, ducting work and interior layouts: air conditioning installation planning, ventilation and maintenance access.',
     summary: 'Air-conditioning and ventilation planned with the ceiling, not after it.',
+    keywordCluster: keywords['hvac-solutions'],
     image: '/images/ceiling-lighting',
     imageAlt: 'Ceiling with concealed services and a linear diffuser detail above a seating area',
     intro: [
@@ -783,6 +863,10 @@ export const services: Service[] = [
       'The first question is load, not brand. Room volume, glazing area and orientation, occupancy and the heat given off by equipment all determine capacity. Oversizing is as much a problem as undersizing: a unit that is too large cools quickly, switches off, and leaves the room feeling clammy because it has not run long enough to remove humidity. A correctly sized system runs steadily and quietly.',
       'Distribution matters as much as capacity. A cassette in the centre of a room throws air in four directions; a ducted system can deliver through linear diffusers that disappear into the ceiling and spread air gently. Where a ceiling cannot be lowered, a high-wall unit may be the honest choice. The layout, the furniture and the ceiling all have to agree about where the air enters and leaves.',
       'Ventilation is often forgotten. Fresh air, extract in kitchens and bathrooms, and a path for stale air to leave are part of the system. In tightly sealed modern interiors, planned ventilation is what keeps air quality acceptable, and it should be designed with the air-conditioning rather than added afterwards.',
+      'Cooling capacity is a calculation, not an estimate from the floor area. Orientation, glazing, occupancy, equipment loads, insulation and the way the rooms connect all change the answer, and an undersized system runs continuously while an oversized one short-cycles, cools unevenly and leaves the space feeling clammy. We coordinate the calculation with a qualified mechanical engineer, then design the interiors around the equipment the calculation actually requires.',
+      'Ducts, ceilings and acoustics have to be resolved together. A duct route decides where the ceiling can drop and where it must stay high; a return path decides whether a room is comfortable or draughty; the position of an indoor unit decides whether the noise sits above a bed or a desk. We draw the routes in section alongside the ceiling layout, agree grille positions with the lighting and the furniture, and check that the space left for maintenance is real rather than nominal.',
+      'Condensate, access and commissioning decide how the system behaves after handover. A drain that cannot be reached, a filter that needs a ladder, or a unit commissioned without a record of its settings will all cost more over the life of the building than the equipment did. We show the drainage route on the drawing, keep access panels on the circulation side, and hand over the commissioning record with the maintenance schedule, because a system is only as good as the day it was balanced.',
+      'The visible part of an air-conditioning system is small, which is why the invisible decisions matter. Ceiling grilles, linear diffusers and exposed units all affect how a room looks and sounds, and a slim unit chosen to preserve a ceiling line may cost more in duct length than an alternative placed elsewhere. We compare those trade-offs on the drawing, before the ceiling is closed and before the structural openings are made.',
     ],
     scope: [
       'Cooling load assessment and equipment capacity planning',
@@ -838,6 +922,10 @@ export const services: Service[] = [
       {
         q: 'What about noise from the unit?',
         a: 'Indoor unit noise is checked at the lowest comfortable speed, and ducted systems are specified with acoustic lining where needed. A quiet bedroom needs a different specification from a busy shop floor.',
+      },
+      {
+        q: 'Is an HVAC design review needed before the ceiling design is fixed?',
+        a: 'Yes. HVAC design, ducting work and the ventilation system all live in the ceiling void, so the ceiling depth, the grille positions and the access panels are agreed together. Reviewing the air-conditioning installation early is cheaper than lowering a ceiling that has already been built.',
       },
     ],
     related: ['false-ceiling-and-electrical', 'commercial-projects', 'interior-design-and-execution'],

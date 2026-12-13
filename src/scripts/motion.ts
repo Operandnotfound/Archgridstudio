@@ -29,7 +29,7 @@ export function initReveals(): void {
 }
 
 export function initThread(): void {
-  const timeline = document.querySelector<HTMLElement>('.timeline');
+  const timeline = document.querySelector<HTMLElement>('[data-thread]');
   if (!timeline) return;
 
   const step = (): void => {

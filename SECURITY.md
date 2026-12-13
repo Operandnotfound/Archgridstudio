@@ -55,7 +55,7 @@ The only dynamic endpoints are `POST /api/enquiry.php`, `POST /api/chat-log.php`
   `form_started`), and rate limiting — 5 enquiries per hour per IP hash, 3 for chatbot
   handoffs.
 - **Origin check:** same-origin `Origin`/`Referer` required for JSON submissions.
-- **Optional Turnstile** (Cloudflare) behind `TURNSTILE_ENABLED`; off by default, and
+- **Optional Turnstile** (Cloudflare) behind `TURNSTILE_SECRET`; off by default, and
   the form works without it.
 - **Storage:** PDO prepared statements only, no string concatenation into SQL, no
   dynamic identifiers.
@@ -65,7 +65,8 @@ The only dynamic endpoints are `POST /api/enquiry.php`, `POST /api/chat-log.php`
 ### IP handling
 
 IPs are never stored raw: rate limiting and consent records use
-`hash_hmac('sha256', ip, IP_HASH_SALT)`. Changing the salt rotates all hashes. This
+`hash_hmac('sha256', ip, IP_HASH_SALT)`, with `APP_KEY` as a fallback for an existing
+`.env`. Changing the salt rotates all hashes without touching sessions. This
 supports the DPDP-style data-minimisation position documented in the Privacy Policy.
 
 ### Chat log endpoint

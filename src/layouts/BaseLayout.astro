@@ -102,7 +102,7 @@ const preload = preloadImage ? absImage(preloadImage) : null;
 
     <script is:inline src="/scripts/boot.js"></script>
   </head>
-  <body class={bodyClass} data-hero={heroImage ? 'true' : undefined}>
+  <body class={bodyClass || undefined} data-hero={heroImage ? 'true' : undefined}>
     <a class="skip-link" href="#main">Skip to main content</a>
     <canvas id="webgl-stage" aria-hidden="true" tabindex="-1"></canvas>
     <div class="gold-wipe" aria-hidden="true"></div>

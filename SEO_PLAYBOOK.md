@@ -61,6 +61,30 @@ the question behind it. This avoids pages competing with each other.
 | `/services/hvac-solutions/` | HVAC and air conditioning | Lighting and ceiling design |
 | `/contact/` | enquiry | What a quotation should include |
 
+### The deck's keyword cluster for each service page
+
+The deck (section 2, pages 5–6) gives each service a cluster of phrases. They are stored
+once in `src/data/keywords.json`, imported by `services.ts`, and checked by
+`node scripts/check-keywords.mjs`, which fails the build if a page carries fewer than
+three of its phrases, repeats one more than 18 times inside `<main>`, or turns an alt
+attribute into a keyword list. This is the map to write against:
+
+| Page | Cluster (deck pp5–6) |
+| --- | --- |
+| `/services/interior-design-and-execution/` | interior design, interior designers, interior design and execution, turnkey interior design, space planning, 3D interior design, residential interior design, commercial interior design |
+| `/services/false-ceiling-and-electrical/` | false ceiling, gypsum ceiling, POP ceiling design, false ceiling contractor, ceiling lighting design, cove lighting, electrical layout, ceiling design and installation |
+| `/services/tiles-and-flooring/` | flooring, tiles, tile installation, marble flooring, granite flooring, wooden flooring, floor renovation, premium floor tiles |
+| `/services/epoxy-flooring/` | epoxy flooring, epoxy floor coating, metallic epoxy flooring, industrial epoxy flooring, decorative epoxy floor, resin flooring, epoxy flooring contractor |
+| `/services/aluminium-and-glass/` | aluminium work, glass work, aluminium windows, aluminium doors, glass partitions, office glass partitions, aluminium glass façade, glazing contractor |
+| `/services/wooden-and-modular/` | modular work, modular kitchen, modular kitchen design, wardrobe design, custom wardrobes, TV unit design, custom furniture, carpentry and joinery |
+| `/services/wall-design-and-finishes/` | wall design, wall panels, fluted wall panels, decorative wall panels, texture paint, wallpaper installation, feature wall design, interior wall finishes |
+| `/services/commercial-projects/` | commercial interior design, office interior design, retail interior design, showroom interior design, office fit out, commercial renovation, workspace design |
+| `/services/residential-projects/` | residential interior design, home interior design, modern home interiors, apartment interior design, house renovation, living room design, bedroom interior design |
+| `/services/hvac-solutions/` | HVAC solutions, air conditioning installation, HVAC design, ventilation system, ducting work, residential HVAC, commercial HVAC |
+
+The clusters are targets for prose that a reader would still recognise as English — not
+a list to paste. Current measurements (2026-12-13) are in `AUDIT.md` §1.
+
 **Pattern:** commercial page converts, article earns the click and links to the service
 page with a specific, honest anchor (“Tiles and flooring”, not “best interior designer
 in Delhi”).

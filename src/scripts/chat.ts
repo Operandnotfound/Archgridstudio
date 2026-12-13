@@ -105,8 +105,25 @@ export function initChat(): void {
     return intent.answer ?? '';
   };
 
+  /**
+   * Lead handoff: the form opens with the topic already in it, so the visitor
+   * does not have to restate the question they just asked. The parameter is a
+   * fixed topic id from the knowledge base, never anything the visitor typed.
+   */
+  const enquiryHref = (topic: string): string => `/contact/?topic=${encodeURIComponent(topic)}`;
+
+  const withTopics = (intent: KbIntent): Array<{ label: string; href: string }> => {
+    const links = (intent.links ?? []).map((link) =>
+      link.href === '/contact/' || link.href === '/contact/?topic=' ? { ...link, href: enquiryHref(intent.id) } : link,
+    );
+    if (!links.some((link) => link.href.startsWith('/contact/'))) {
+      links.push({ label: intent.id === 'human-handoff' ? 'Talk to the team' : 'Start an enquiry', href: enquiryHref(intent.id) });
+    }
+    return links;
+  };
+
   const respondToIntent = (intent: KbIntent): void => {
-    addMessage(intent.configDriven ? resolveConfigAnswer(intent) : intent.answer ?? '', 'bot', intent.links);
+    addMessage(intent.configDriven ? resolveConfigAnswer(intent) : intent.answer ?? '', 'bot', withTopics(intent));
     setChips(intent.chips.length ? intent.chips : [{ label: 'How do I start?', query: 'how do I start' }]);
   };
 
@@ -125,7 +142,7 @@ export function initChat(): void {
         respondToIntent(result.intent);
       } else {
         addMessage(kb!.fallback.answer, 'bot', [
-          { label: 'Start an enquiry', href: '/contact/' },
+          { label: 'Start an enquiry', href: enquiryHref('out-of-scope') },
           { label: 'Services', href: '/services/' },
         ]);
         setChips(

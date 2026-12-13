@@ -38,8 +38,63 @@ function setError(form: HTMLFormElement, field: string, message: string): void {
   }
 }
 
+
+/**
+ * Chat-to-form handoff. The assistant links to /contact/?topic=<intent id>; the
+ * topic is a fixed id from the knowledge base, so nothing the visitor typed is
+ * ever put in a URL. The matching service is ticked and the brief gets a short,
+ * editable opening line. Without JavaScript the parameter is simply ignored and
+ * the form works as normal.
+ */
+const TOPICS: Record<string, { label: string; service?: string }> = {
+  'svc-interior': { label: 'interior design and execution', service: 'interior-design-and-execution' },
+  'svc-ceiling': { label: 'false ceiling and electrical work', service: 'false-ceiling-and-electrical' },
+  'svc-tiles': { label: 'tiles and flooring', service: 'tiles-and-flooring' },
+  'svc-epoxy': { label: 'epoxy flooring', service: 'epoxy-flooring' },
+  'svc-aluminium': { label: 'aluminium and glass work', service: 'aluminium-and-glass' },
+  'svc-wood': { label: 'wooden and modular work', service: 'wooden-and-modular' },
+  'svc-wall': { label: 'wall design and finishes', service: 'wall-design-and-finishes' },
+  'svc-commercial': { label: 'a commercial interior project', service: 'commercial-projects' },
+  'svc-residential': { label: 'a residential interior project', service: 'residential-projects' },
+  'svc-hvac': { label: 'HVAC coordination', service: 'hvac-solutions' },
+  quotation: { label: 'what a quotation includes' },
+  documentation: { label: 'project documentation' },
+  process: { label: 'the eight-step process' },
+  pricing: { label: 'budget and quotation' },
+  timelines: { label: 'programme and start dates' },
+  warranty: { label: 'warranty and aftercare' },
+  'human-handoff': { label: 'speaking to the team' },
+  portfolio: { label: 'the design gallery' },
+};
+
+function applyTopic(form: HTMLFormElement): void {
+  const topic = new URLSearchParams(window.location.search).get('topic');
+  if (!topic || !Object.hasOwn(TOPICS, topic)) return;
+  const entry = TOPICS[topic];
+  if (!entry) return;
+
+  if (entry.service) {
+    const chip = form.querySelector<HTMLInputElement>(`input[name="services[]"][value="${entry.service}"]`);
+    if (chip && !chip.checked) chip.checked = true;
+  }
+
+  const brief = form.querySelector<HTMLTextAreaElement>('[name="brief"]');
+  const opening = `I would like to ask about ${entry.label}.`;
+  if (brief && brief.value.trim() === '') {
+    brief.value = `${opening}\n\n`;
+    brief.setSelectionRange(brief.value.length, brief.value.length);
+  }
+
+  const note = form.querySelector<HTMLElement>('[data-topic-note]');
+  if (note) {
+    note.textContent = `Carried over from the assistant: ${entry.label}. Edit anything you like before sending.`;
+    note.hidden = false;
+  }
+}
+
 export function initEnquiryForm(): void {
   document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach((form) => {
+    applyTopic(form);
     const status = form.parentElement?.querySelector<HTMLElement>('[data-form-error]') ?? null;
     const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
     const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-form-step]')];

@@ -177,6 +177,20 @@ html[data-motion='reduced'] .spiral { display: none; }
 html[data-tier='0'] .spiral-list,
 html[data-motion='reduced'] .spiral-list { display: grid; }
 .spiral-list { gap: var(--s-5); }
+.spiral__skip-wrap { margin-top: var(--s-4); text-align: center; }
+.spiral__skip {
+  display: inline-block;
+  padding: var(--s-2) var(--s-4);
+  font-family: var(--font-ui);
+  font-size: var(--f--1);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  border-bottom: 1px solid rgb(185 142 62 / 0.4);
+}
+.spiral__skip:hover { color: var(--c-gold-light); border-bottom-color: var(--c-gold); }
+html[data-tier='0'] .spiral__skip-wrap,
+html[data-motion='reduced'] .spiral__skip-wrap { display: none; }
 
 /* ---- Infinite gallery ---------------------------------------------------- */
 .gallery { position: relative; }
@@ -407,6 +421,15 @@ html[data-motion='reduced'] .hand-cursor[data-state='wave'] svg,
 
 @media (hover: none), (pointer: coarse) { .hand-cursor { display: none !important; } }
 html[data-motion='reduced'] .hand-cursor { display: none !important; }
+
+.form-topic-note {
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-left: 2px solid var(--c-gold);
+  background: rgb(185 142 62 / 0.08);
+  color: var(--c-text-muted);
+  font-size: var(--f--1);
+}
 
 /* ---- Chatbot ------------------------------------------------------------- */
 .chat-launcher {

@@ -22,7 +22,7 @@ Effects always yield.
 | Native scroll everywhere | `src/scripts/spiral.ts` uses ScrollTrigger on the window | No wheel listeners, no scroll-jacking: `grep -r "wheel" src/scripts` returns only the gallery's horizontal drag |
 | Links look like links, buttons look like buttons | `styles/components.css` | Gold underline on prose links; `<a>` never styled as a bare div |
 | Cursor change is additive | `scripts/cursor.ts` | The system cursor is never hidden; the hand is drawn beside it |
-| Cursor reinforces the familiar affordance | `cursor.ts` states `point`/`grab`/`grabbing`/`push`/`write`/`wave` | The hand never *changes* what a control does: `grab` only appears where dragging already works, `write` only over a real field |
+| Cursor reinforces the familiar affordance | `cursor.ts` states `point`/`grab`/`grabbing`/`push`/`write`/`wave` | `grab` only where dragging already works, `write` only over a real field (quill + ink flourish), `wave` only over the assistant launcher; every animation is disabled under reduced motion, leaving the static shape |
 
 ## 2. Hick's law — fewer choices, faster decisions
 
@@ -34,6 +34,7 @@ Effects always yield.
 | Chatbot chips ≤ 4 | `scripts/chat.ts` renders at most 4; KB `fallback.chips` has 3 | Ask an unknown question: three chips |
 | Progressive disclosure | Enquiry form: 3 steps, one decision group each | “Step 1 of 3” visible on load with JS |
 | Ten services never as a wall | Three labelled clusters (see Miller) | `/services/`, spiral, form picker |
+| The assistant's answer leads somewhere | Every answer offers the form with `?topic=<intent>`; the form ticks the matching service and seeds an editable first line | Ask about epoxy, follow "Start an enquiry", land on `/contact/?topic=svc-epoxy` |
 
 ## 3. Fitts's law — big, close targets
 
@@ -73,7 +74,7 @@ Cancellation of animations is handled by the two global durational tokens
 | Grouping | Implementation |
 | --- | --- |
 | 10 services → 3 clusters: **Spaces** (interior design & execution, residential, commercial) · **Finishes and joinery** (false ceiling, tiles & flooring, epoxy, wall finishes, wooden & modular) · **Envelope and systems** (aluminium & glass, HVAC) | `clusters` in `src/data/services.ts`, used by `/services/`, the Action Spiral station labels and the form's service picker |
-| Process → 8 steps in 2 groups of 4 | `/process/`, steps 1–4 “Brief and design”, 5–8 “Build and hand over” |
+| Process → 8 steps in 2 groups of 4 | `/process/`: “Brief and design” (steps 01–04) and “Build and hand over” (05–08), each its own `<ol>`, one Ariadne thread across both |
 | Long pages carry a contents list | `/process/`, service pages, articles with ≥ 6 sections |
 | Paragraphs ≤ ~75 words | `scripts/lint.mjs` warns on long prose blocks |
 | FAQs as accordions | `<details class="faq__item">` |
@@ -86,8 +87,8 @@ cluster disappears entirely — no empty headings.
 | Surface | Signal |
 | --- | --- |
 | Enquiry form | “Step 1 of 3”, three step dots with done/active states, endowed start (step 1 prefilled with nothing to decide beyond a name) |
-| Process page | Gold Ariadne thread fills as the eight steps pass, `data-thread` progress |
-| Action Spiral | `role="progressbar"` bar + circular ring (`--ring`) + “Station n of 10” |
+| Process page | Gold Ariadne thread fills on `[data-thread]` as the two groups pass; step headings now sit under group headings (h2 → h3 → h4) |
+| Action Spiral | `role="progressbar"` bar + circular ring (`--ring`) + “Station n of 10”, plus a “Skip to list view” anchor for anyone who does not want the sequence |
 | Zero-G | Never gates content; the enquiry CTA is always reachable |
 
 ## 8. Aesthetic–usability effect

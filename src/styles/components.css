@@ -581,7 +581,34 @@
 .page-hero__aside { font-size: var(--f-0); color: var(--c-text-muted); }
 
 /* ---- Process / timeline --------------------------------------------------- */
-.timeline { position: relative; display: grid; gap: var(--s-8); padding-left: var(--s-8); }
+/* The thread lives on the wrapper so it runs unbroken across both groups of
+   four steps; each group keeps its own list and label. */
+.process-flow { position: relative; padding-left: var(--s-8); }
+.process-flow::before {
+  content: '';
+  position: absolute;
+  left: 7px; top: 8px; bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--c-gold), rgb(185 142 62 / 0.12));
+  transform-origin: top;
+  transform: scaleY(var(--thread-progress, 0));
+  transition: transform 120ms linear;
+}
+.process-group + .process-group { margin-top: var(--s-10); }
+.process-group__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  margin-bottom: var(--s-6);
+  font-family: var(--font-vintage);
+  font-size: var(--f-0);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+}
+.process-group__title span { color: var(--c-text-faint); }
+.timeline { position: relative; display: grid; gap: var(--s-8); padding-left: var(--s-5); }
+.timeline__title { font-family: var(--font-display); font-size: var(--f-2); font-weight: 500; }
 .timeline::before {
   content: '';
   position: absolute;

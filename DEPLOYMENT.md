@@ -104,38 +104,43 @@ Using hPanel **Files → File Manager** (or FTP):
 Copy `private/.env.example` to `private/.env` and fill it in:
 
 ```ini
+# --- required -------------------------------------------------------------
 APP_ENV=production
 APP_URL=https://archgridstudio.com
+APP_KEY=…                  # 64 random hex characters; signs nothing user-visible but rotates IP hashes
+IP_HASH_SALT=…             # 32+ random characters; salts IP and user-agent hashes
 
 DB_HOST=localhost
+DB_PORT=3306
 DB_NAME=u123456_archgrid
 DB_USER=u123456_archgrid
 DB_PASS=…
 
-MAIL_TRANSPORT=smtp
 SMTP_HOST=smtp.hostinger.com
 SMTP_PORT=465
-SMTP_SECURE=ssl
+SMTP_ENCRYPTION=ssl
 SMTP_USER=studio@archgridstudio.com
 SMTP_PASS=…
 MAIL_FROM=studio@archgridstudio.com
 MAIL_FROM_NAME=ARCHGRID STUDIO
-MAIL_TO=studio@archgridstudio.com
+MAIL_TO_COMPANY=studio@archgridstudio.com
 
 RETENTION_MONTHS=24
 CHAT_RETENTION_DAYS=90
-IP_HASH_SALT=…            # any long random string; used to hash IPs for rate limits
-TURNSTILE_ENABLED=false
-TURNSTILE_SITE_KEY=
-TURNSTILE_SECRET_KEY=
+
+# --- optional -------------------------------------------------------------
+TURNSTILE_SECRET=          # leave empty; Turnstile stays off
 ```
+
+This block is copied from `php/private/.env.example`, which is the single source of
+truth for the names. If you add a key, add it there too.
 
 Rules:
 
 - Generate `IP_HASH_SALT` with a password manager (32+ characters).
-- `MAIL_TO` is the inbox that receives enquiries. It may equal `MAIL_FROM`.
-- Leave Turnstile disabled unless you have keys; the honeypot, minimum fill time and
-  rate limits work without it.
+- `MAIL_TO_COMPANY` is the inbox that receives enquiries. It may equal `MAIL_FROM`.
+- Leave `TURNSTILE_SECRET` empty unless you have keys; the honeypot, minimum fill time
+  and rate limits work without it.
 - File permissions: `private/.env` → **600** if your plan allows, otherwise 644.
 - Never put `.env` inside `public_html/`.
 
@@ -285,7 +290,7 @@ live in `private/` — so a rollback never loses enquiries.
 | --- | --- | --- |
 | 500 on every PHP page | `.env` missing or unparseable | Check `private/.env` exists and has no quotes/spaces around values |
 | `/healthz.php` returns 503 | Database connection failing | Recheck `DB_*` values; confirm the user is granted on that database |
-| Enquiries stored but no email | SMTP credentials or port | Use `smtp.hostinger.com`, port 465, `SMTP_SECURE=ssl`; check `email_status` and `private/logs` |
+| Enquiries stored but no email | SMTP credentials or port | Use `smtp.hostinger.com`, port 465, `SMTP_ENCRYPTION=ssl`; check `email_status` and `private/logs` |
 | Form returns 429 | Rate limit hit (5/hour per IP) | Expected; wait, or raise the limit in `api/enquiry.php` |
 | `/admin/` shows a blank page | PHP fatal in an include | Check hPanel → **Advanced → Error Log** |
 | Assets 404 after upload | Hidden files skipped | Re-upload with “show hidden files” enabled |

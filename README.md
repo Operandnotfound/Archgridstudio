@@ -36,6 +36,8 @@ npm run dev            # http://localhost:4321
 | `npm run lint` | Source lint + PHP static review |
 | `npm run check-links` | Internal links, assets and fragments |
 | `npm run check-duplicates` | Fails if a substantial paragraph repeats across pages |
+| `npm run check:spec` | 40 assertions from the build brief: nav, hero copy, clusters, intro length, process groups, form fields, schema, legal, chatbot |
+| `npm run check:keywords` | Every service page carries its deck keyword cluster, without stuffing |
 | `npm run check-headers` | `.htaccess` security/caching rules |
 | `npm run smoke-test` | Post-deploy HTTP checks (`-- --base https://…`) |
 
@@ -89,6 +91,30 @@ scripts/                    ← build, audit and verification tooling
 tests/                      ← unit (node:test), e2e (Playwright), php
 public/                     ← fonts, generated images, favicons, boot.js
 ```
+
+---
+
+## Fonts — where the files come from and where they go
+
+The three families are **SIL Open Font License 1.1** and are self-hosted; the site
+never calls Google Fonts or any CDN. The WOFF2 binaries in `public/fonts/` are the
+latin-subset builds shipped by the pinned `@fontsource/*` packages and are copied by
+`npm run fonts` (`scripts/fetch-fonts.mjs`).
+
+To replace them with files downloaded by hand — the only step an offline machine
+cannot do for you — fetch the **official** originals and rename as follows:
+
+| Family | Official source | Download | Put this file in `public/fonts/` | Licence text |
+| --- | --- | --- | --- | --- |
+| Cormorant Garamond (display) | Google Fonts → github.com/google/fonts `ofl/cormorantgaramond` | `CormorantGaramond-Regular.ttf`, `-Medium.ttf`, `-SemiBold.ttf`, `-Italic.ttf` | `cormorant-garamond-400.woff2`, `-500.woff2`, `-600.woff2`, `-400i.woff2` (convert with `fonttools` or any WOFF2 tool) | `CormorantGaramond-OFL.txt` |
+| Jost (UI/body) | github.com/indestructible-type/Jost | `Jost-300.ttf`, `Jost-400.ttf`, `Jost-500.ttf` | `jost-300.woff2`, `jost-400.woff2`, `jost-500.woff2` | `Jost-OFL.txt` |
+| IM Fell English SC (captions) | Google Fonts → `ofl/imfellenglishsc` | `IMFellEnglishSC-Regular.ttf` | `im-fell-english-sc-400.woff2` | `IMFellEnglishSC-OFL.txt` |
+
+Rules that keep the build honest: exactly **two** families are preloaded
+(`cormorant-garamond-500` and `jost-400`); every file is WOFF2 with `font-display: swap`;
+the `*-OFL.txt` licence text ships in the same folder and in the deploy bundle; if you
+add a weight, add only the subset you use. See `public/fonts/FONTS.md` for the short
+version.
 
 ---
 

@@ -24,11 +24,30 @@ const paths = sitemapPaths();
 test.describe('page contract', () => {
   test('sitemap lists the full public route set', () => {
     expect(paths.length).toBeGreaterThanOrEqual(20);
-    for (const required of ['/', '/about/', '/services/', '/projects/', '/process/', '/insights/', '/contact/', '/privacy-policy/', '/terms/', '/cookie-policy/', '/disclaimer/']) {
+    for (const required of ['/', '/about/', '/services/', '/projects/', '/process/', '/insights/', '/contact/', '/privacy-policy/', '/terms-of-use/', '/cookie-policy/', '/disclaimer/']) {
       expect(paths, `missing ${required} from sitemap`).toContain(required);
     }
     expect(paths).not.toContain('/admin/');
     expect(paths).not.toContain('/thank-you/');
+  });
+
+  test('process page shows eight steps in two labelled groups', async ({ page }) => {
+    await page.goto('/process/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.timeline__step')).toHaveCount(8);
+    const groups = page.locator('.process-group');
+    await expect(groups).toHaveCount(2);
+    await expect(groups.nth(0).locator('.timeline__step')).toHaveCount(4);
+    await expect(groups.nth(1).locator('.timeline__step')).toHaveCount(4);
+    expect(await groups.nth(0).locator('.process-group__title').innerText()).toContain('Brief and design');
+    expect(await groups.nth(1).locator('.process-group__title').innerText()).toContain('Build and hand over');
+  });
+
+  test('services hub groups ten services into three clusters', async ({ page }) => {
+    await page.goto('/services/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.cluster')).toHaveCount(3);
+    const titles = await page.locator('.cluster__title').allInnerTexts();
+    expect(titles).toEqual(['Spaces', 'Finishes and joinery', 'Envelope and systems']);
+    await expect(page.locator('main a[href^="/services/"]').filter({ hasNot: page.locator('.nav') })).not.toHaveCount(0);
   });
 
   for (const path of paths) {

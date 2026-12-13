@@ -19,6 +19,8 @@ general web access **blocked**.
 | Type and compile | `npm run typecheck` | [RAN] **0 errors**, 0 warnings, 27 informational hints |
 | Source lint + PHP review | `npm run lint` | [RAN] **64 files, 15 page templates, one H1 each**; **19 PHP files**, balanced syntax, no banned constructs |
 | Unit tests | `npm test` | [RAN] **41/41 pass**, including **244 chatbot phrasing variants** across 52 intents |
+| Master-prompt conformance | `npm run check:spec` | [RAN] **40/40 checks pass** (nav, hero, clusters, service intros, process groups, articles, form, schema, legal, chatbot) |
+| Deck keyword clusters | `npm run check:keywords` | [RAN] **10/10 service pages** carry 3–6 of their 8 deck phrases, none stuffed |
 | HTML / SEO / contrast audit | `node scripts/audit-html.mjs` | [RAN] **33 pages, 0 issues** |
 | Duplicate-paragraph check | `npm run check-duplicates` | [RAN] **33 pages, 194 distinct paragraphs, 0 repeats** |
 | axe-core accessibility | `npm run a11y` | [RAN] **33 pages, 1348 rule checks passed, 0 violations** (axe 4.11.0) |
@@ -28,14 +30,14 @@ general web access **blocked**.
 | Production gate | `npm run build:prod` | [RAN] **exit 1** — 19 unresolved company facts, listed by name |
 | Preview build | `npm run build:preview` | [RAN] **exit 0**, warnings only, 33 pages |
 | Deploy bundle | `node scripts/build-deploy.mjs --preview` | [RAN] **public_html 4.5 MB, private 0.3 MB**, all required files present |
-| e2e suite compiles | `npx playwright test --list` | [RAN] **124 tests** (desktop + mobile projects) |
+| e2e suite compiles | `npx playwright test --list` | [RAN] **134 tests** (desktop + mobile projects) |
 
 ### Performance budgets (gzip, from the built site)
 
 | Budget | Limit | Measured |
 | --- | --- | --- |
-| Initial route JS (excludes WebGL, GSAP, chat chunks) | ≤ 90 KB | [RAN] **10.0 KB** |
-| Total CSS | ≤ 40 KB | [RAN] **11.9 KB** |
+| Initial route JS (excludes WebGL, GSAP, chat chunks) | ≤ 90 KB | [RAN] **10.7 KB** |
+| Total CSS | ≤ 40 KB | [RAN] **12.0 KB** |
 | Hero image, largest variant | ≤ 120 KB | [RAN] **54.5 KB** |
 
 Lazy chunks, outside first paint: `three` 126.4 KB, `gsap` 43.5 KB, `chatbot-kb` 6.8 KB,
@@ -61,9 +63,9 @@ Lazy chunks, outside first paint: `three` 126.4 KB, `gsap` 43.5 KB, `chatbot-kb`
 | Metric | Value |
 | --- | --- |
 | Built routes | [RAN] 33 pages from 15 templates |
-| Average title length | [RAN] 44 characters (max 65 enforced) |
-| Average meta description | [RAN] 153 characters (70–175 enforced) |
-| Indexable words | [RAN] 36,930 |
+| Average title length | [RAN] 47.4 characters (max 65 enforced) |
+| Average meta description | [RAN] 154.5 characters (70–175 enforced) |
+| Indexable words | [RAN] 41,037 |
 | Pages with one H1 | [RAN] 33/33 |
 | Canonical + OG + Twitter card per page | [RAN] 33/33 |
 | Insight articles | [RAN] 10, all 900–1,400 words |
@@ -92,7 +94,7 @@ Reports land in `.audit/lighthouse-<page>-<formfactor>.html`; the summary is
 
 NOT MEASURED - run: `npx playwright install chromium && npm run build:preview && npm run test:e2e`
 
-124 tests across a desktop (1440×900) and a mobile (Pixel 7) project: page contract for
+134 tests across a desktop (1440×900) and a mobile (Pixel 7) project: page contract for
 every sitemap route, navigation, mobile menu, focus trap, skip link, reduced motion,
 effects toggle, three-step enquiry flow, no-JS fallback, assistant, consent, gallery
 lightbox, sticky enquiry bar, 404, robots, sitemap, `security.txt`.
@@ -140,7 +142,7 @@ rather than dropped:
 - **Target size** — 44/52/60 px controls from tokens; the e2e suite asserts keyboard
   operability and visibility of every control in the menu, form, gallery and assistant.
 
-Defects found and fixed during this audit: a nested `<aside>` landmark inside `<main>`
+Defects found and fixed during this audit (v1 pass): a nested `<aside>` landmark inside `<main>`
 on article pages (now `role="note"`); article titles over 65 characters (brand suffix now
 drops automatically); four over-long meta descriptions; and five TypeScript narrowing
 errors introduced by the step form.
@@ -180,3 +182,24 @@ The v2 brief added requirements that were not in the first build. Closed here:
 | Descriptive image filenames | `archgrid-studio-<name>-concept-<width>.<ext>` via `scripts/optimize-images.mjs` |
 | Build warnings | Empty `projects` collection resolved with an inert, documented `_template.md`; Vite 500 kB warning replaced by an explicit, justified `chunkSizeWarningLimit` |
 | Audit discipline | This file and `SECURITY.md` now tag every claim |
+
+
+---
+
+## 6. The master-prompt conformance pass
+
+`MASTER_PROMPT_CONFORMANCE.md` maps every numbered requirement of the v2 brief to
+evidence. The pass added two automated gates and fixed what they found:
+
+| Gate | Assertions | Result |
+| --- | --- | --- |
+| `scripts/check-spec.mjs` | 40 | [RAN] 40/40 — nav order, hero copy, ten stations and clusters, skip control, Zero-G, service intro length, FAQ counts, section set, eight steps in two groups, six deliverables, ten articles at 900–1,450 words, form fields, consent, deck CTA, one H1, canonical/OG, sitemap set, schema types, alt quality, preloads, landmarks, focus, legal pages, six DB tables, admin hardening, chatbot intents, handoff, documents, fonts |
+| `scripts/check-keywords.mjs` | 10 pages | [RAN] 10/10 — 3–6 of 8 deck phrases per page, ≥1 in title/description, ≤18 repetitions, no alt list |
+
+Findings that were real defects and are now fixed: hero copy was a paraphrase (now the
+deck's own words), About did not use the deck's studio statement, contact used half the
+deck CTA, service introductions were 238–320 words against a 500–800 requirement, the
+process had no visible grouping, the spiral had no skip control, three legal pages had no
+grievance route, `IP_HASH_SALT` was documented but unused in code, chat handoff dropped
+the topic, and `.env.example` / `DEPLOYMENT.md` disagreed on four key names. Details in
+`DECISIONS.md` D36–D38.
