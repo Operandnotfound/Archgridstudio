@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Botanical from '../components/Botanical.astro';
+---
+
+<BaseLayout
+  title="Page not found | ARCHGRID STUDIO"
+  description="That page could not be found. Explore our services, the design gallery, process or contact the studio."
+  path="/404/"
+  noindex={true}
+>
+  <section class="error-page">
+    <div>
+      <span class="botanical-plate" style="display:inline-block; width:120px; opacity:0.5; color:var(--c-verd)">
+        <Botanical kind="olive" size={120} opacity={0.6} />
+      </span>
+      <p class="error-page__code" aria-hidden="true">404</p>
+      <h1 style="margin-top:var(--s-4)">This corridor leads nowhere</h1>
+      <p class="lead" style="margin:var(--s-4) auto 0; max-width:44ch">
+        Even the best labyrinth needs a thread. These routes all lead somewhere useful.
+      </p>
+      <div style="display:flex; gap:var(--s-3); flex-wrap:wrap; justify-content:center; margin-top:var(--s-7)">
+        <a class="btn btn--primary" href="/">Back to the studio</a>
+        <a class="btn btn--ghost" href="/services/">Services</a>
+        <a class="btn btn--ghost" href="/contact/">Contact</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

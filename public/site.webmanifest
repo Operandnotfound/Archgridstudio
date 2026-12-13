@@ -1,0 +1,13 @@
+{
+  "name": "ARCHGRID STUDIO",
+  "short_name": "Archgrid",
+  "description": "Architecture, interior design and coordinated execution.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0C",
+  "theme_color": "#0B0B0C",
+  "icons": [
+    { "src": "/images/brand/archgrid-mark.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/images/brand/archgrid-mark.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

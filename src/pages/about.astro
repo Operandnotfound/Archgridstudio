@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Figure from '../components/Figure.astro';
+import Laurel from '../components/Laurel.astro';
+import { site, isVerified, trust, offeredServices } from '../config/site.config';
+import { graph, organizationSchema, websiteSchema, breadcrumbSchema, canonical } from '../lib/seo';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+];
+const jsonLd = graph([
+  organizationSchema(),
+  websiteSchema(),
+  breadcrumbSchema(crumbs),
+  {
+    '@type': 'AboutPage',
+    '@id': `${canonical('/about/')}#aboutpage`,
+    url: canonical('/about/'),
+    name: 'About ARCHGRID STUDIO',
+    isPartOf: { '@id': `${site.canonicalHost}/#website` },
+  },
+]);
+
+const values = [
+  ['Creative, context-aware design', 'A design response that belongs to its site, its light and its people — not a style applied from a catalogue.'],
+  ['Functional planning', 'Efficient use of space, tested against real routines before it is drawn in detail.'],
+  ['Clear communication', 'Transparent scope, written decisions and a programme you can actually follow.'],
+  ['Careful material selection', 'Finishes chosen for how they age, and for the maintenance they will ask of you.'],
+  ['Client-focused collaboration', 'A working relationship from first brief to handover, not a handover at the door.'],
+];
+
+const team = trust.team.filter((m) => m.verified);
+const certifications = trust.certifications.filter((c) => c.verified);
+const awards = trust.awards.filter((a) => a.verified);
+---
+
+<BaseLayout
+  title="About the Studio | ARCHGRID STUDIO"
+  description="ARCHGRID STUDIO is an architecture, interior design and coordinated execution practice. Our mission, values, approach to materials and how we work with clients."
+  path="/about/"
+  image="/images/og/archgrid-studio.jpg"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container container--wide">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="page-hero__grid" style="margin-top:var(--s-6)">
+        <div>
+          <p class="eyebrow">Daedalus, the first architect</p>
+          <h1>The studio behind the thread</h1>
+          <p class="lead" style="margin-top:var(--s-5)">
+            In the old stories, Daedalus built the labyrinth and Ariadne gave the
+            thread that made it navigable. We like the pairing: complex work is
+            only impressive if someone can find their way through it.
+          </p>
+          <p class="text-muted" style="margin-top:var(--s-5); max-width:56ch">
+            ARCHGRID STUDIO is an architecture, interior design and coordinated
+            execution practice. We take a project from a measured survey to a
+            handover file, and we try to make every stage legible to the person
+            paying for it.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <Figure name="office-interior" ratio="4-3" priority sizes="(max-width:900px) 92vw, 40vw" caption="Concept study: an open workplace with glazed meeting rooms." />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="mission-title">
+    <div class="container">
+      <div class="manuscript reveal" style="display:grid; gap:var(--s-8)">
+        <div>
+          <p class="vintage-label">Mission</p>
+          <h2 id="mission-title" style="margin-top:var(--s-3); font-size:clamp(var(--f-4),3vw,var(--f-5))">
+            Thoughtfully designed spaces that balance visual character, comfort,
+            functionality and lasting value.
+          </h2>
+        </div>
+        <div class="hairline-top" style="padding-top:var(--s-6)">
+          <p class="vintage-label">Vision</p>
+          <p class="lead" style="margin-top:var(--s-3); max-width:60ch">
+            To be a trusted design-and-execution practice, recognised for
+            considered design, responsible coordination and quality-focused
+            delivery.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="values-title">
+    <div class="container container--wide">
+      <p class="eyebrow">Values</p>
+      <h2 id="values-title" style="margin-block:var(--s-3) var(--s-8)">Five principles that decide the details</h2>
+      <div class="grid grid--2">
+        {values.map(([title, body], i) => (
+          <article class="card reveal">
+            <span class="card__index">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="card__title" style="font-size:var(--f-3)">{title}</h3>
+            <p class="card__body" style="font-size:var(--f-0)">{body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunk" aria-labelledby="approach-title">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,5vw,4rem); align-items:center" class="approach-grid">
+        <div>
+          <p class="eyebrow">Approach</p>
+          <h2 id="approach-title" style="margin-top:var(--s-3)">Drawings that a site can build</h2>
+          <div class="prose" style="margin-top:var(--s-5)">
+            <p>
+              Most failures in interiors are not design failures. They are
+              specification failures: a material approved in a showroom and
+              substituted on site, a switch behind a wardrobe, a ceiling dropped
+              below a beam that was never drawn in section.
+            </p>
+            <p>
+              We work in the opposite order. Survey and services first. Layout
+              tested against routines. Materials chosen with a sample in hand and
+              a maintenance note attached. Then drawings detailed enough that a
+              carpenter, an electrician and a glazier can each see exactly where
+              their work ends and someone else's begins.
+            </p>
+          </div>
+          <p class="text-faint" style="font-size:var(--f--1); margin-top:var(--s-5)">
+            Delivery is {offeredServices().length} coordinated services,
+            {isVerified(site.city) ? ` based in ${site.city.value}` : ' with scope and service coverage confirmed per project'}.
+          </p>
+        </div>
+        <div>
+          <Laurel width={140} class="reveal" />
+          <div class="grid" style="grid-template-columns:1fr 1fr; gap:var(--s-4); margin-top:var(--s-5)">
+            <Figure name="fluted-feature-wall" ratio="3-2" sizes="(max-width:900px) 44vw, 20vw" />
+            <Figure name="stone-flooring" ratio="3-2" sizes="(max-width:900px) 44vw, 20vw" />
+            <Figure name="modular-kitchen" ratio="3-2" sizes="(max-width:900px) 44vw, 20vw" />
+            <Figure name="glass-partition" ratio="3-2" sizes="(max-width:900px) 44vw, 20vw" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team: hidden entirely until verified -->
+  {team.length > 0 && (
+    <section class="section" aria-labelledby="team-title">
+      <div class="container">
+        <h2 id="team-title">The team</h2>
+        <div class="grid grid--3" style="margin-top:var(--s-6)">
+          {team.map((m) => (
+            <article class="card">
+              <h3 class="card__title" style="font-size:var(--f-3)">{m.name}</h3>
+              <p class="card__body">{m.role}</p>
+              <p class="text-faint" style="font-size:var(--f--1)">{m.qualifications}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Certifications / awards: hidden until verified -->
+  {(certifications.length > 0 || awards.length > 0) && (
+    <section class="section section--tight" aria-labelledby="credentials-title">
+      <div class="container">
+        <h2 id="credentials-title">Credentials</h2>
+        {certifications.length > 0 && (
+          <ul class="footer__list" style="margin-top:var(--s-4)">
+            {certifications.map((c) => <li>{c.name} — {c.issuer} ({c.validUntil})</li>)}
+          </ul>
+        )}
+        {awards.length > 0 && (
+          <ul class="footer__list" style="margin-top:var(--s-4)">
+            {awards.map((a) => <li>{a.name} — {a.issuer}, {a.year}</li>)}
+          </ul>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="about-cta">
+    <div class="container">
+      <div class="glass glass--pad" style="display:flex; flex-wrap:wrap; gap:var(--s-5); align-items:center; justify-content:space-between">
+        <div>
+          <h2 id="about-cta" style="font-size:var(--f-4)">Start with a conversation about the space</h2>
+          <p class="text-muted" style="margin-top:var(--s-2); font-size:var(--f-0)">A measured survey and a brief is all we need to begin.</p>
+        </div>
+        <div style="display:flex; gap:var(--s-3); flex-wrap:wrap">
+          <a class="btn btn--primary" href="/contact/">Discuss Your Project</a>
+          <a class="btn btn--ghost" href="/process/">How we work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @media (max-width: 900px) {
+    .approach-grid { grid-template-columns: 1fr !important; }
+  }
+</style>

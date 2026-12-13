@@ -1,0 +1,67 @@
+---
+import images from '../data/images.json';
+
+interface Props {
+  name: keyof typeof images | string;
+  ratio?: '16-9' | '4-3' | '3-2' | '1-1' | '4-5' | '21-9';
+  sizes?: string;
+  priority?: boolean;
+  label?: boolean;
+  caption?: string;
+  class?: string;
+  alt?: string;
+}
+
+const {
+  name,
+  ratio = '4-3',
+  sizes = '(max-width: 720px) 92vw, (max-width: 1200px) 46vw, 560px',
+  priority = false,
+  label = true,
+  caption,
+  class: className = '',
+  alt,
+} = Astro.props;
+
+const entry = (images as Record<string, {
+  alt: string;
+  intrinsic: { width: number; height: number };
+  widths: number[];
+  sources: Record<string, { avif: string; webp: string; jpg: string }>;
+  lqip: string;
+}>)[name];
+
+if (!entry) {
+  throw new Error(`Figure: no image manifest entry for "${name}". Run npm run optimize-images.`);
+}
+
+const widths = entry.widths;
+const largest = widths[widths.length - 1] ?? 480;
+const srcset = (ext: 'avif' | 'webp' | 'jpg'): string =>
+  widths.map((w) => `${entry.sources[String(w)]![ext]} ${w}w`).join(', ');
+const fallback = entry.sources[String(largest)]!.jpg;
+const displayAlt = alt ?? entry.alt;
+const ratioClass = `ratio-${ratio}`;
+const widthAttr = largest;
+const heightAttr = Math.round(largest / (entry.intrinsic.width / entry.intrinsic.height));
+---
+
+<figure class={`figure ${ratioClass} ${className}`} style={`background-image:url('${entry.lqip}');background-size:cover;background-position:center`}>
+  <picture>
+    <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+    <img
+      src={fallback}
+      srcset={srcset('jpg')}
+      sizes={sizes}
+      width={widthAttr}
+      height={heightAttr}
+      alt={displayAlt}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
+      fetchpriority={priority ? 'high' : 'auto'}
+    />
+  </picture>
+  {label && <span class="figure__label">Illustrative concept visual</span>}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

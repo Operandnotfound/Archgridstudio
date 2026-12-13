@@ -1,0 +1,36 @@
+---
+interface Item {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+
+const escape = (value: string): string =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+// Built as a string so the markup stays simple and the last item — the current
+// page — is never a link to itself.
+const html = items
+  .map((item, index) => {
+    const isLast = index === items.length - 1;
+    const label = escape(item.label);
+    if (isLast || !item.href) {
+      return `<li><span aria-current="page">${label}</span></li>`;
+    }
+    return `<li><a href="${escape(item.href)}">${label}</a></li>`;
+  })
+  .join('');
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol set:html={html} />
+</nav>

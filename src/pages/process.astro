@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Figure from '../components/Figure.astro';
+import Botanical from '../components/Botanical.astro';
+import Laurel from '../components/Laurel.astro';
+import { site } from '../config/site.config';
+import { graph, organizationSchema, websiteSchema, breadcrumbSchema, canonical } from '../lib/seo';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Process', href: '/process/' },
+];
+
+const steps = [
+  {
+    title: 'Consultation and brief',
+    body: 'A conversation about the space, the people who use it, the priorities and the budget band. The outcome is a written brief: what must change, what can stay, and what is explicitly out of scope.',
+    deliverable: 'Written brief and scope',
+  },
+  {
+    title: 'Site visit and assessment',
+    body: 'A measured survey with photographs, notes on services — electrical, plumbing, drainage, HVAC — and an honest condition report. In a renovation this is where surprises are found on paper rather than on site.',
+    deliverable: 'Survey drawings and condition notes',
+  },
+  {
+    title: 'Concept and planning',
+    body: 'Two planning options, each tested for circulation, storage and furniture logic, with a material direction. You choose a direction before anything is drawn in detail.',
+    deliverable: 'Layout options with material palette',
+  },
+  {
+    title: 'Design development and visualisation',
+    body: 'Dimensioned plans, elevations, ceiling and lighting layouts, and three-dimensional views. The finish schedule is issued with physical samples and maintenance notes.',
+    deliverable: 'Drawings, 3D views and finish schedule',
+  },
+  {
+    title: 'Quotation and approvals',
+    body: 'An itemised quotation with quantities, materials, exclusions and provisional sums, plus how variations will be priced. Nothing proceeds until you approve it in writing.',
+    deliverable: 'Itemised quotation and change-order terms',
+  },
+  {
+    title: 'Execution and coordination',
+    body: 'Work is sequenced trade by trade, with samples approved before installation and a written record of site observations. Progress is communicated on an agreed cadence.',
+    deliverable: 'Programme and progress reports',
+  },
+  {
+    title: 'Inspection and snag closure',
+    body: 'A walk-through against the approved drawings. Defects are listed, photographed and closed before the final invoice, not after.',
+    deliverable: 'Snag list with sign-off',
+  },
+  {
+    title: 'Handover',
+    body: 'Warranties, care notes for every finish, as-built drawings where relevant, and a handover checklist. The project closes with a file you can keep.',
+    deliverable: 'Handover file and maintenance guide',
+  },
+];
+
+const documentation = [
+  'Written brief and agreed scope',
+  'Survey notes and site photographs',
+  'Approved drawings, 3D views and finish schedule',
+  'Itemised quotation with exclusions and a change-order process',
+  'Programme and written progress updates',
+  'Warranties, maintenance notes and a handover checklist',
+];
+
+const jsonLd = graph([
+  organizationSchema(),
+  websiteSchema(),
+  breadcrumbSchema(crumbs),
+  {
+    '@type': 'HowTo',
+    '@id': `${canonical('/process/')}#howto`,
+    name: 'The ARCHGRID STUDIO eight-step interior delivery process',
+    description: 'From consultation and brief to handover, with a written deliverable at every step.',
+    step: steps.map((s, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: s.title,
+      text: s.body,
+    })),
+    isPartOf: { '@id': `${site.canonicalHost}/#website` },
+  },
+]);
+---
+
+<BaseLayout
+  title="Our Process | ARCHGRID STUDIO"
+  description="Eight delivery steps from consultation to handover — brief, survey, concept, drawings, quotation, execution, inspection and handover — with written deliverables at each stage."
+  path="/process/"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container container--wide">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero__grid" style="margin-top:var(--s-6)">
+        <div>
+          <p class="eyebrow">Process</p>
+          <h1>Ariadne's thread, drawn in eight steps</h1>
+          <p class="lead" style="margin-top:var(--s-5)">
+            Every step ends with something written that you approve before the
+            next begins. That single habit prevents most of what goes wrong in
+            interiors.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <Figure name="office-interior" ratio="4-3" priority sizes="(max-width:900px) 92vw, 40vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-title">
+    <div class="container">
+      <h2 id="steps-title" style="margin-bottom:var(--s-8)">The eight steps</h2>
+      <ol class="timeline" role="list" style="gap:var(--s-9)">
+        {steps.map((step, i) => (
+          <li class="timeline__step">
+            <span class="timeline__num">Step {String(i + 1).padStart(2, '0')}</span>
+            <h3 style="margin-top:var(--s-2)">{step.title}</h3>
+            <p class="text-muted" style="margin-top:var(--s-3); max-width:62ch">{step.body}</p>
+            <p class="badge badge--gold" style="margin-top:var(--s-4)">Deliverable: {step.deliverable}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--sunk" aria-labelledby="docs-title">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,5vw,4rem)" class="two-col">
+        <div>
+          <p class="eyebrow">Documentation</p>
+          <h2 id="docs-title" style="margin-block:var(--s-3) var(--s-4)">What you receive</h2>
+          <p class="text-muted" style="max-width:52ch">
+            Documentation is not paperwork for its own sake. It is the record that
+            lets you check the work against what was agreed, and maintain it
+            afterwards.
+          </p>
+          <ul class="footer__list" style="margin-top:var(--s-6); gap:var(--s-3)">
+            {documentation.map((doc) => (
+              <li style="display:flex; gap:var(--s-3); color:var(--c-text-muted); font-size:var(--f-0)">
+                <span style="color:var(--c-gold)" aria-hidden="true">✦</span>{doc}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div style="display:grid; place-items:center">
+          <Laurel width={220} class="reveal" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="process-zerog">
+    <div class="container container--wide">
+      <div style="display:flex; flex-wrap:wrap; gap:var(--s-4); justify-content:space-between; align-items:end; margin-bottom:var(--s-6)">
+        <div>
+          <p class="eyebrow">Zero-G Studio</p>
+          <h2 id="process-zerog" style="margin-top:var(--s-3)">The process, unmoored</h2>
+          <p class="text-muted" style="margin-top:var(--s-3); max-width:52ch">
+            Throw a step around. Click one to read what it delivers. The thread
+            still connects them.
+          </p>
+        </div>
+        <a class="btn btn--ghost" href="/contact/">Start at step one</a>
+      </div>
+
+      <div class="zerog" data-zerog data-cursor="push">
+        <div class="zerog__toolbar">
+          <span class="zerog__hint">drag · throw · click for a note</span>
+        </div>
+        <div class="zerog__stage">
+          {steps.map((step, i) => (
+            <button
+              type="button"
+              class="zerog__object"
+              data-zerog-object
+              data-kind="chip"
+              data-fact={`Step ${i + 1} — ${step.title}: ${step.deliverable}.`}
+            >{`0${i + 1} ${step.title.split(' ')[0]}`}</button>
+          ))}
+          {(['olive', 'laurel', 'fern'] as const).map((kind) => (
+            <button
+              type="button"
+              class="zerog__object"
+              data-zerog-object
+              data-kind="leaf"
+              data-fact="The thread is the point: each step hands something written to the next, so nothing depends on memory."
+              aria-label="Botanical leaf"
+            >
+              <Botanical kind={kind} size={46} opacity={0.85} />
+            </button>
+          ))}
+        </div>
+        <div class="zerog__fact glass" data-zerog-fact aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="process-cta">
+    <div class="container">
+      <div class="manuscript glass glass--pad" style="display:flex; flex-wrap:wrap; gap:var(--s-5); align-items:center; justify-content:space-between">
+        <div>
+          <p class="vintage-label">Step one</p>
+          <h2 id="process-cta" style="font-size:var(--f-4); margin-top:var(--s-2)">Tell us about the space</h2>
+        </div>
+        <a class="btn btn--primary btn--lg" href="/contact/">Discuss Your Project</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @media (max-width: 860px) { .two-col { grid-template-columns: 1fr !important; } }
+</style>

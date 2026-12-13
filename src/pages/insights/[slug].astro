@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Figure from '../../components/Figure.astro';
+import { getCollection, render } from 'astro:content';
+import { site, isVerified } from '../../config/site.config';
+import { serviceBySlug } from '../../data/services';
+import {
+  graph, organizationSchema, websiteSchema, breadcrumbSchema, articleSchema,
+} from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('insights');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const service = serviceBySlug(entry.data.service);
+const all = await getCollection('insights');
+const related = all
+  .filter((e) => e.id !== entry.id)
+  .sort((a, b) => {
+    const aScore = a.data.service === entry.data.service ? 1 : 0;
+    const bScore = b.data.service === entry.data.service ? 1 : 0;
+    return bScore - aScore;
+  })
+  .slice(0, 2);
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Insights', href: '/insights/' },
+  { label: entry.data.title, href: `/insights/${entry.id}/` },
+];
+
+const published = entry.data.published.toISOString();
+const modified = (entry.data.updated ?? entry.data.published).toISOString();
+
+const jsonLd = graph([
+  organizationSchema(),
+  websiteSchema(),
+  breadcrumbSchema(crumbs),
+  articleSchema({
+    headline: entry.data.title,
+    description: entry.data.description,
+    path: `/insights/${entry.id}/`,
+    image: `/images/generated/${entry.data.image}-768.jpg`,
+    datePublished: published,
+    dateModified: modified,
+  }),
+]);
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  path={`/insights/${entry.id}/`}
+  type="article"
+  jsonLd={jsonLd}
+  image="/images/og/archgrid-studio.jpg"
+>
+  <article>
+    <header class="page-hero">
+      <div class="container container--narrow">
+        <Breadcrumbs items={crumbs} />
+        <p class="eyebrow" style="margin-top:var(--s-6)">Insight</p>
+        <h1 style="margin-top:var(--s-4)">{entry.data.title}</h1>
+        <p class="lead" style="margin-top:var(--s-5)">{entry.data.description}</p>
+        <p class="text-faint" style="font-size:var(--f--1); margin-top:var(--s-5)">
+          Published
+          <time datetime={published}>{entry.data.published.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+          · {entry.data.readingMinutes} min read
+          {service && <> · Related service: <a href={`/services/${service.slug}/`}>{service.title}</a></>}
+        </p>
+      </div>
+    </header>
+
+    <div class="container container--narrow">
+      <Figure name={entry.data.image} ratio="16-9" sizes="(max-width:860px) 92vw, 780px" caption={`Illustrative concept visual: ${entry.data.imageAlt}`} />
+    </div>
+
+    <div class="section section--tight">
+      <div class="container container--narrow">
+        <div class="prose">
+          <Content />
+        </div>
+
+        {isVerified(site.reviewer) && (
+          <p class="text-faint" style="font-size:var(--f-0); margin-top:var(--s-8); border-top:1px solid var(--c-border); padding-top:var(--s-4)">
+            Reviewed by: {site.reviewer.value}
+          </p>
+        )}
+
+        <div class="glass glass--pad" role="note" style="margin-top:var(--s-9); display:flex; flex-wrap:wrap; gap:var(--s-5); align-items:center; justify-content:space-between">
+          <div>
+            <h2 style="font-size:var(--f-3); margin:0">Planning something similar?</h2>
+            <p class="text-muted" style="margin-top:var(--s-2); font-size:var(--f-0)">A short brief is enough to start the conversation.</p>
+          </div>
+          <a class="btn btn--primary" href="/contact/">Discuss Your Project</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="section section--sunk" aria-labelledby="related-title">
+      <div class="container container--wide">
+        <h2 id="related-title" style="margin-bottom:var(--s-7)">Keep reading</h2>
+        <div class="grid grid--2">
+          {related.map((item) => (
+            <article class="card">
+              <p class="card__index">{item.data.readingMinutes} min read</p>
+              <h3 class="card__title" style="font-size:var(--f-3)"><a href={`/insights/${item.id}/`}>{item.data.title}</a></h3>
+              <p class="card__body">{item.data.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

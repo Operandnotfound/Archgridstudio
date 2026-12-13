@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import '../styles/legal.css';
+import { site } from '../config/site.config';
+import { graph, organizationSchema, breadcrumbSchema, canonical } from '../lib/seo';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Cookie Policy', href: '/cookie-policy/' },
+];
+const jsonLd = graph([
+  organizationSchema(),
+  breadcrumbSchema(crumbs),
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical('/cookie-policy/')}#page`,
+    url: canonical('/cookie-policy/'),
+    name: 'Cookie Policy',
+    dateModified: site.policyEffectiveDate,
+  },
+]);
+---
+
+<BaseLayout
+  title="Cookie Policy | ARCHGRID STUDIO"
+  description="Every cookie and storage key this site can use, what each one does, how long it lasts, and how to change your choice at any time."
+  path="/cookie-policy/"
+  jsonLd={jsonLd}
+>
+  <section class="section" style="padding-top:calc(var(--header-h) + var(--s-9))">
+    <div class="container container--narrow">
+      <Breadcrumbs items={crumbs} />
+
+      <p class="eyebrow" style="margin-top:var(--s-5)">Legal</p>
+      <h1 style="margin-top:var(--s-3)">Cookie Policy</h1>
+
+      <div class="legal__meta" style="margin-top:var(--s-5)">
+        <span>Version {site.policyVersion}</span>
+        <span>Effective <time datetime={site.policyEffectiveDate}>{site.policyEffectiveDate}</time></span>
+      </div>
+
+      <div class="legal">
+        <p>
+          This site is built to work without cookies. It sets no advertising cookies,
+          no cross-site trackers and no third-party tags by default. The entries below
+          are the only storage the site can use.
+        </p>
+
+        <h2 id="essential">1. Essential storage (always on)</h2>
+        <div class="table-wrap" style="margin-top:var(--s-4)">
+          <table>
+            <thead><tr><th>Name</th><th>Type</th><th>Purpose</th><th>Lifetime</th></tr></thead>
+            <tbody>
+              <tr><td>archgrid:consent</td><td>localStorage</td><td>Remembers your cookie choice and the policy version it relates to.</td><td>Until you clear it</td></tr>
+              <tr><td>archgrid:reduce-effects</td><td>localStorage</td><td>Remembers whether you turned off 3D and motion effects.</td><td>Until you clear it</td></tr>
+              <tr><td>archgrid:chat-open</td><td>sessionStorage</td><td>Remembers whether the assistant was open during this visit.</td><td>End of session</td></tr>
+              <tr><td>PHPSESSID (admin only)</td><td>Cookie</td><td>Keeps a signed-in administrator authenticated. HttpOnly, Secure, SameSite=Strict.</td><td>Session (30-minute idle timeout)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Essential storage does not require consent because the site cannot function
+          reliably without it, and none of it is used for tracking or advertising.
+        </p>
+
+        <h2 id="optional">2. Optional analytics (off until you accept)</h2>
+        <p>
+          If the site owner enables analytics, a measurement script would load only
+          after you press "Accept all" or enable analytics in "Customise". Until then
+          Google Consent Mode v2 defaults are set to denied and no measurement request
+          is made. At the time of publication no analytics provider is configured, so
+          no analytics storage is used at all.
+        </p>
+
+        <h2 id="control">3. Changing your choice</h2>
+        <p>
+          Open "Cookie preferences" in the site footer at any time to accept, reject or
+          customise. Rejecting optional cookies does not reduce access to any page,
+          service or form.
+        </p>
+
+        <h2 id="browser">4. Browser controls</h2>
+        <p>
+          You can also clear or block storage in your browser settings. Blocking
+          essential storage means your cookie preference cannot be remembered, so the
+          banner will reappear on each visit. Modern browsers also offer a
+          "Do Not Track" or "Global Privacy Control" signal; where the site can read it,
+          optional analytics remains off.
+        </p>
+
+        <h2 id="more">5. More information</h2>
+        <p>
+          For how personal data is handled more broadly, see the
+          <a href="/privacy-policy/">Privacy Policy</a>. Questions can be sent through
+          the <a href="/contact/">enquiry form</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

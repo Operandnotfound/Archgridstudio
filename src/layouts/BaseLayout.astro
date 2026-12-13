@@ -1,0 +1,119 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/features.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import ChatWidget from '../components/ChatWidget.astro';
+import { site } from '../config/site.config';
+import { canonical, absImage } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | null;
+  preloadImage?: string;
+  bodyClass?: string;
+  heroImage?: string;
+}
+
+const {
+  title,
+  description,
+  path,
+  image = '/images/og/archgrid-studio.jpg',
+  imageAlt = 'Illustrative concept visual: an interior rendered in warm gold light',
+  type = 'website',
+  noindex = false,
+  jsonLd = null,
+  preloadImage,
+  heroImage,
+  bodyClass = '',
+} = Astro.props;
+
+// Keep titles under ~65 characters: the brand suffix is dropped when it would
+// push a long article title past the SERP truncation point.
+const withBrand = `${title} | ARCHGRID STUDIO`;
+const fullTitle = title.includes('ARCHGRID STUDIO')
+  ? title
+  : withBrand.length <= 65
+    ? withBrand
+    : title;
+const url = canonical(path);
+const img = absImage(image);
+const preload = preloadImage ? absImage(preloadImage) : null;
+---
+
+<!doctype html>
+<html lang="en-IN" data-tier="2" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+
+    <meta name="theme-color" content="#0B0B0C" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="author" content={site.brand} />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={img} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={img} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Exactly two preloaded font families: display + body -->
+    <link rel="preload" href="/fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin />
+    {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <script is:inline src="/scripts/boot.js"></script>
+  </head>
+  <body class={bodyClass} data-hero={heroImage ? 'true' : undefined}>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <canvas id="webgl-stage" aria-hidden="true" tabindex="-1"></canvas>
+    <div class="gold-wipe" aria-hidden="true"></div>
+
+    <div class="site-shell">
+      <Header currentPath={path} />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+
+    <ConsentBanner />
+    <ChatWidget />
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

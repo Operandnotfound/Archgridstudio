@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+deploy/
+.audit/
+.astro/
+.hostinger-tmp/
+
+# environment and secrets
+.env
+.env.*
+!.env.example
+php/private/.env
+
+# logs and OS noise
+*.log
+logs/
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/

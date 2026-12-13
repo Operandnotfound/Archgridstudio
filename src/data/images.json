@@ -1,0 +1,308 @@
+{
+  "living-room": {
+    "alt": "Living room with a fluted feature wall, a low sofa and a ring chandelier",
+    "intrinsic": {
+      "width": 496,
+      "height": 325
+    },
+    "aspect": 1.5262,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/living-room-320.avif",
+        "webp": "/images/generated/living-room-320.webp",
+        "jpg": "/images/generated/living-room-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/living-room-480.avif",
+        "webp": "/images/generated/living-room-480.webp",
+        "jpg": "/images/generated/living-room-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/living-room-768.avif",
+        "webp": "/images/generated/living-room-768.webp",
+        "jpg": "/images/generated/living-room-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQBACdASoYAA8APu1iqk4ppaQiMAgBMB2JZACdMoMYAEKUCtB5ukE5pSX9HYgA/bfhRjCIULjpSciRgXLTzlolN+PT+twLd8q2rqxx8MtqzuCBH0zSYVYEn74+2u2dwHtHiIY0KE4AkV9VzmWQAAAA",
+    "texture": "/images/generated/living-room-texture.webp",
+    "textureBytes": 44864,
+    "lowResolution": true
+  },
+  "office-interior": {
+    "alt": "Open-plan office with glass meeting rooms and timber slat ceiling",
+    "intrinsic": {
+      "width": 496,
+      "height": 325
+    },
+    "aspect": 1.5262,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/office-interior-320.avif",
+        "webp": "/images/generated/office-interior-320.webp",
+        "jpg": "/images/generated/office-interior-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/office-interior-480.avif",
+        "webp": "/images/generated/office-interior-480.webp",
+        "jpg": "/images/generated/office-interior-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/office-interior-768.avif",
+        "webp": "/images/generated/office-interior-768.webp",
+        "jpg": "/images/generated/office-interior-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoYAA8APu1iqU2ppaQiMAgBMB2JQBOmUABPtRPoI1xBw6zjyAD9qOPiJKRO96jN1+AP+wh/Mt50PV77FZ8oHw9vuenYnBilqOrfYMQdTse/qrqZD/CLWPStASbSnANlQgAAAA==",
+    "texture": "/images/generated/office-interior-texture.webp",
+    "textureBytes": 49606,
+    "lowResolution": true
+  },
+  "ceiling-lighting": {
+    "alt": "Circular ceiling detail with a ring chandelier and concealed cove lighting",
+    "intrinsic": {
+      "width": 496,
+      "height": 325
+    },
+    "aspect": 1.5262,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/ceiling-lighting-320.avif",
+        "webp": "/images/generated/ceiling-lighting-320.webp",
+        "jpg": "/images/generated/ceiling-lighting-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/ceiling-lighting-480.avif",
+        "webp": "/images/generated/ceiling-lighting-480.webp",
+        "jpg": "/images/generated/ceiling-lighting-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/ceiling-lighting-768.avif",
+        "webp": "/images/generated/ceiling-lighting-768.webp",
+        "jpg": "/images/generated/ceiling-lighting-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoYAA8APu1kqU2ppaOiMAgBMB2JYgCdMoR3ABMsEDsBRX0yAAD+WeZYLLcV+J8Oh71TdR7d9yaVI0/srZKkzqOZgF0q6VHSy0CFrBqAAAA=",
+    "texture": "/images/generated/ceiling-lighting-texture.webp",
+    "textureBytes": 21132,
+    "lowResolution": true
+  },
+  "modular-kitchen": {
+    "alt": "Modular kitchen with a stone-topped island and handleless shutters",
+    "intrinsic": {
+      "width": 496,
+      "height": 325
+    },
+    "aspect": 1.5262,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/modular-kitchen-320.avif",
+        "webp": "/images/generated/modular-kitchen-320.webp",
+        "jpg": "/images/generated/modular-kitchen-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/modular-kitchen-480.avif",
+        "webp": "/images/generated/modular-kitchen-480.webp",
+        "jpg": "/images/generated/modular-kitchen-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/modular-kitchen-768.avif",
+        "webp": "/images/generated/modular-kitchen-768.webp",
+        "jpg": "/images/generated/modular-kitchen-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYgCdMoAC/BaEPL/ds3KMeNtAAP67TnzoNTyL0lRfqUAxaQNMbXFGlPYXVQ7NmN3e6zbn3A0dEmS99F1dDPqohDzFNc7r2AA=",
+    "texture": "/images/generated/modular-kitchen-texture.webp",
+    "textureBytes": 41996,
+    "lowResolution": true
+  },
+  "fluted-feature-wall": {
+    "alt": "Fluted timber feature wall behind a slim console with warm accent lighting",
+    "intrinsic": {
+      "width": 496,
+      "height": 326
+    },
+    "aspect": 1.5215,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/fluted-feature-wall-320.avif",
+        "webp": "/images/generated/fluted-feature-wall-320.webp",
+        "jpg": "/images/generated/fluted-feature-wall-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/fluted-feature-wall-480.avif",
+        "webp": "/images/generated/fluted-feature-wall-480.webp",
+        "jpg": "/images/generated/fluted-feature-wall-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/fluted-feature-wall-768.avif",
+        "webp": "/images/generated/fluted-feature-wall-768.webp",
+        "jpg": "/images/generated/fluted-feature-wall-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoYAA8APu1kqk4ppaQiMAgBMB2JQBOmUABpYsQw1ElZwrBbgAD+uP+qfm+HWSPLGBCwJa86kkqPLIR/E9XnzVoZ5Pzs+FTtDqKAAA==",
+    "texture": "/images/generated/fluted-feature-wall-texture.webp",
+    "textureBytes": 38420,
+    "lowResolution": true
+  },
+  "glass-partition": {
+    "alt": "Glass office partition with dark frames separating a meeting room",
+    "intrinsic": {
+      "width": 496,
+      "height": 326
+    },
+    "aspect": 1.5215,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/glass-partition-320.avif",
+        "webp": "/images/generated/glass-partition-320.webp",
+        "jpg": "/images/generated/glass-partition-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/glass-partition-480.avif",
+        "webp": "/images/generated/glass-partition-480.webp",
+        "jpg": "/images/generated/glass-partition-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/glass-partition-768.avif",
+        "webp": "/images/generated/glass-partition-768.webp",
+        "jpg": "/images/generated/glass-partition-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoYAA8APu1kqU2ppaQiMAgBMB2JQBOmUABnqvdwmrtiwVN0wAD9OEhdx2LlW19d9kYWyNVsIOhI+9CYMTYI7NFE49+7ktCckSPu4Vn7ZdtbFcmhKd2GrqAA",
+    "texture": "/images/generated/glass-partition-texture.webp",
+    "textureBytes": 47794,
+    "lowResolution": true
+  },
+  "stone-flooring": {
+    "alt": "Polished stone floor in a bright lobby with large-format tiles",
+    "intrinsic": {
+      "width": 496,
+      "height": 325
+    },
+    "aspect": 1.5262,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/stone-flooring-320.avif",
+        "webp": "/images/generated/stone-flooring-320.webp",
+        "jpg": "/images/generated/stone-flooring-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/stone-flooring-480.avif",
+        "webp": "/images/generated/stone-flooring-480.webp",
+        "jpg": "/images/generated/stone-flooring-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/stone-flooring-768.avif",
+        "webp": "/images/generated/stone-flooring-768.webp",
+        "jpg": "/images/generated/stone-flooring-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwAwCdASoYAA8APu1iqk4ppaQiMAgBMB2JQBOmUAA8n5dTayAA/uZcK3azXj7Ta05GNYL7qA7pDGBFx/5OnWvsJHsH9Lt9iliYdQCnUuYYUB0YAAA=",
+    "texture": "/images/generated/stone-flooring-texture.webp",
+    "textureBytes": 39032,
+    "lowResolution": true
+  },
+  "epoxy-flooring": {
+    "alt": "Seamless grey metallic epoxy floor with soft reflections",
+    "intrinsic": {
+      "width": 496,
+      "height": 325
+    },
+    "aspect": 1.5262,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/epoxy-flooring-320.avif",
+        "webp": "/images/generated/epoxy-flooring-320.webp",
+        "jpg": "/images/generated/epoxy-flooring-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/epoxy-flooring-480.avif",
+        "webp": "/images/generated/epoxy-flooring-480.webp",
+        "jpg": "/images/generated/epoxy-flooring-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/epoxy-flooring-768.avif",
+        "webp": "/images/generated/epoxy-flooring-768.webp",
+        "jpg": "/images/generated/epoxy-flooring-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JZwABEzLQFMoKmAAA9pbj6QkqoAYa+pAAVaWQrP9s2RQAAoybDB1DQ2VvPLOk/9ah8IAA",
+    "texture": "/images/generated/epoxy-flooring-texture.webp",
+    "textureBytes": 45162,
+    "lowResolution": true
+  },
+  "residential-exterior": {
+    "alt": "Modern two-storey residence at dusk with warm interior lighting",
+    "intrinsic": {
+      "width": 496,
+      "height": 326
+    },
+    "aspect": 1.5215,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/residential-exterior-320.avif",
+        "webp": "/images/generated/residential-exterior-320.webp",
+        "jpg": "/images/generated/residential-exterior-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/residential-exterior-480.avif",
+        "webp": "/images/generated/residential-exterior-480.webp",
+        "jpg": "/images/generated/residential-exterior-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/residential-exterior-768.avif",
+        "webp": "/images/generated/residential-exterior-768.webp",
+        "jpg": "/images/generated/residential-exterior-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoYAA8APu1kqk4ppaQiMAgBMB2JZACdMoADAIzuy48XHtNJwAD3KxIRK02l3SWorz9zEifGIE0/E1J8FDJbc3y+t1Q1hVRFS4s344wULzKr9NKb85wZ7kAA",
+    "texture": "/images/generated/residential-exterior-texture.webp",
+    "textureBytes": 56712,
+    "lowResolution": true
+  }
+}

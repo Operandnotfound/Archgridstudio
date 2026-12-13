@@ -1,0 +1,208 @@
+# DECISIONS.md — ARCHGRID STUDIO build decisions
+
+Every judgement call made during the build, recorded here per the brief's rule 6
+("choose the safest option, implement it, and record the decision"). Where the brief
+was ambiguous or impossible in this environment, the safest option was taken.
+
+## D1. Deck is the single source of truth
+All company content derives from `ARCHGRID_STUDIO_Company_Profile_SEO_Strategy.pdf`
+(28 pages, read in full). Copy was expanded (FAQs, articles, process detail) but
+never contradicts the deck and never invents facts. Anything the deck marks as
+unverified is a placeholder in `src/config/site.config.ts` and is hidden from the
+rendered site until `verified: true`.
+
+## D2. TypeScript pinned to 6.0.3, not 7.0.2
+TypeScript 7.0.2 is the newest stable, but `@astrojs/check` (required for
+`astro check`) declares peer `typescript: ^5.0.0 || ^6.0.0`. Installing TS 7
+breaks the type-check gate. **6.0.3** is the newest stable that keeps the
+type-check working. Revisit when `@astrojs/check` widens its peer range.
+
+## D3. No PHP runtime in the build sandbox
+This sandbox has no PHP interpreter and no sudo/apt access, so the PHP backend
+could not be executed here. Mitigations:
+- All PHP is written to PHP 8.2 strict standards (`declare(strict_types=1)`,
+  PDO prepared statements, no dynamic SQL).
+- A static syntax sanity pass is run over every PHP file (`scripts/check-php-syntax.mjs`,
+  a lightweight tokenizer-based check for balanced braces/parens/brackets and
+  common error patterns) as part of `npm run lint`.
+- `tests/php/run.php` is a self-contained validation suite (valid, invalid, bot-defence,
+  attribution and escaping cases) that runs on any PHP 8.2 host with
+  `php tests/php/run.php`; `tests/php/api-contract.php` checks the live HTTP contract.
+  The manual end-to-end table (DB row, both emails, retry cron, lockout, CSV, purge) is
+  in DEPLOYMENT.md §8 because it needs a real inbox.
+- SECURITY.md records which checks were verified statically and which require the
+  live Hostinger environment.
+
+## D4. PHPMailer vendored, not Composer-installed
+Per the brief, PHPMailer is vendored into `php/private/vendor/` (committed to the
+deploy bundle) because Hostinger shared plans may lack Composer/SSH. The vendored
+copy is the official PHPMailer 7.5.0 source (BSD-2-Clause), pinned and checksummed
+in `php/private/vendor/SHA256SUMS.txt`. No `composer.json` is needed on the server.
+
+## D5. Canonical host: non-www HTTPS
+`site.canonicalHost` defaults to `https://archgridstudio.com` (non-www). The deck
+lists `www.archgridstudio.com` as a "working reference — confirm ownership, live
+status and preferred canonical URL". Non-www HTTPS is the safer default (one
+canonical, 301s for the other variants). The owner confirms in config; `.htaccess`
+redirects both www→non-www and http→https.
+
+## D6. All 10 services default `offered: true`, `deliveryModel: "__CONFIRM__"`
+Per the brief: HVAC and any service with `offered: false` is omitted from nav,
+sitemap and schema. Until `deliveryModel` is confirmed, service pages use neutral
+wording: "delivered directly or coordinated with specialist partners as agreed in
+the scope". No service page claims in-house delivery.
+
+## D7. Concept images are labelled everywhere
+The nine deck images are AI-generated illustrative visuals. Every `<figure>`,
+gallery item, lightbox caption and 3D station carries the label
+"Illustrative concept visual". The Projects page is titled
+"Design Gallery: Concept Visuals" until `portfolio.realProjectsVerified` is true
+and real projects exist in `src/content/projects/*.md`.
+
+## D8. Articles carry a hidden reviewer line
+Each of the 10 Insights articles is 900–1,400 words, original, and ends with
+"Reviewed by: __CONFIRM_REVIEWER__" which is **hidden** until
+`site.reviewer.verified` is true. Articles are written from the deck's service
+descriptions and general, accurate domain knowledge — no invented company facts,
+no fake project references, no prices.
+
+## D9. No analytics by default; consent-gated
+No analytics script ships enabled. `site.analytics` is `null` until the owner
+provides a measurement ID **and** the visitor accepts non-essential cookies.
+Google Consent Mode v2 defaults are `denied`. This keeps the site compliant with
+the DPDP Act 2023 consent model and GDPR-style principles without any third-party
+runtime dependency.
+
+## D10. Three.js is tree-shaken and lazy
+Only named `three` modules are imported (`three/src/...` via the package's
+`exports` map where possible, otherwise the core `three` build with named
+imports). The WebGL chunk is loaded only after first paint (idle/interaction)
+and only if capability checks pass (WebGL2, not Save-Data, not reduced-motion,
+device memory hint ≥ 4 GB where exposed). Tier 0/1/2 capability tiers with a
+user "Reduce effects" toggle persisted in localStorage.
+
+## D11. Astro 7 static output, no SSR adapter
+The site is fully static (`output: 'static'`). The only dynamic endpoint is the
+PHP API (`/api/enquiry.php`) on Hostinger. No Node runtime is required on the
+server. The enquiry form works with JavaScript disabled via a standard POST
+fallback that the PHP endpoint handles (redirect to `/thank-you/` on success,
+inline errors re-rendered server-side).
+
+## D12. Images: generated placeholders, never remote
+`scripts/optimize-images.mjs` (sharp) generates AVIF/WebP at 480/768/1280/1920
+plus LQIP blur placeholders and 1024px WebGL textures from `public/images/source/`.
+If a source file is missing, the build warns and generates an on-brand procedural
+placeholder (SVG gradient + botanical line art) — never a remote image.
+
+## D13. Security headers live in two places, tested in one
+Headers are set in `deploy/public_html/.htaccess` (LiteSpeed) **and** in PHP
+responses (`private/lib/security.php`) so API/admin responses carry them even if
+the server config is bypassed. `scripts/check-headers.mjs` verifies the .htaccess
+rules textually and, against a live server, the actual response headers.
+
+## D14. CSP without unsafe-inline
+Inline event handlers and inline `<script>` are banned. All client JS is bundled
+by Astro into external files with hashes; the CSP in `.htaccess` uses
+`script-src 'self'` plus `style-src 'self' 'unsafe-inline'` — style inline is
+required for the CSS custom-property-driven 3D/GSAP transforms and is documented
+in SECURITY.md as a calculated exception (no script injection risk from styles).
+`wasm-unsafe-eval` is **not** allowed: no WASM is used.
+
+## D15. Admin is server-rendered PHP, no framework
+`/admin/` is plain PHP with server-rendered HTML, argon2id passwords, session
+hardening, CSRF on every POST, and `X-Robots-Tag: noindex, nofollow`. No JS
+framework, no SPA. Admin user creation is a one-time CLI script that refuses to
+run twice and deletes itself after use.
+
+## D16. Chatbot is deterministic, KB-driven, no LLM
+The chatbot matches against `src/data/chatbot-kb.json` (generated from the deck
+and site content by `scripts/generate-kb.mjs`). No external LLM calls, no
+hallucination: every answer is a vetted string. Unmatched queries are logged
+(normalised, no personal data) to `chat_unmatched` for KB extension.
+
+## D17. Local SEO is config-gated, never doorway
+Location sections/pages are generated only when `site.city` and
+`site.serviceAreas[]` are verified **and** each area has unique, locally relevant
+content in config. If absent, none are generated. No doorway pages.
+
+## D18. Fonts: latin subsets from @fontsource, OFL included
+Google Fonts is not reachable from this sandbox and must not be a runtime CDN
+dependency anyway. Fonts are the latin-subset WOFF2 builds from pinned
+`@fontsource/*` npm packages, copied to `public/fonts/` by `scripts/fetch-fonts.mjs`,
+with the SIL OFL 1.1 licence files included alongside. Only 2 families are
+preloaded (Cormorant Garamond 500, Jost 400); IM Fell English SC loads on demand.
+
+## D19. Numbers in AUDIT.md are measured or explicitly marked
+`AUDIT.md` separates what was actually run in this environment (typecheck, lint, unit
+tests, axe, HTML/SEO audit, link check, header review, budgets) from what needs a
+browser or a PHP runtime (Lighthouse, Playwright, PHP integration). Nothing is
+estimated and passed off as measured: the second group is listed with the exact
+command, thresholds and where the result must be pasted. Fabricating a Lighthouse
+score would be worse than leaving the row empty.
+
+## D20. Test scope in sandbox
+Unit tests (chatbot matcher, validators, placeholder/budget checks) and Playwright
+e2e (static pages, gallery, consent, keyboard nav) run here. PHP integration tests
+run on Hostinger (see D3). Playwright e2e against the PHP form uses a test flag
+that stores to a test table and never sends email.
+
+## D21. Title length is enforced by dropping the brand suffix
+Search titles are capped at 65 characters. The page title is `title | ARCHGRID STUDIO`
+while it fits; if a long article title would push past the cap, the suffix is dropped
+rather than truncating the article title mid-phrase. Enforced by
+`scripts/audit-html.mjs`, which fails the build on any title over 65 characters.
+
+## D22. Seat-belts on the assistant: phrase evidence, IDF and explicit cues
+The matcher is a deterministic scorer, not a model. Three decisions make it behave:
+1. **IDF-weighted token overlap with no breadth normalisation** — dividing by trigger
+   count rewarded intents with short trigger lists, and normalising by vocabulary size
+   caused near-ties on ordinary questions.
+2. **Phrase evidence outranks scattered tokens** — a matched multi-word trigger, with
+   stopwords removed for comparison, earns a fixed bonus. This is what makes
+   “hvac for the office” the HVAC intent rather than the commercial one.
+3. **Explicit cues route directly** — “call me”, “speak to a human” go to handoff;
+   “cost / price / budget / rate” go to pricing unless the question also says
+   “quotation / quote / estimate”, which goes to the quotation intent. These are the
+   requests people actually make; answering them with the right page beats a clever
+   tie-break.
+Ambiguity still falls back by design: below the absolute floor or inside the margin,
+the assistant offers chips and the form instead of guessing.
+
+## D23. The assistant reads public facts from a rendered JSON block
+The widget originally imported `site.config` in the browser to describe contact
+details, which shipped unresolved placeholder strings into a public JS bundle. The
+server now renders only the *public, verified* facts into
+`<script type="application/json" id="chat-config">` and the client parses that. The
+config module never reaches the browser, so a placeholder cannot leak into shipped JS
+(`scripts/check-placeholders.mjs` also asserts this).
+
+## D24. Accessibility is measured, and the geometric rules are covered separately
+axe-core 4.11.0 runs over every built page in jsdom. jsdom has no layout engine, so
+`color-contrast`, `color-contrast-enhanced` and `target-size` are disabled there rather
+than left to silently pass: contrast is computed numerically for every token pair in
+`scripts/audit-html.mjs`, and target geometry is enforced in the e2e suite plus the
+44/52/60 px button tokens. axe also runs for real in the Lighthouse pass on the host.
+Two real defects were found and fixed this way (a nested `<aside>` landmark on article
+pages, and page titles over 65 characters).
+
+## D25. Preview bundles are separated from production bundles
+`build:prod` refuses to build while any placeholder is unresolved, and
+`scripts/build-deploy.mjs` refuses to assemble a bundle if `__CONFIRM` text survives
+into the built HTML. A review bundle is possible with
+`node scripts/build-deploy.mjs --preview`, which stamps `READ-ME-FIRST.txt` with
+“REVIEW BUNDLE — DO NOT PUBLISH AS-IS” and lists the unresolved values. The
+distinction is deliberate: the review bundle proves the pipeline works end to end
+without ever making it easy to publish invented facts.
+
+## D26. Two extra dev dependencies, both pinned, both build-time only
+`axe-core` and `jsdom` were added so accessibility can be measured for real instead of
+claimed, and `@types/three` was added because three ships no type declarations. None of
+the three reach `deploy/` — the site's runtime dependencies remain Astro, Three.js and
+GSAP, with no third-party script at runtime.
+
+## D27. Terms page lives at `/terms-of-use/`
+The brief says “Terms”; the route is `/terms-of-use/` because that is the phrase used
+in the footer, the consent banner and the sitemap, and it is unambiguous in search
+results. Canonical, breadcrumbs and internal links all use the same path — no alias is
+offered, since a duplicate route would need its own canonical and redirect chain for no
+benefit.

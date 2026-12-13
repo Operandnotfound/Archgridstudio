@@ -1,0 +1,12 @@
+-- 0001_baseline — the schema in ../schema.sql IS the baseline migration.
+--
+-- For a fresh install, import ../schema.sql (phpMyAdmin → Import, or the SQL tab).
+-- Future changes go in new numbered files (0002_*.sql, 0003_*.sql …) applied in
+-- order. Never edit an applied migration: add a new one.
+--
+-- Conventions:
+--   * utf8mb4 / utf8mb4_unicode_ci everywhere
+--   * InnoDB, explicit primary keys
+--   * an index on every column used in WHERE, ORDER BY or a foreign key
+--   * destructive changes are written as additive steps (add column, backfill,
+--     switch reads) so a rollback stays possible

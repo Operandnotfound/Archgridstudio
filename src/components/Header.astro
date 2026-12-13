@@ -1,0 +1,107 @@
+---
+import { offeredServices } from '../config/site.config';
+import { services } from '../data/services';
+
+interface Props {
+  currentPath: string;
+}
+const { currentPath } = Astro.props;
+
+const nav = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Services', href: '/services/', hasMenu: true },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Process', href: '/process/' },
+  { label: 'Insights', href: '/insights/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+const offeredSlugs = new Set(offeredServices().map((s) => s.slug));
+const serviceLinks = services.filter((s) => offeredSlugs.has(s.slug));
+
+const isCurrent = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header class="site-header" id="site-header" data-header>
+  <div class="header__inner">
+    <a class="brand" href="/" aria-label="ARCHGRID STUDIO — home">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" fill="none">
+        <path d="M20 3.5 36 12.5v15L20 36.5 4 27.5v-15L20 3.5Z" stroke="currentColor" stroke-width="1.1" />
+        <path d="M20 10.5v19M12.5 15.5 20 20l7.5-4.5M12.5 24.5 20 20l7.5 4.5" stroke="currentColor" stroke-width="0.9" opacity="0.8" />
+        <circle cx="20" cy="20" r="1.6" fill="currentColor" />
+      </svg>
+      <span class="brand__name">
+        Archgrid Studio
+        <span class="brand__sub">Designing Spaces</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      {nav.map((item) =>
+        item.hasMenu ? (
+          <div class="has-menu" data-menu-root>
+            <a
+              class="nav__link"
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+              aria-expanded="false"
+              aria-controls="services-menu"
+              data-menu-trigger
+            >
+              {item.label}
+              <svg width="9" height="6" viewBox="0 0 9 6" aria-hidden="true" style="margin-left:4px"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" fill="none" stroke-width="1.2"/></svg>
+            </a>
+            <ul class="menu glass" id="services-menu" data-menu-panel>
+              {serviceLinks.map((s) => (
+                <li>
+                  <a href={`/services/${s.slug}/`} aria-current={currentPath === `/services/${s.slug}/` ? 'page' : undefined}>
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <a class="nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ),
+      )}
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--ghost btn--sm" href="/projects/">Explore Our Work</a>
+      <a class="btn btn--primary btn--sm" href="/contact/">Discuss Your Project</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-nav-toggle>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav data-open="false" role="dialog" aria-modal="true" aria-label="Site menu">
+  <div class="mobile-nav__head">
+    <span class="brand__name">Archgrid Studio</span>
+    <button class="btn btn--ghost btn--sm" type="button" data-nav-close>Close</button>
+  </div>
+  <div>
+    <ul class="mobile-nav__list">
+      {nav.map((item) => (
+        <li>
+          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+    <div style="padding: 0 var(--space-gutter)">
+      <p class="eyebrow" style="margin-bottom: var(--s-3)">Services</p>
+      <ul class="footer__list">
+        {serviceLinks.map((s) => (
+          <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn--primary" href="/contact/" style="margin-top: var(--s-6); width: 100%">Discuss Your Project</a>
+    </div>
+  </div>
+</div>

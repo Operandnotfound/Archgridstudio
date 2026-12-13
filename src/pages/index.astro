@@ -1,0 +1,372 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Figure from '../components/Figure.astro';
+import Botanical from '../components/Botanical.astro';
+import Laurel from '../components/Laurel.astro';
+import { services } from '../data/services';
+import { offeredServices, trust } from '../config/site.config';
+import { graph, organizationSchema, websiteSchema, localBusinessSchema } from '../lib/seo';
+import { getCollection } from 'astro:content';
+
+const offeredSlugs = new Set(offeredServices().map((s) => s.slug));
+const spiralServices = services.filter((s) => offeredSlugs.has(s.slug));
+
+const insightEntries = (await getCollection('insights'))
+  .sort((a, b) => b.data.published.getTime() - a.data.published.getTime())
+  .slice(0, 3);
+
+const jsonLd = graph([organizationSchema(), websiteSchema(), localBusinessSchema()]);
+const testimonials = trust.testimonials.filter((t) => t.verified && t.permission);
+---
+
+<BaseLayout
+  title="Interior Design & Execution Studio | ARCHGRID STUDIO"
+  description="ARCHGRID STUDIO designs and coordinates interiors, ceilings, flooring, joinery, glazing and finishes — thoughtful design, functional planning and careful execution."
+  path="/"
+  heroImage="/images/generated/living-room-768.jpg"
+  jsonLd={jsonLd}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container container--wide">
+      <div class="hero__grid">
+        <div>
+          <p class="eyebrow">Architecture · Interiors · Execution</p>
+          <h1 class="hero__title">
+            Designing spaces.<br />
+            <em>Creating experiences.</em>
+          </h1>
+          <p class="lead">
+            An architecture, interior design and coordinated execution studio.
+            Every project begins with how the space is used, and ends with a
+            room that behaves the way the drawing promised.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="/contact/">Discuss Your Project</a>
+            <a class="btn btn--ghost btn--lg" href="/projects/">Explore Our Work</a>
+          </div>
+          <ul class="hero__meta" role="list">
+            <li>Thoughtful design</li>
+            <li>Functional planning</li>
+            <li>Careful execution</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="hero__hologram" aria-hidden="true"></div>
+          <div class="hero__frame">
+            <Figure name="living-room" ratio="4-5" priority sizes="(max-width: 940px) 92vw, 44vw" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISE -->
+  <section class="section section--tight hairline-top" aria-labelledby="promise-title">
+    <div class="container container--wide">
+      <div style="display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:clamp(2rem,5vw,5rem); align-items:center" class="promise-grid">
+        <div>
+          <p class="eyebrow">The studio</p>
+          <h2 id="promise-title" style="margin-top:var(--s-4)">
+            One brief, one set of drawings,<br />one accountable thread.
+          </h2>
+        </div>
+        <div>
+          <p class="lead" style="max-width:none">
+            Design and execution are usually sold separately. We run them as one
+            coordinated engagement, so the material schedule, the site work and
+            the handover all answer to the same document.
+          </p>
+          <p class="text-muted" style="margin-top:var(--s-5)">
+            The result is quieter than a mood board and more useful: a space where
+            the lighting, joinery and finishes meet cleanly, and where every
+            maintained surface comes with instructions for keeping it that way.
+          </p>
+          <div style="margin-top:var(--s-6); display:flex; gap:var(--s-4); flex-wrap:wrap">
+            <a class="link-arrow" href="/about/">About the studio <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="/process/">Our eight-step process <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTION SPIRAL -->
+  <section class="spiral" data-spiral aria-labelledby="spiral-title" tabindex="0">
+    <div class="spiral__pin">
+      <div class="container container--wide" style="position:absolute; top:calc(var(--header-h) + var(--s-5)); left:0; right:0; text-align:center; pointer-events:none">
+        <p class="eyebrow" style="justify-content:center">Ten stations</p>
+        <h2 id="spiral-title" style="margin-top:var(--s-3); font-size:clamp(var(--f-4),3vw,var(--f-5))">
+          Scroll through the studio
+        </h2>
+      </div>
+
+      <div class="spiral__stage" data-spiral-stage>
+        {spiralServices.map((service, i) => (
+          <article class="spiral__station" data-station data-index={i} data-state={i === 0 ? 'active' : 'far'} aria-hidden={i === 0 ? 'false' : 'true'}>
+            <div class="spiral__card glass glass--strong">
+              <div class="spiral__media">
+                <Figure name={service.image.split('/').pop()!} ratio="16-9" sizes="(max-width: 720px) 78vw, 420px" />
+                <span class="spiral__num">{service.number}</span>
+              </div>
+              <div>
+                <h3 class="spiral__title">{service.title}</h3>
+                <p class="spiral__desc">{service.summary}</p>
+              </div>
+              <a class="btn btn--ghost btn--sm" href={`/services/${service.slug}/`}>Explore {service.title}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="spiral__controls">
+        <button type="button" class="spiral__nav" data-spiral-prev aria-label="Previous service station">←</button>
+        <div class="spiral__progress" data-spiral-progress role="progressbar" aria-label="Station progress" aria-valuemin="1" aria-valuemax={spiralServices.length} aria-valuenow="1">
+          <span></span>
+        </div>
+        <span class="spiral__counter" data-spiral-counter>01 / {String(spiralServices.length).padStart(2, '0')}</span>
+        <button type="button" class="spiral__nav" data-spiral-next aria-label="Next service station">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fallback list: shown for reduced motion, tier 0 and small screens -->
+  <section class="section spiral-list" aria-label="Services list">
+    <div class="container">
+      <p class="eyebrow">Ten services</p>
+      <h2 style="margin-block:var(--s-3) var(--s-7)">What we design and deliver</h2>
+      <div class="grid grid--2">
+        {spiralServices.map((service) => (
+          <a class="card" href={`/services/${service.slug}/`} style="text-decoration:none;color:inherit">
+            <span class="card__index">{service.number}</span>
+            <h3 class="card__title">{service.title}</h3>
+            <p class="card__body">{service.summary}</p>
+            {service.ornament === 'athena' && <span class="badge badge--gold">Athena's owl</span>}
+            {service.ornament === 'helios' && <span class="badge badge--gold">Helios' sun-disc</span>}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="section" aria-labelledby="services-title">
+    <div class="container container--wide">
+      <div style="display:flex; flex-wrap:wrap; gap:var(--s-4); justify-content:space-between; align-items:end; margin-bottom:var(--s-9)">
+        <div>
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title" style="margin-top:var(--s-3)">A coordinated set of interior services</h2>
+        </div>
+        <a class="btn btn--ghost" href="/services/">All services</a>
+      </div>
+
+      <div class="grid grid--3">
+        {spiralServices.map((service) => (
+          <article class="card reveal">
+            <span class="card__index">{service.number}</span>
+            <h3 class="card__title"><a href={`/services/${service.slug}/`}>{service.title}</a></h3>
+            <p class="card__body">{service.summary}</p>
+            <span class="card__more">Explore service →</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY TEASER -->
+  <section class="section section--sunk" aria-labelledby="gallery-title">
+    <div class="container container--wide">
+      <div style="display:flex; flex-wrap:wrap; gap:var(--s-4); justify-content:space-between; align-items:end; margin-bottom:var(--s-8)">
+        <div>
+          <p class="eyebrow">Design Gallery</p>
+          <h2 id="gallery-title" style="margin-top:var(--s-3)">Concept visuals</h2>
+          <p class="text-muted" style="margin-top:var(--s-3); max-width:56ch">
+            Every image is an illustrative concept visual — a study in materials and
+            light, not a completed client project.
+          </p>
+        </div>
+        <a class="btn btn--ghost" href="/projects/">Open the gallery</a>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+        <Figure name="ceiling-lighting" ratio="4-3" sizes="(max-width:720px) 46vw, 24vw" />
+        <Figure name="modular-kitchen" ratio="4-3" sizes="(max-width:720px) 46vw, 24vw" />
+        <Figure name="stone-flooring" ratio="4-3" sizes="(max-width:720px) 46vw, 24vw" />
+        <Figure name="residential-exterior" ratio="4-3" sizes="(max-width:720px) 46vw, 24vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS TEASER -->
+  <section class="section" aria-labelledby="process-title">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); gap:clamp(2rem,5vw,5rem)" class="process-teaser">
+        <div>
+          <p class="eyebrow">Process</p>
+          <h2 id="process-title" style="margin-top:var(--s-3)">Eight steps, one gold thread</h2>
+          <p class="text-muted" style="margin-top:var(--s-4)">
+            Like Ariadne's thread through the labyrinth, the process is a single line
+            you can follow from the first conversation to the handover file.
+          </p>
+          <Laurel width={120} class="reveal" />
+          <div style="margin-top:var(--s-5)">
+            <a class="btn btn--ghost" href="/process/">See the full process</a>
+          </div>
+        </div>
+        <ol class="timeline" role="list">
+          {[
+            ['Consultation and brief', 'Priorities, constraints and budget bands, written down.'],
+            ['Site visit and assessment', 'Measured survey and honest condition report.'],
+            ['Concept and planning', 'Two layout options, reviewed and narrowed with you.'],
+            ['Design development', 'Dimensioned drawings, lighting and finish schedule.'],
+            ['Quotation and approvals', 'Itemised scope, exclusions and a change-order route.'],
+            ['Execution and coordination', 'Staged site work, samples approved before installation.'],
+            ['Inspection and snag closure', 'Walk-through against the agreed drawings.'],
+            ['Handover', 'Warranties, care notes and the handover checklist.'],
+          ].map(([title, body], i) => (
+            <li class="timeline__step">
+              <span class="timeline__num">Step {String(i + 1).padStart(2, '0')}</span>
+              <h3 style="margin-top:var(--s-2); font-size:var(--f-3)">{title}</h3>
+              <p class="text-muted" style="margin-top:var(--s-2); font-size:var(--f-0)">{body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZERO-G -->
+  <section class="section section--sunk" aria-labelledby="zerog-title">
+    <div class="container container--wide">
+      <div style="display:flex; flex-wrap:wrap; gap:var(--s-4); justify-content:space-between; align-items:end; margin-bottom:var(--s-6)">
+        <div>
+          <p class="eyebrow">Zero-G Studio</p>
+          <h2 id="zerog-title" style="margin-top:var(--s-3)">Disturb the studio</h2>
+          <p class="text-muted" style="margin-top:var(--s-3); max-width:52ch">
+            Drag a chip, a material swatch or a leaf. Click one to read a note from
+            the studio. Nothing here blocks the way to the enquiry form.
+          </p>
+        </div>
+        <a class="btn btn--primary" href="/contact/">Discuss Your Project</a>
+      </div>
+
+      <div class="zerog" data-zerog data-cursor="push">
+        <div class="zerog__toolbar">
+          <span class="zerog__hint">drag · throw · click for a note</span>
+          <span class="zerog__hint">reduced motion supported</span>
+        </div>
+        <div class="zerog__stage">
+          {spiralServices.slice(0, 6).map((s) => (
+            <button
+              type="button"
+              class="zerog__object"
+              data-zerog-object
+              data-kind="chip"
+              data-fact={`${s.title}: ${s.summary}`}
+            >
+              {s.title.split(' ')[0]}
+            </button>
+          ))}
+          {[
+            ['Wall paint', '#BDB2A0'],
+            ['Stone', '#8C8378'],
+            ['Oak', '#A97E4B'],
+            ['Glass', '#5F7F78'],
+            ['Epoxy', '#6E7377'],
+            ['Brass', '#B98E3E'],
+          ].map(([name, color]) => (
+            <button
+              type="button"
+              class="zerog__object"
+              data-zerog-object
+              data-kind="swatch"
+              data-fact={`${name} sample — a finish considered for its wear, maintenance and how it ages rather than only its first-day appearance.`}
+              aria-label={`${name} material swatch`}
+              style={`background:${color}; border:1px solid rgba(246,241,231,0.25)`}
+            ></button>
+          ))}
+          {(['monstera', 'olive', 'fern'] as const).map((kind) => (
+            <button
+              type="button"
+              class="zerog__object"
+              data-zerog-object
+              data-kind="leaf"
+              data-fact="Botanical motifs run through the studio's drawing language — monstera, fig, olive, laurel and fern, traced from the plants that appear in the concept imagery."
+              aria-label="Botanical leaf"
+            >
+              <Botanical kind={kind} size={46} opacity={0.85} />
+            </button>
+          ))}
+        </div>
+        <div class="zerog__fact glass" data-zerog-fact aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="section" aria-labelledby="insights-title">
+    <div class="container container--wide">
+      <div style="display:flex; flex-wrap:wrap; gap:var(--s-4); justify-content:space-between; align-items:end; margin-bottom:var(--s-8)">
+        <div>
+          <p class="eyebrow">Insights</p>
+          <h2 id="insights-title" style="margin-top:var(--s-3)">Notes from the drawing board</h2>
+        </div>
+        <a class="btn btn--ghost" href="/insights/">All insights</a>
+      </div>
+      <div class="grid grid--3">
+        {insightEntries.map((entry) => (
+          <article class="card">
+            <p class="card__index">{entry.data.published.toLocaleDateString('en-IN', { year: 'numeric', month: 'long' })}</p>
+            <h3 class="card__title"><a href={`/insights/${entry.id}/`}>{entry.data.title}</a></h3>
+            <p class="card__body">{entry.data.description}</p>
+            <span class="card__more">{entry.data.readingMinutes} min read</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS (hidden until verified + permission) -->
+  {testimonials.length > 0 && (
+    <section class="section section--tight" aria-labelledby="testimonials-title">
+      <div class="container">
+        <h2 id="testimonials-title">Client notes</h2>
+        <div class="grid grid--3" style="margin-top:var(--s-6)">
+          {testimonials.map((t) => (
+            <blockquote><p>{t.quote}</p><footer class="text-faint" style="font-size:var(--f-0);margin-top:var(--s-3)">— {t.author}</footer></blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA -->
+  <section class="section" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="manuscript glass glass--pad paper-grain" style="text-align:center; position:relative; overflow:hidden">
+        <span class="gold-flecks" aria-hidden="true">
+          <i style="left:12%; top:70%"></i><i style="left:34%; top:80%; animation-delay:2s"></i>
+          <i style="left:58%; top:74%; animation-delay:4s"></i><i style="left:78%; top:82%; animation-delay:6s"></i>
+        </span>
+        <p class="vintage-label">The next step</p>
+        <h2 id="cta-title" style="margin-block:var(--s-3) var(--s-4)">Tell us about your space</h2>
+        <p class="text-muted" style="max-width:52ch; margin-inline:auto">
+          Name, project type, location and a short brief is enough to begin. We reply
+          using whichever contact method you choose.
+        </p>
+        <div style="display:flex; gap:var(--s-3); justify-content:center; flex-wrap:wrap; margin-top:var(--s-7)">
+          <a class="btn btn--primary btn--lg" href="/contact/">Discuss Your Project</a>
+          <a class="btn btn--ghost btn--lg" href="/services/">See all services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @media (max-width: 900px) {
+    .promise-grid, .process-teaser {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>

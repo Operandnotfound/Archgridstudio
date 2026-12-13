@@ -1,0 +1,8 @@
+PHPMailer 7.5.0
+Source: https://github.com/PHPMailer/PHPMailer (tag v7.5.0)
+Licence: LGPL-2.1-or-later (see phpmailer/phpmailer/LICENSE)
+Vendored: 2026-12-13
+
+Only PHPMailer.php, SMTP.php and Exception.php are included — the classes actually
+used for SMTP delivery. No Composer, autoloader or OAuth support is required on the
+server. Integrity: see SHA256SUMS.txt alongside this file.

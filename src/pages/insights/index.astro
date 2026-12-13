@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Figure from '../../components/Figure.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../config/site.config';
+import { graph, organizationSchema, websiteSchema, breadcrumbSchema, canonical } from '../../lib/seo';
+
+const entries = (await getCollection('insights')).sort(
+  (a, b) => b.data.published.getTime() - a.data.published.getTime(),
+);
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Insights', href: '/insights/' },
+];
+
+const jsonLd = graph([
+  organizationSchema(),
+  websiteSchema(),
+  breadcrumbSchema(crumbs),
+  {
+    '@type': 'Blog',
+    '@id': `${canonical('/insights/')}#blog`,
+    url: canonical('/insights/'),
+    name: 'ARCHGRID STUDIO Insights',
+    description: 'Practical notes on planning, materials and delivery for interior projects.',
+    isPartOf: { '@id': `${site.canonicalHost}/#website` },
+    blogPost: entries.map((e) => ({
+      '@type': 'BlogPosting',
+      headline: e.data.title,
+      url: canonical(`/insights/${e.id}/`),
+      datePublished: e.data.published.toISOString(),
+    })),
+  },
+]);
+---
+
+<BaseLayout
+  title="Insights | ARCHGRID STUDIO"
+  description="Practical, experience-led notes on planning interior projects, choosing materials, false ceilings, flooring, joinery, lighting and fit-outs."
+  path="/insights/"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container container--wide">
+      <Breadcrumbs items={crumbs} />
+      <div style="margin-top:var(--s-6); max-width:66ch">
+        <p class="eyebrow">Insights</p>
+        <h1>Notes from the drawing board</h1>
+        <p class="lead" style="margin-top:var(--s-5)">
+          Ten long-form guides on the decisions that shape an interior project —
+          written to be useful before you hire anyone, including us.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-label="Articles">
+    <div class="container container--wide">
+      <div class="grid grid--2">
+        {entries.map((entry) => (
+          <article class="card reveal" style="padding:0; overflow:hidden">
+            <a href={`/insights/${entry.id}/`} style="text-decoration:none; color:inherit; display:block">
+              <Figure name={entry.data.image} ratio="16-9" sizes="(max-width:900px) 92vw, 44vw" />
+              <div style="padding:clamp(var(--s-5),2.4vw,var(--s-7)); display:grid; gap:var(--s-3)">
+                <p class="card__index" style="margin:0">
+                  {entry.data.published.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}
+                  · {entry.data.readingMinutes} min read
+                </p>
+                <h2 style="margin:0; font-size:var(--f-3)">{entry.data.title}</h2>
+                <p class="card__body" style="margin:0">{entry.data.description}</p>
+                <span class="card__more">Read the guide →</span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
