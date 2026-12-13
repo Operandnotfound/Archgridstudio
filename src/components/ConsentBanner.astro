@@ -1,0 +1,51 @@
+---
+import { site } from '../config/site.config';
+---
+
+<section
+  class="consent-banner glass glass--strong glass--pad"
+  id="consent-banner"
+  data-open="false"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="consent-title"
+  aria-describedby="consent-desc"
+  hidden
+>
+  <h2 id="consent-title" style="font-family: var(--font-display); font-size: var(--f-3); margin: 0">
+    Your privacy choices
+  </h2>
+  <p id="consent-desc">
+    This site uses essential cookies to work. With your permission it can also use optional
+    analytics cookies to understand how pages are used. Nothing optional loads until you accept.
+    Read the <a href="/cookie-policy/">Cookie Policy</a> and <a href="/privacy-policy/">Privacy Policy</a>.
+    Policy version {site.policyVersion}.
+  </p>
+
+  <div class="consent-banner__actions">
+    <button type="button" class="btn btn--primary" data-consent="accept">Accept all</button>
+    <button type="button" class="btn btn--ghost" data-consent="reject">Reject optional</button>
+    <button type="button" class="btn btn--quiet" data-consent="customise" aria-expanded="false" aria-controls="consent-options">
+      Customise
+    </button>
+  </div>
+
+  <fieldset id="consent-options" data-consent-options hidden style="border:0;padding:0;margin:0">
+    <legend class="visually-hidden">Choose optional cookies</legend>
+    <div class="stack-sm" style="margin-bottom: var(--s-4)">
+      <label class="checkbox">
+        <input type="checkbox" checked disabled aria-describedby="essential-desc" />
+        <span><strong>Essential</strong> — <span id="essential-desc">security tokens and your cookie choice. Always on.</span></span>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" data-consent-analytics />
+        <span><strong>Analytics</strong> — anonymous page-view measurement, only if the owner enables it.</span>
+      </label>
+    </div>
+    <button type="button" class="btn btn--primary btn--sm" data-consent="save">Save preferences</button>
+  </fieldset>
+
+  <p class="text-faint" style="font-size: var(--f--1); margin: 0">
+    You can change this any time from the footer.
+  </p>
+</section>

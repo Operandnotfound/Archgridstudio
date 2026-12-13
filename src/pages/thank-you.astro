@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Figure from '../components/Figure.astro';
+---
+
+<BaseLayout
+  title="Thank you — enquiry received | ARCHGRID STUDIO"
+  description="Your enquiry has reached ARCHGRID STUDIO. The team will reply using the contact method you chose."
+  path="/thank-you/"
+  noindex={true}
+>
+  <section class="section thankyou" style="padding-top:calc(var(--header-h) + var(--s-10))">
+    <!-- Peak-end: a single gold-leaf bloom, decorative and motion-safe. -->
+    <div class="bloom" aria-hidden="true">
+      {Array.from({ length: 12 }).map((_, i) => (
+        <span class="bloom__leaf" style={`--i:${i}`}></span>
+      ))}
+      <span class="bloom__core"></span>
+    </div>
+    <div class="container container--narrow" style="text-align:center; position:relative">
+      <p class="vintage-label">Received</p>
+      <h1 style="margin-block:var(--s-4) var(--s-5)">Thank you — your enquiry is with the studio</h1>
+      <p class="lead" style="margin-inline:auto; max-width:52ch">
+        We have your brief and will reply using the contact method you chose. If your
+        matter is urgent, the chat assistant can explain the process while you wait.
+      </p>
+
+      <div class="glass glass--pad" style="margin-top:var(--s-8); text-align:left">
+        <h2 style="font-size:var(--f-3)">What happens next</h2>
+        <ol class="footer__list" style="margin-top:var(--s-4); gap:var(--s-3); padding-left:var(--s-5)">
+          <li>We read the enquiry and check the location and scope against current availability.</li>
+          <li>You receive an acknowledgement email at the address you provided.</li>
+          <li>If the project fits, we propose a first conversation and, after that, a site visit.</li>
+        </ol>
+      </div>
+
+      <div style="display:flex; gap:var(--s-3); justify-content:center; flex-wrap:wrap; margin-top:var(--s-8)">
+        <a class="btn btn--ghost" href="/insights/">Read the studio guides</a>
+        <a class="btn btn--primary" href="/projects/">Explore the design gallery</a>
+      </div>
+
+      <figure style="margin-top:var(--s-10)">
+        <Figure name="ceiling-lighting" ratio="21-9" sizes="(max-width:860px) 92vw, 780px" />
+      </figure>
+    </div>
+  </section>
+
+  <script>
+    // Conversion event fires ONLY when analytics consent has been granted.
+    // With no analytics provider configured, this is a no-op by design.
+    const consent = (() => {
+      try {
+        const raw = localStorage.getItem('archgrid:consent');
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    })();
+    if (consent?.analytics === true && typeof window.gtag === 'function') {
+      window.gtag('event', 'generate_lead', { event_category: 'enquiry', value: 0 });
+    }
+  </script>
+</BaseLayout>

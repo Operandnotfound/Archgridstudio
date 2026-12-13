@@ -1,0 +1,4 @@
+# Nothing in private/ is ever served. If this folder is accidentally placed
+# inside public_html, this file blocks it entirely.
+Require all denied
+Options -Indexes

@@ -1,0 +1,64 @@
+---
+interface Props {
+  kind?: 'monstera' | 'fig' | 'olive' | 'laurel' | 'fern';
+  size?: number;
+  class?: string;
+  opacity?: number;
+}
+const { kind = 'olive', size = 160, class: className = '', opacity = 0.35 } = Astro.props;
+
+const plates: Record<string, string> = {
+  monstera: `
+    <path d="M100 190V96" />
+    <path d="M100 150c-26-2-46-20-48-46 26 2 46 20 48 46Z" />
+    <path d="M100 132c26-2 46-20 48-46-26 2-46 20-48 46Z" />
+    <path d="M100 108c-22-6-36-24-34-46 22 6 36 24 34 46Z" />
+    <path d="M100 92c22-6 36-24 34-46-22 6-36 24-34 46Z" />
+    <path d="M78 122l10 12M62 138l12 10M122 122l-10 12M138 138l-12 10" opacity="0.7" />`,
+  fig: `
+    <path d="M96 192c-4-32 4-62 16-92" />
+    <path d="M112 100c-16-26-8-56 18-68 14 24 6 54-18 68Z" />
+    <path d="M104 132c-22-6-32-28-24-50 22 6 32 28 24 50Z" />
+    <path d="M96 168c-24-2-40-20-38-44 24 2 40 20 38 44Z" />
+    <path d="M124 118c18-12 40-10 50 6-16 12-38 10-50-6Z" opacity="0.8" />`,
+  olive: `
+    <path d="M100 190V78" />
+    <path d="M100 150c-18-4-30-18-30-36 18 4 30 18 30 36Z" />
+    <path d="M100 138c18-4 30-18 30-36-18 4-30 18-30 36Z" />
+    <path d="M100 112c-16-6-24-20-22-36 16 6 24 20 22 36Z" />
+    <path d="M100 100c16-6 24-20 22-36-16 6-24 20-22 36Z" />
+    <path d="M100 84c-14-8-18-24-12-38 14 8 18 24 12 38Z" />
+    <ellipse cx="74" cy="60" rx="6" ry="9" transform="rotate(-24 74 60)" opacity="0.8" />
+    <ellipse cx="126" cy="48" rx="6" ry="9" transform="rotate(22 126 48)" opacity="0.8" />`,
+  laurel: `
+    <path d="M100 192C80 150 72 108 82 66" />
+    <path d="M100 192c20-42 28-84 18-126" />
+    <g>
+      <path d="M84 160c-12-4-20-14-20-26 12 2 21 12 20 26Z" />
+      <path d="M88 138c-12-6-18-17-16-29 12 4 19 15 16 29Z" />
+      <path d="M93 116c-11-8-15-20-12-32 11 6 16 18 12 32Z" />
+      <path d="M97 94c-10-9-12-22-7-33 10 8 13 21 7 33Z" />
+      <path d="M116 160c12-4 20-14 20-26-12 2-21 12-20 26Z" />
+      <path d="M112 138c12-6 18-17 16-29-12 4-19 15-16 29Z" />
+      <path d="M107 116c11-8 15-20 12-32-11 6-16 18-12 32Z" />
+      <path d="M103 94c10-9 12-22 7-33-10 8-13 21-7 33Z" />
+    </g>`,
+  fern: `
+    <path d="M100 192C98 150 98 108 104 66" />
+    <g>
+      <path d="M100 168c-14-4-24-14-28-28 15 3 25 14 28 28Z" />
+      <path d="M100 148c-12-6-19-18-20-32 13 5 20 18 20 32Z" />
+      <path d="M101 128c-10-8-14-21-12-34 11 7 15 21 12 34Z" />
+      <path d="M103 108c-8-10-9-23-5-35 9 9 11 23 5 35Z" />
+      <path d="M104 90c-6-11-4-24 3-34 7 11 5 24-3 34Z" />
+      <path d="M101 168c14-4 24-14 28-28-15 3-25 14-28 28Z" />
+      <path d="M101 148c12-6 19-18 20-32-13 5-20 18-20 32Z" />
+      <path d="M101 128c10-8 14-21 12-34-11 7-15 21-12 34Z" />
+      <path d="M103 108c8-10 9-23 5-35-9 9-11 23-5 35Z" />
+    </g>`,
+};
+---
+
+<span class={`botanical-plate ${className}`} style={`width:${size}px; opacity:${opacity}`} aria-hidden="true">
+  <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" set:html={plates[kind]} />
+</span>

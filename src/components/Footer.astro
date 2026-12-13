@@ -1,0 +1,100 @@
+---
+import { site, offeredServices, contactChannels, isVerified } from '../config/site.config';
+import { services } from '../data/services';
+
+const offeredSlugs = new Set(offeredServices().map((s) => s.slug));
+const serviceLinks = services.filter((s) => offeredSlugs.has(s.slug)).slice(0, 6);
+const channels = contactChannels();
+const year = new Date().getFullYear();
+
+const legalLinks = [
+  { label: 'Privacy Policy', href: '/privacy-policy/' },
+  { label: 'Terms of Use', href: '/terms-of-use/' },
+  { label: 'Cookie Policy', href: '/cookie-policy/' },
+  { label: 'Disclaimer', href: '/disclaimer/' },
+];
+---
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container container--wide">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="ARCHGRID STUDIO — home">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" fill="none">
+            <path d="M20 3.5 36 12.5v15L20 36.5 4 27.5v-15L20 3.5Z" stroke="currentColor" stroke-width="1.1" />
+            <path d="M20 10.5v19M12.5 15.5 20 20l7.5-4.5M12.5 24.5 20 20l7.5 4.5" stroke="currentColor" stroke-width="0.9" opacity="0.8" />
+          </svg>
+          <span class="brand__name">ARCHGRID STUDIO<span class="brand__sub">The Gilded Atelier</span></span>
+        </a>
+        <p class="text-muted" style="margin-top: var(--s-5); font-size: var(--f-0); max-width: 34ch">
+          {site.positioning}. {site.corePromise}.
+        </p>
+
+        {channels.length > 0 && (
+          <ul class="footer__list" style="margin-top: var(--s-5)">
+            {channels.map((c) => (
+              <li>
+                <a href={c.href} rel={c.kind === 'whatsapp' ? 'noopener' : undefined} target={c.kind === 'whatsapp' ? '_blank' : undefined}>
+                  {c.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        {channels.length === 0 && (
+          <p class="text-faint" style="margin-top: var(--s-5); font-size: var(--f--1); max-width: 36ch">
+            Contact details are being confirmed. Use the <a href="/contact/">enquiry form</a> and the team will respond.
+          </p>
+        )}
+      </div>
+
+      <div>
+        <h2 class="footer__heading">Studio</h2>
+        <ul class="footer__list">
+          <li><a href="/about/">About</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/projects/">Design Gallery</a></li>
+          <li><a href="/process/">Process</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer__heading">Services</h2>
+        <ul class="footer__list">
+          {serviceLinks.map((s) => (
+            <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>
+          ))}
+          <li><a href="/services/">All services →</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer__heading">Legal</h2>
+        <ul class="footer__list">
+          {legalLinks.map((l) => (
+            <li><a href={l.href}>{l.label}</a></li>
+          ))}
+          <li><a href="/.well-known/security.txt">Security contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <p style="margin: 0">
+        © {year} {isVerified(site.legalName) ? site.legalName.value : site.brand}.
+        {isVerified(site.gstin) && <> GSTIN {site.gstin.value}.</>}
+        {isVerified(site.cin) && <> CIN {site.cin.value}.</>}
+        <br />
+        <span class="text-faint">
+          All imagery on this site is an illustrative concept visual, not a completed client project.
+        </span>
+      </p>
+      <div class="footer__legal-links">
+        <button type="button" class="effects-toggle" data-open-consent>Cookie preferences</button>
+        <button type="button" class="effects-toggle" data-reduce-effects aria-pressed="false">Reduce effects</button>
+      </div>
+    </div>
+  </div>
+</footer>

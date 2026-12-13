@@ -1,0 +1,57 @@
+{
+  "name": "archgrid-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ARCHGRID STUDIO \u2014 Architecture, Interior Design & Execution. Astro SSG + PHP 8.2 backend, Hostinger-ready.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:preview": "node scripts/check-placeholders.mjs --warn && astro build && node scripts/check-budgets.mjs --warn && node scripts/check-duplicates.mjs --warn && node scripts/check-spec.mjs --warn && node scripts/check-keywords.mjs --warn",
+    "build:prod": "node scripts/check-placeholders.mjs --fail && astro build && node scripts/check-budgets.mjs --fail && node scripts/check-duplicates.mjs && node scripts/check-spec.mjs && node scripts/check-keywords.mjs && node scripts/build-deploy.mjs",
+    "preview": "astro preview",
+    "typecheck": "astro check && tsc --noEmit",
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "playwright test",
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "generate-kb": "node scripts/generate-kb.mjs",
+    "check-links": "node scripts/check-links.mjs",
+    "check-headers": "node scripts/check-headers.mjs",
+    "smoke-test": "node scripts/smoke-test.mjs",
+    "audit": "node scripts/lighthouse-audit.mjs",
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "test:php": "php tests/php/run.php",
+    "a11y": "node scripts/a11y-audit.mjs",
+    "audit:html": "node scripts/audit-html.mjs",
+    "verify": "node scripts/check-php-syntax.mjs && npm run lint && npm run typecheck && npm run test && astro build && node scripts/audit-html.mjs && npm run check-duplicates && npm run check:spec && npm run check:keywords && npm run a11y",
+    "preview:mock": "node scripts/preview-server.mjs",
+    "check-duplicates": "node scripts/check-duplicates.mjs",
+    "check:spec": "node scripts/check-spec.mjs",
+    "check:keywords": "node scripts/check-keywords.mjs",
+    "build:pages": "PREVIEW=1 astro build && node scripts/build-pages-preview.mjs",
+    "preview:pages": "node scripts/serve-pages-preview.mjs"
+  },
+  "engines": {
+    "node": ">=22.12",
+    "npm": ">=10"
+  },
+  "dependencies": {
+    "astro": "7.4.1",
+    "gsap": "3.15.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@fontsource/cormorant-garamond": "5.2.5",
+    "@fontsource/im-fell-english-sc": "5.2.5",
+    "@fontsource/jost": "5.2.5",
+    "@playwright/test": "1.66.0",
+    "@types/three": "0.187.0",
+    "axe-core": "4.11.0",
+    "jsdom": "27.0.0",
+    "lighthouse": "13.8.0",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3"
+  }
+}

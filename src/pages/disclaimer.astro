@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import '../styles/legal.css';
+import { site, services } from '../config/site.config';
+import { graph, organizationSchema, breadcrumbSchema, canonical } from '../lib/seo';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Disclaimer', href: '/disclaimer/' },
+];
+const jsonLd = graph([
+  organizationSchema(),
+  breadcrumbSchema(crumbs),
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical('/disclaimer/')}#page`,
+    url: canonical('/disclaimer/'),
+    name: 'Disclaimer',
+    dateModified: site.policyEffectiveDate,
+  },
+]);
+
+const unconfirmedDelivery = services.filter((s) => s.offered && s.deliveryModel === '__CONFIRM__').length;
+---
+
+<BaseLayout
+  title="Disclaimer | ARCHGRID STUDIO"
+  description="Important notes about the imagery, service descriptions, cost information and professional advice published on this website."
+  path="/disclaimer/"
+  jsonLd={jsonLd}
+>
+  <section class="section" style="padding-top:calc(var(--header-h) + var(--s-9))">
+    <div class="container container--narrow">
+      <Breadcrumbs items={crumbs} />
+
+      <p class="eyebrow" style="margin-top:var(--s-5)">Legal</p>
+      <h1 style="margin-top:var(--s-3)">Disclaimer</h1>
+
+      <div class="legal__meta" style="margin-top:var(--s-5)">
+        <span>Version {site.policyVersion}</span>
+        <span>Effective <time datetime={site.policyEffectiveDate}>{site.policyEffectiveDate}</time></span>
+      </div>
+
+      <div class="legal">
+        <h2 id="imagery">1. Imagery is illustrative</h2>
+        <p>
+          All photographs and renders on this site are <strong>illustrative concept
+          visuals</strong> produced to show a design direction. They are not
+          photographs of completed client projects, and they are labelled accordingly
+          wherever they appear, including in the gallery and lightbox.
+        </p>
+
+        <h2 id="services">2. Service descriptions</h2>
+        <p>
+          Service pages describe scope, materials and the checks we make before
+          specifying. They are general explanations, not a specification for your
+          project. The specification for your project is the one written into your
+          signed scope and quotation.
+        </p>
+        <p>
+          {unconfirmedDelivery > 0
+            ? 'Services are delivered directly or coordinated with specialist partners as agreed in the scope. The delivery model for each service in your project is stated in your quotation before work begins.'
+            : 'Services are delivered directly or coordinated with specialist partners as agreed in the scope.'}
+          {' '}We do not claim an in-house team for work that has not been confirmed as
+          in-house.
+        </p>
+
+        <h2 id="costs">3. Cost and time</h2>
+        <p>
+          No price, rate or duration on this site is a quotation. Costs depend on area,
+          specification, site conditions and programme. Timelines given in articles are
+          ranges for planning, not commitments. A binding figure exists only in a
+          written quotation issued after a brief and survey, and a binding programme
+          only in a signed agreement.
+        </p>
+
+        <h2 id="advice">4. Not professional advice</h2>
+        <p>
+          Articles and guides on this site are educational. They do not replace advice
+          from a structural engineer, architect of record, licensed contractor,
+          electrician, plumber or lawyer for your specific situation. Statutory
+          approvals, structural alterations, fire safety and electrical work must be
+          designed and certified by appropriately qualified professionals as required
+          by local law.
+        </p>
+
+        <h2 id="accuracy">5. Accuracy</h2>
+        <p>
+          We take care to keep information accurate and current, but construction
+          products, standards and prices change. If something on this site is out of
+          date, tell us through the <a href="/contact/">enquiry form</a> and we will
+          correct it.
+        </p>
+
+        <h2 id="endorsement">6. No affiliation claims</h2>
+        <p>
+          Named materials, brands or publications mentioned in articles are referenced
+          for explanation only. Their mention is not an endorsement, sponsorship or
+          partnership, and no trademark is claimed.
+        </p>
+
+        <h2 id="awards">7. Awards, ratings and reviews</h2>
+        <p>
+          This site publishes no awards, ratings, review scores or client testimonials
+          unless they have been verified and permission obtained. Where such content
+          appears in future, the source and date will be shown alongside it.
+        </p>
+
+        <h2 id="liability">8. Reliance</h2>
+        <p>
+          Any reliance you place on information published here is at your own risk, to
+          the extent permitted by law. See the <a href="/terms-of-use/">Terms of Use</a>
+          for the full limitation of liability.
+        </p>
+
+        <h2 id="corrections">9. Corrections and complaints</h2>
+        <p>
+          If something published here is inaccurate, or an illustration has been
+          labelled in a way that reads as a completed project, tell us through the
+          <a href="/contact/">enquiry form</a> and mark the message
+          <strong>Grievance</strong>. Corrections are made to the page itself and the
+          effective date is updated.
+        </p>
+        <p>
+          Data-protection complaints, including the escalation route and the named
+          Data Protection Officer once appointed, are handled under the
+          <a href="/privacy-policy/#grievance">grievance section of the Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

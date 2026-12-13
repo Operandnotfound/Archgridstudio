@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Figure from '../components/Figure.astro';
+import { imageUrl } from '../lib/images';
+import images from '../data/images.json';
+import { portfolio, site } from '../config/site.config';
+import { graph, organizationSchema, websiteSchema, breadcrumbSchema, canonical } from '../lib/seo';
+import { getCollection } from 'astro:content';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects/' },
+];
+
+const galleryItems = [
+  { key: 'living-room', caption: 'Living space with a fluted feature wall and a sculpted ring light', service: 'Interior design and execution', serviceHref: '/services/interior-design-and-execution/' },
+  { key: 'ceiling-lighting', caption: 'Ceiling detail with concealed cove lighting', service: 'False ceiling and electrical', serviceHref: '/services/false-ceiling-and-electrical/' },
+  { key: 'modular-kitchen', caption: 'Modular kitchen with a stone island', service: 'Wooden and modular work', serviceHref: '/services/wooden-and-modular/' },
+  { key: 'office-interior', caption: 'Open workplace with glazed meeting rooms', service: 'Commercial projects', serviceHref: '/services/commercial-projects/' },
+  { key: 'fluted-feature-wall', caption: 'Fluted timber feature wall and console', service: 'Wall design and finishes', serviceHref: '/services/wall-design-and-finishes/' },
+  { key: 'epoxy-flooring', caption: 'Seamless metallic epoxy floor', service: 'Epoxy flooring', serviceHref: '/services/epoxy-flooring/' },
+  { key: 'glass-partition', caption: 'Glass office façade and partition', service: 'Aluminium and glass', serviceHref: '/services/aluminium-and-glass/' },
+  { key: 'stone-flooring', caption: 'Polished stone flooring in a lobby', service: 'Tiles and flooring', serviceHref: '/services/tiles-and-flooring/' },
+  { key: 'residential-exterior', caption: 'Residence at dusk', service: 'Residential projects', serviceHref: '/services/residential-projects/' },
+];
+
+const items = galleryItems.map((item) => ({
+  src: imageUrl(item.key),
+  alt: (images as Record<string, { alt: string }>)[item.key]!.alt,
+  caption: `${item.caption} — illustrative concept visual`,
+  service: item.service,
+  serviceHref: item.serviceHref,
+}));
+
+// `_template` documents the schema and stays in the collection so the folder is
+// never empty; it is excluded here and, independently, by its own flags.
+const realProjects = (await getCollection('projects')).filter(
+  (p) => p.id !== '_template' && p.data.verified && p.data.permissions,
+);
+const title = portfolio.realProjectsVerified && realProjects.length > 0 ? 'Projects' : 'Design Gallery: Concept Visuals';
+
+const jsonLd = graph([
+  organizationSchema(),
+  websiteSchema(),
+  breadcrumbSchema(crumbs),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${canonical('/projects/')}#gallery`,
+    url: canonical('/projects/'),
+    name: title,
+    isPartOf: { '@id': `${site.canonicalHost}/#website` },
+  },
+]);
+---
+
+<BaseLayout
+  title={`${title} | ARCHGRID STUDIO`}
+  description="A design gallery of illustrative concept visuals: living spaces, ceilings, kitchens, workplaces, flooring and glazing. Labelled concepts, not completed client projects."
+  path="/projects/"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container container--wide">
+      <Breadcrumbs items={crumbs} />
+      <div style="margin-top:var(--s-6); max-width:70ch">
+        <p class="eyebrow">Design Gallery</p>
+        <h1>{title}</h1>
+        <p class="lead" style="margin-top:var(--s-5)">
+          These are illustrative concept visuals — studies in material, light and
+          proportion made for this studio. They are not photographs of completed
+          client work, and they are labelled as such everywhere they appear.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="gallery-heading">
+    <div class="container container--wide">
+      <h2 id="gallery-heading" class="visually-hidden">Concept visual carousel</h2>
+      <div class="gallery" data-gallery data-items={JSON.stringify(items)}>
+        <div class="gallery__viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Concept visuals — drag, scroll or use arrow keys">
+          <div class="gallery__track">
+            {items.map((item, i) => (
+              <div class="gallery__item">
+                <img src={item.src} alt={item.alt} width="768" height="503" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                <button type="button" data-gallery-open={i} aria-label={`Open ${item.alt} — illustrative concept visual`}></button>
+                <span class="gallery__cap">Concept {String(i + 1).padStart(2, '0')}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="gallery__hint">
+          <span>Drag, scroll horizontally, or focus the strip and use ← →</span>
+          <div class="gallery__dots" role="group" aria-label="Gallery position">
+            {items.map((_, i) => <button type="button" class="gallery__dot" aria-current={i === 0 ? 'true' : 'false'} aria-label={`Go to concept ${i + 1}`}></button>)}
+          </div>
+        </div>
+      </div>
+
+      <p class="text-faint" style="font-size:var(--f--1); margin-top:var(--s-4)">
+        Every item is an <strong>illustrative concept visual</strong>. Real project
+        photography will only appear here once the owner confirms permissions.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="grid-heading">
+    <div class="container container--wide">
+      <h2 id="grid-heading" style="margin-bottom:var(--s-7)">All concept visuals</h2>
+      <div class="grid grid--3">
+        {galleryItems.map((item) => (
+          <figure class="card" style="padding:0; overflow:hidden">
+            <Figure name={item.key} ratio="4-3" sizes="(max-width:720px) 92vw, 30vw" />
+            <figcaption style="padding:var(--s-4) var(--s-5) var(--s-5)">
+              <p style="margin:0; color:var(--c-warm-white); font-size:var(--f-0)">{item.caption}</p>
+              <a href={item.serviceHref} class="card__more" style="margin-top:var(--s-2); display:inline-block">Related service →</a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {realProjects.length > 0 && (
+    <section class="section section--sunk" aria-labelledby="real-title">
+      <div class="container container--wide">
+        <h2 id="real-title" style="margin-bottom:var(--s-7)">Project case studies</h2>
+        <div class="grid grid--2">
+          {realProjects.map((project) => (
+            <article class="card">
+              <h3 class="card__title" style="font-size:var(--f-3)">{project.data.name}</h3>
+              <p class="card__body">{project.data.type} · {project.data.area}</p>
+              <p class="text-faint" style="font-size:var(--f--1)">Completed {project.data.completionDate}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="gallery-cta">
+    <div class="container">
+      <div class="glass glass--pad" style="display:flex; flex-wrap:wrap; gap:var(--s-5); align-items:center; justify-content:space-between">
+        <div>
+          <h2 id="gallery-cta" style="font-size:var(--f-4)">A concept is a starting point</h2>
+          <p class="text-muted" style="margin-top:var(--s-2); font-size:var(--f-0)">Tell us about your space and we will draw a version of it that is actually yours.</p>
+        </div>
+        <a class="btn btn--primary" href="/contact/">Discuss Your Project</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

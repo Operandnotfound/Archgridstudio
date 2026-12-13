@@ -1,0 +1,13 @@
+/* TEAM */
+Studio: ARCHGRID STUDIO
+Role: Architecture, interior design and coordinated execution
+Site: https://archgridstudio.com
+
+/* SITE */
+Last update: 2026-12-13
+Language: English (India)
+Doctype: HTML5
+Standards: WCAG 2.2 AA, semantic HTML, progressive enhancement
+Software: Astro (static), TypeScript, GSAP, Three.js, PHP 8.2, MySQL
+Fonts: Cormorant Garamond, Jost, IM Fell English SC (SIL Open Font License)
+Artwork: Original SVG botanical plates and ornaments drawn for this studio

@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Figure from '../../components/Figure.astro';
+import { services, serviceBySlug } from '../../data/services';
+import { imageUrl } from '../../lib/images';
+import { offeredServices } from '../../config/site.config';
+import {
+  graph, organizationSchema, websiteSchema, breadcrumbSchema, serviceSchema, faqSchema,
+} from '../../lib/seo';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  const offered = new Set(offeredServices().map((s) => s.slug));
+  return services
+    .filter((s) => offered.has(s.slug))
+    .map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const offered = offeredServices();
+const relatedServices = offered
+  .map((o) => serviceBySlug(o.slug))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s) && s!.slug !== service.slug)
+  .filter((s) => service.related.includes(s.slug));
+
+const allInsights = await getCollection('insights');
+const relatedArticles = service.articles
+  .map((id) => allInsights.find((a) => a.id === id))
+  .filter((a): a is NonNullable<typeof a> => Boolean(a));
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: service.title, href: `/services/${service.slug}/` },
+];
+
+const jsonLd = graph([
+  organizationSchema(),
+  websiteSchema(),
+  breadcrumbSchema(crumbs),
+  serviceSchema({
+    name: service.title,
+    description: service.metaDescription,
+    path: `/services/${service.slug}/`,
+    serviceType: service.title,
+    image: imageUrl(service.image.split('/').pop()!),
+  }),
+  faqSchema(service.faqs),
+]);
+
+const ornamentNote =
+  service.ornament === 'athena'
+    ? 'Athena’s owl marks this page: the patron of craft and measure, watching the grain.'
+    : service.ornament === 'helios'
+      ? 'Helios’ sun-disc marks this page: light, and the ceiling that shapes it.'
+      : null;
+
+const deliverNote =
+  'Delivered directly or coordinated with specialist partners as agreed in the scope.';
+---
+
+<BaseLayout
+  title={service.metaTitle}
+  description={service.metaDescription}
+  path={`/services/${service.slug}/`}
+  image="/images/og/archgrid-studio.jpg"
+  preloadImage={imageUrl(service.image.split('/').pop()!)}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container container--wide">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="page-hero__grid" style="margin-top:var(--s-6)">
+        <div>
+          <p class="eyebrow">Service {service.number}</p>
+          <h1>{service.h1}</h1>
+          <p class="lead" style="margin-top:var(--s-5)">{service.summary}</p>
+          <div style="display:flex; gap:var(--s-3); flex-wrap:wrap; margin-top:var(--s-7)">
+            <a class="btn btn--primary" href="/contact/">Discuss Your Project</a>
+            <a class="btn btn--ghost" href="/process/">How we work</a>
+          </div>
+          <p class="text-faint" style="font-size:var(--f--1); margin-top:var(--s-5)">{deliverNote}</p>
+        </div>
+        <div class="page-hero__aside">
+          <Figure name={service.image.split('/').pop()!} ratio="4-3" priority sizes="(max-width:900px) 92vw, 40vw" />
+          {ornamentNote && <p class="vintage-label" style="margin-top:var(--s-4)">{ornamentNote}</p>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="intro-title">
+    <div class="container">
+      <div class="prose">
+        <h2 id="intro-title" style="margin-top:0">{service.title} in practice</h2>
+        {service.intro.map((paragraph, i) => (
+          <p class={i === 0 ? 'dropcap' : undefined}>{paragraph}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunk" aria-labelledby="scope-title">
+    <div class="container container--wide">
+      <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,5vw,4rem)" class="two-col">
+        <div>
+          <p class="eyebrow">Scope</p>
+          <h2 id="scope-title" style="margin-block:var(--s-3) var(--s-5)">What the work covers</h2>
+          <ul class="footer__list" style="gap:var(--s-3)">
+            {service.scope.map((item) => (
+              <li style="display:flex; gap:var(--s-3); align-items:baseline; color:var(--c-text-muted); font-size:var(--f-0)">
+                <span style="color:var(--c-gold); flex:none" aria-hidden="true">✦</span>{item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Process</p>
+          <h2 style="margin-block:var(--s-3) var(--s-5)">How it runs</h2>
+          <ol class="timeline" role="list" style="gap:var(--s-6)">
+            {service.process.map((step, i) => (
+              <li class="timeline__step">
+                <span class="timeline__num">Step {String(i + 1).padStart(2, '0')}</span>
+                <p style="margin-top:var(--s-2); color:var(--c-text-muted); font-size:var(--f-0)">{step}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="checks-title">
+    <div class="container">
+      <p class="eyebrow">Specification</p>
+      <h2 id="checks-title" style="margin-block:var(--s-3) var(--s-4)">Checks made before anything is specified</h2>
+      <p class="text-muted" style="max-width:60ch">
+        These are the questions that decide whether the finished work performs.
+        They are answered in writing before materials are ordered.
+      </p>
+      <div class="grid grid--2" style="margin-top:var(--s-7)">
+        {service.specChecks.map((check, i) => (
+          <div class="glass glass--pad glass--flat" style="display:flex; gap:var(--s-4); align-items:flex-start">
+            <span class="vintage-label" style="flex:none; min-width:2ch">{String(i + 1).padStart(2, '0')}</span>
+            <p style="margin:0; color:var(--c-text-muted); font-size:var(--f-0)">{check}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="faq-title">
+    <div class="container container--narrow">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title" style="margin-block:var(--s-3) var(--s-6)">{service.title}: common questions</h2>
+      <div class="faq">
+        {service.faqs.map((f) => (
+          <details class="faq__item">
+            <summary>{f.q}</summary>
+            <div class="faq__answer">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {(relatedServices.length > 0 || relatedArticles.length > 0) && (
+    <section class="section section--sunk" aria-labelledby="related-title">
+      <div class="container container--wide">
+        <h2 id="related-title" style="margin-bottom:var(--s-7)">Related services and reading</h2>
+        <div class="grid grid--3">
+          {relatedServices.map((related) => (
+            <article class="card">
+              <span class="card__index">{related.number}</span>
+              <h3 class="card__title" style="font-size:var(--f-3)"><a href={`/services/${related.slug}/`}>{related.title}</a></h3>
+              <p class="card__body">{related.summary}</p>
+              <span class="card__more">Explore →</span>
+            </article>
+          ))}
+          {relatedArticles.map((article) => (
+            <article class="card">
+              <span class="card__index">Insight</span>
+              <h3 class="card__title" style="font-size:var(--f-3)"><a href={`/insights/${article.id}/`}>{article.data.title}</a></h3>
+              <p class="card__body">{article.data.description}</p>
+              <span class="card__more">{article.data.readingMinutes} min read</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="service-cta">
+    <div class="container">
+      <div class="manuscript glass glass--pad" style="display:flex; flex-wrap:wrap; gap:var(--s-5); align-items:center; justify-content:space-between; position:relative; overflow:hidden">
+        <span class="gold-flecks" aria-hidden="true">
+          <i style="left:20%;top:76%"></i><i style="left:52%;top:84%;animation-delay:3s"></i><i style="left:80%;top:72%;animation-delay:5s"></i>
+        </span>
+        <div>
+          <p class="vintage-label">Next step</p>
+          <h2 id="service-cta" style="font-size:var(--f-4); margin-top:var(--s-2)">Talk to us about {service.title.toLowerCase()}</h2>
+          <p class="text-muted" style="margin-top:var(--s-2); font-size:var(--f-0)">A short brief and your location is enough to start.</p>
+        </div>
+        <a class="btn btn--primary btn--lg" href="/contact/">Discuss Your Project</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @media (max-width: 860px) {
+    .two-col { grid-template-columns: 1fr !important; }
+  }
+</style>

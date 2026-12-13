@@ -1,0 +1,68 @@
+name: Client preview (GitHub Pages)
+
+# Publishes the interactive client preview to GitHub Pages.
+#
+# The preview is a static build of the real site: all 33 pages, the Action
+# Spiral, the gallery, the Zero-G section and the assistant all work. There is
+# no PHP on Pages, so the enquiry form validates and then shows a demonstration
+# confirmation instead of sending anything, and every page is noindex.
+#
+# One-time setup by the repository owner (GitHub cannot do this from a token):
+#   Settings → Pages → Build and deployment → Source: GitHub Actions
+# After that, every push to the branch below republishes the preview.
+
+on:
+  push:
+    branches:
+      - main
+      - arena/f91bbbc4-archgridstudio
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build preview
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the preview (noindex, preview banner, demo form)
+        run: npm run build:pages
+
+      - name: Report size
+        run: du -sh preview-pages
+
+      - name: Upload Pages artefact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: preview-pages
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

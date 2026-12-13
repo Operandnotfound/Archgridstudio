@@ -1,0 +1,308 @@
+{
+  "living-room": {
+    "alt": "Living room with a fluted feature wall, a low sofa and a ring chandelier",
+    "intrinsic": {
+      "width": 496,
+      "height": 325
+    },
+    "aspect": 1.5262,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/archgrid-studio-living-room-concept-320.avif",
+        "webp": "/images/generated/archgrid-studio-living-room-concept-320.webp",
+        "jpg": "/images/generated/archgrid-studio-living-room-concept-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/archgrid-studio-living-room-concept-480.avif",
+        "webp": "/images/generated/archgrid-studio-living-room-concept-480.webp",
+        "jpg": "/images/generated/archgrid-studio-living-room-concept-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/archgrid-studio-living-room-concept-768.avif",
+        "webp": "/images/generated/archgrid-studio-living-room-concept-768.webp",
+        "jpg": "/images/generated/archgrid-studio-living-room-concept-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQBACdASoYAA8APu1iqk4ppaQiMAgBMB2JZACdMoMYAEKUCtB5ukE5pSX9HYgA/bfhRjCIULjpSciRgXLTzlolN+PT+twLd8q2rqxx8MtqzuCBH0zSYVYEn74+2u2dwHtHiIY0KE4AkV9VzmWQAAAA",
+    "texture": "/images/generated/archgrid-studio-living-room-concept-texture.webp",
+    "textureBytes": 44864,
+    "lowResolution": true
+  },
+  "office-interior": {
+    "alt": "Open-plan office with glass meeting rooms and timber slat ceiling",
+    "intrinsic": {
+      "width": 496,
+      "height": 325
+    },
+    "aspect": 1.5262,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/archgrid-studio-office-interior-concept-320.avif",
+        "webp": "/images/generated/archgrid-studio-office-interior-concept-320.webp",
+        "jpg": "/images/generated/archgrid-studio-office-interior-concept-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/archgrid-studio-office-interior-concept-480.avif",
+        "webp": "/images/generated/archgrid-studio-office-interior-concept-480.webp",
+        "jpg": "/images/generated/archgrid-studio-office-interior-concept-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/archgrid-studio-office-interior-concept-768.avif",
+        "webp": "/images/generated/archgrid-studio-office-interior-concept-768.webp",
+        "jpg": "/images/generated/archgrid-studio-office-interior-concept-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoYAA8APu1iqU2ppaQiMAgBMB2JQBOmUABPtRPoI1xBw6zjyAD9qOPiJKRO96jN1+AP+wh/Mt50PV77FZ8oHw9vuenYnBilqOrfYMQdTse/qrqZD/CLWPStASbSnANlQgAAAA==",
+    "texture": "/images/generated/archgrid-studio-office-interior-concept-texture.webp",
+    "textureBytes": 49606,
+    "lowResolution": true
+  },
+  "ceiling-lighting": {
+    "alt": "Circular ceiling detail with a ring chandelier and concealed cove lighting",
+    "intrinsic": {
+      "width": 496,
+      "height": 325
+    },
+    "aspect": 1.5262,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/archgrid-studio-ceiling-lighting-concept-320.avif",
+        "webp": "/images/generated/archgrid-studio-ceiling-lighting-concept-320.webp",
+        "jpg": "/images/generated/archgrid-studio-ceiling-lighting-concept-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/archgrid-studio-ceiling-lighting-concept-480.avif",
+        "webp": "/images/generated/archgrid-studio-ceiling-lighting-concept-480.webp",
+        "jpg": "/images/generated/archgrid-studio-ceiling-lighting-concept-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/archgrid-studio-ceiling-lighting-concept-768.avif",
+        "webp": "/images/generated/archgrid-studio-ceiling-lighting-concept-768.webp",
+        "jpg": "/images/generated/archgrid-studio-ceiling-lighting-concept-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoYAA8APu1kqU2ppaOiMAgBMB2JYgCdMoR3ABMsEDsBRX0yAAD+WeZYLLcV+J8Oh71TdR7d9yaVI0/srZKkzqOZgF0q6VHSy0CFrBqAAAA=",
+    "texture": "/images/generated/archgrid-studio-ceiling-lighting-concept-texture.webp",
+    "textureBytes": 21132,
+    "lowResolution": true
+  },
+  "modular-kitchen": {
+    "alt": "Modular kitchen with a stone-topped island and handleless shutters",
+    "intrinsic": {
+      "width": 496,
+      "height": 325
+    },
+    "aspect": 1.5262,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/archgrid-studio-modular-kitchen-concept-320.avif",
+        "webp": "/images/generated/archgrid-studio-modular-kitchen-concept-320.webp",
+        "jpg": "/images/generated/archgrid-studio-modular-kitchen-concept-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/archgrid-studio-modular-kitchen-concept-480.avif",
+        "webp": "/images/generated/archgrid-studio-modular-kitchen-concept-480.webp",
+        "jpg": "/images/generated/archgrid-studio-modular-kitchen-concept-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/archgrid-studio-modular-kitchen-concept-768.avif",
+        "webp": "/images/generated/archgrid-studio-modular-kitchen-concept-768.webp",
+        "jpg": "/images/generated/archgrid-studio-modular-kitchen-concept-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYgCdMoAC/BaEPL/ds3KMeNtAAP67TnzoNTyL0lRfqUAxaQNMbXFGlPYXVQ7NmN3e6zbn3A0dEmS99F1dDPqohDzFNc7r2AA=",
+    "texture": "/images/generated/archgrid-studio-modular-kitchen-concept-texture.webp",
+    "textureBytes": 41996,
+    "lowResolution": true
+  },
+  "fluted-feature-wall": {
+    "alt": "Fluted timber feature wall behind a slim console with warm accent lighting",
+    "intrinsic": {
+      "width": 496,
+      "height": 326
+    },
+    "aspect": 1.5215,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/archgrid-studio-fluted-feature-wall-concept-320.avif",
+        "webp": "/images/generated/archgrid-studio-fluted-feature-wall-concept-320.webp",
+        "jpg": "/images/generated/archgrid-studio-fluted-feature-wall-concept-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/archgrid-studio-fluted-feature-wall-concept-480.avif",
+        "webp": "/images/generated/archgrid-studio-fluted-feature-wall-concept-480.webp",
+        "jpg": "/images/generated/archgrid-studio-fluted-feature-wall-concept-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/archgrid-studio-fluted-feature-wall-concept-768.avif",
+        "webp": "/images/generated/archgrid-studio-fluted-feature-wall-concept-768.webp",
+        "jpg": "/images/generated/archgrid-studio-fluted-feature-wall-concept-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoYAA8APu1kqk4ppaQiMAgBMB2JQBOmUABpYsQw1ElZwrBbgAD+uP+qfm+HWSPLGBCwJa86kkqPLIR/E9XnzVoZ5Pzs+FTtDqKAAA==",
+    "texture": "/images/generated/archgrid-studio-fluted-feature-wall-concept-texture.webp",
+    "textureBytes": 38420,
+    "lowResolution": true
+  },
+  "glass-partition": {
+    "alt": "Glass office partition with dark frames separating a meeting room",
+    "intrinsic": {
+      "width": 496,
+      "height": 326
+    },
+    "aspect": 1.5215,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/archgrid-studio-glass-partition-concept-320.avif",
+        "webp": "/images/generated/archgrid-studio-glass-partition-concept-320.webp",
+        "jpg": "/images/generated/archgrid-studio-glass-partition-concept-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/archgrid-studio-glass-partition-concept-480.avif",
+        "webp": "/images/generated/archgrid-studio-glass-partition-concept-480.webp",
+        "jpg": "/images/generated/archgrid-studio-glass-partition-concept-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/archgrid-studio-glass-partition-concept-768.avif",
+        "webp": "/images/generated/archgrid-studio-glass-partition-concept-768.webp",
+        "jpg": "/images/generated/archgrid-studio-glass-partition-concept-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoYAA8APu1kqU2ppaQiMAgBMB2JQBOmUABnqvdwmrtiwVN0wAD9OEhdx2LlW19d9kYWyNVsIOhI+9CYMTYI7NFE49+7ktCckSPu4Vn7ZdtbFcmhKd2GrqAA",
+    "texture": "/images/generated/archgrid-studio-glass-partition-concept-texture.webp",
+    "textureBytes": 47794,
+    "lowResolution": true
+  },
+  "stone-flooring": {
+    "alt": "Polished stone floor in a bright lobby with large-format tiles",
+    "intrinsic": {
+      "width": 496,
+      "height": 325
+    },
+    "aspect": 1.5262,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/archgrid-studio-stone-flooring-concept-320.avif",
+        "webp": "/images/generated/archgrid-studio-stone-flooring-concept-320.webp",
+        "jpg": "/images/generated/archgrid-studio-stone-flooring-concept-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/archgrid-studio-stone-flooring-concept-480.avif",
+        "webp": "/images/generated/archgrid-studio-stone-flooring-concept-480.webp",
+        "jpg": "/images/generated/archgrid-studio-stone-flooring-concept-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/archgrid-studio-stone-flooring-concept-768.avif",
+        "webp": "/images/generated/archgrid-studio-stone-flooring-concept-768.webp",
+        "jpg": "/images/generated/archgrid-studio-stone-flooring-concept-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwAwCdASoYAA8APu1iqk4ppaQiMAgBMB2JQBOmUAA8n5dTayAA/uZcK3azXj7Ta05GNYL7qA7pDGBFx/5OnWvsJHsH9Lt9iliYdQCnUuYYUB0YAAA=",
+    "texture": "/images/generated/archgrid-studio-stone-flooring-concept-texture.webp",
+    "textureBytes": 39032,
+    "lowResolution": true
+  },
+  "epoxy-flooring": {
+    "alt": "Seamless grey metallic epoxy floor with soft reflections",
+    "intrinsic": {
+      "width": 496,
+      "height": 325
+    },
+    "aspect": 1.5262,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/archgrid-studio-epoxy-flooring-concept-320.avif",
+        "webp": "/images/generated/archgrid-studio-epoxy-flooring-concept-320.webp",
+        "jpg": "/images/generated/archgrid-studio-epoxy-flooring-concept-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/archgrid-studio-epoxy-flooring-concept-480.avif",
+        "webp": "/images/generated/archgrid-studio-epoxy-flooring-concept-480.webp",
+        "jpg": "/images/generated/archgrid-studio-epoxy-flooring-concept-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/archgrid-studio-epoxy-flooring-concept-768.avif",
+        "webp": "/images/generated/archgrid-studio-epoxy-flooring-concept-768.webp",
+        "jpg": "/images/generated/archgrid-studio-epoxy-flooring-concept-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JZwABEzLQFMoKmAAA9pbj6QkqoAYa+pAAVaWQrP9s2RQAAoybDB1DQ2VvPLOk/9ah8IAA",
+    "texture": "/images/generated/archgrid-studio-epoxy-flooring-concept-texture.webp",
+    "textureBytes": 45162,
+    "lowResolution": true
+  },
+  "residential-exterior": {
+    "alt": "Modern two-storey residence at dusk with warm interior lighting",
+    "intrinsic": {
+      "width": 496,
+      "height": 326
+    },
+    "aspect": 1.5215,
+    "widths": [
+      320,
+      480,
+      768
+    ],
+    "sources": {
+      "320": {
+        "avif": "/images/generated/archgrid-studio-residential-exterior-concept-320.avif",
+        "webp": "/images/generated/archgrid-studio-residential-exterior-concept-320.webp",
+        "jpg": "/images/generated/archgrid-studio-residential-exterior-concept-320.jpg"
+      },
+      "480": {
+        "avif": "/images/generated/archgrid-studio-residential-exterior-concept-480.avif",
+        "webp": "/images/generated/archgrid-studio-residential-exterior-concept-480.webp",
+        "jpg": "/images/generated/archgrid-studio-residential-exterior-concept-480.jpg"
+      },
+      "768": {
+        "avif": "/images/generated/archgrid-studio-residential-exterior-concept-768.avif",
+        "webp": "/images/generated/archgrid-studio-residential-exterior-concept-768.webp",
+        "jpg": "/images/generated/archgrid-studio-residential-exterior-concept-768.jpg"
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoYAA8APu1kqk4ppaQiMAgBMB2JZACdMoADAIzuy48XHtNJwAD3KxIRK02l3SWorz9zEifGIE0/E1J8FDJbc3y+t1Q1hVRFS4s344wULzKr9NKb85wZ7kAA",
+    "texture": "/images/generated/archgrid-studio-residential-exterior-concept-texture.webp",
+    "textureBytes": 56712,
+    "lowResolution": true
+  }
+}

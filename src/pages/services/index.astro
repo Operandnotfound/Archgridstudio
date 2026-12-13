@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Figure from '../../components/Figure.astro';
+import { services, clusters } from '../../data/services';
+import { offeredServices, site } from '../../config/site.config';
+import { graph, organizationSchema, websiteSchema, breadcrumbSchema, faqSchema, canonical } from '../../lib/seo';
+
+const offeredSlugs = new Set(offeredServices().map((s) => s.slug));
+const list = services.filter((s) => offeredSlugs.has(s.slug));
+// Grouped per Miller's law: three labelled clusters, never a wall of ten.
+const grouped = clusters
+  .map((cluster) => ({
+    ...cluster,
+    items: cluster.slugs
+      .map((slug) => list.find((service) => service.slug === slug))
+      .filter((service): service is (typeof services)[number] => Boolean(service)),
+  }))
+  .filter((cluster) => cluster.items.length > 0);
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+];
+
+const faqs = [
+  {
+    q: 'How do you decide which services a project needs?',
+    a: 'The brief and the survey decide. Not every project needs every service, and part of the value of the first conversation is separating what will visibly improve the space from what is optional. The agreed scope is written into the quotation so nothing is assumed.',
+  },
+  {
+    q: 'Can we engage you for design only?',
+    a: 'Both design-only and coordinated design-and-execution models can be discussed. Whichever is chosen, the engagement model is stated in the scope before work begins.',
+  },
+  {
+    q: 'Are all ten services offered in every location?',
+    a: 'Service coverage depends on the project and the location, and it is confirmed in your quotation. Where a service is delivered with specialist partners, that is stated rather than implied.',
+  },
+  {
+    q: 'How do the services work together?',
+    a: 'They are drawn as one coordinated set: the ceiling plan respects the HVAC route, the electrical layout respects the furniture plan, and the flooring specification respects the substrate and the room’s moisture. Coordinating them is the point of a single engagement.',
+  },
+  {
+    q: 'Do you provide samples before work starts?',
+    a: 'Yes. Materials are approved on physical samples — tile, stone, laminate, veneer, paint, glass — with a note on maintenance. Nothing is installed as a silent substitution for an approved finish.',
+  },
+];
+
+const jsonLd = graph([
+  organizationSchema(),
+  websiteSchema(),
+  breadcrumbSchema(crumbs),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${canonical('/services/')}#collection`,
+    url: canonical('/services/'),
+    name: 'Services',
+    isPartOf: { '@id': `${site.canonicalHost}/#website` },
+  },
+  faqSchema(faqs),
+]);
+---
+
+<BaseLayout
+  title="Interior Design Services | ARCHGRID STUDIO"
+  description="Ten coordinated interior services: interior design and execution, false ceilings, flooring, epoxy, glazing, modular joinery, wall finishes, commercial, residential and HVAC."
+  path="/services/"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container container--wide">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero__grid" style="margin-top:var(--s-6)">
+        <div>
+          <p class="eyebrow">Services</p>
+          <h1>Ten services, one coordinated scope</h1>
+          <p class="lead" style="margin-top:var(--s-5)">
+            Each service has its own page with scope, materials, the checks made
+            before specifying, and the questions clients ask most.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <p class="text-muted">
+            Services are delivered directly or coordinated with specialist partners
+            as agreed in the scope. Your quotation states which, before work begins.
+          </p>
+          <div style="margin-top:var(--s-5)">
+            <a class="btn btn--primary" href="/contact/">Discuss Your Project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="service-list">
+    <div class="container container--wide">
+      <h2 id="service-list" class="visually-hidden">Service list</h2>
+      {grouped.map((cluster) => (
+        <div class="cluster" data-cluster={cluster.id}>
+          <div class="cluster__head">
+            <h3 class="cluster__title">{cluster.label}</h3>
+            <p class="cluster__blurb">{cluster.blurb}</p>
+            <span class="cluster__count">{cluster.items.length} {cluster.items.length === 1 ? 'service' : 'services'}</span>
+          </div>
+          <div class="grid grid--2">
+            {cluster.items.map((service) => (
+              <article class="card reveal" style="padding:0; overflow:hidden; gap:0">
+                <a href={`/services/${service.slug}/`} style="display:block; text-decoration:none; color:inherit">
+                  <Figure name={service.image.split('/').pop()!} ratio="16-9" sizes="(max-width:900px) 92vw, 44vw" />
+                  <div style="padding:clamp(var(--s-5),2.4vw,var(--s-7)); display:grid; gap:var(--s-3)">
+                    <span class="card__index">{service.number}</span>
+                    <h4 style="font-size:var(--f-3); margin:0">{service.title}</h4>
+                    <p class="card__body" style="margin:0">{service.summary}</p>
+                    <span class="card__more">Explore service →</span>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-faq">
+    <div class="container container--narrow">
+      <p class="eyebrow">Questions</p>
+      <h2 id="services-faq" style="margin-block:var(--s-3) var(--s-6)">Before you choose a scope</h2>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details class="faq__item">
+            <summary>{f.q}</summary>
+            <div class="faq__answer">{f.a}</div>
+          </details>
+        ))}
+      </div>
+      <div style="margin-top:var(--s-8); display:flex; gap:var(--s-3); flex-wrap:wrap">
+        <a class="btn btn--primary" href="/contact/">Discuss Your Project</a>
+        <a class="btn btn--ghost" href="/process/">See the process</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,189 @@
+/* ==========================================================================
+   ARCHGRID STUDIO — Design tokens
+   "The Gilded Atelier": a hologram-lit drafting study.
+   All sizing derives from an 8px grid and a 1.618 (golden ratio) type scale.
+   ========================================================================== */
+
+:root {
+  /* ---- Palette (deck §1 visual direction) ---------------------------------- */
+  --c-black: #0b0b0c;
+  --c-black-2: #111113;
+  --c-black-3: #17171a;
+  --c-ink: #0b0b0c;
+  --c-warm-white: #f6f1e7;
+  --c-stone: #bdb2a0;
+  --c-stone-dim: #8c8378;
+  --c-gold: #b98e3e;
+  --c-gold-light: #d9b45f;
+  --c-gold-deep: #8c6a2b;
+  --c-verdigris: #4f7f73;
+
+  /* Derived, contrast-checked text colours on black */
+  --c-text: #f6f1e7;              /* 15.4:1 on --c-black */
+  --c-text-muted: #cfc7b8;        /* 10.9:1 */
+  --c-text-faint: #a9a094;        /* 7.1:1  — smallest legal text */
+  --c-text-on-gold: #17130b;
+
+  /* Semantic */
+  --c-bg: var(--c-black);
+  --c-bg-raised: var(--c-black-2);
+  --c-bg-sunken: #08080a;
+  --c-border: rgb(189 178 160 / 0.18);
+  --c-border-strong: rgb(189 178 160 / 0.34);
+  --c-focus: #e7c877;
+  --c-success: #7fbf9a;
+  --c-error: #e8927c;
+  --c-warning: #e0c07a;
+
+  /* Gold gradient */
+  --grad-gold: linear-gradient(135deg, #b98e3e 0%, #d9b45f 52%, #b98e3e 100%);
+  --grad-gold-soft: linear-gradient(120deg, rgb(185 142 62 / 0.18), rgb(217 180 95 / 0.06));
+  --grad-hologram: linear-gradient(180deg, rgb(79 127 115 / 0.55), rgb(217 180 95 / 0.18));
+
+  /* ---- Type scale — ratio 1.618, base 16px -------------------------------- */
+  --f-base: 1rem;
+  --f--1: 0.618rem;               /* 9.9px  — captions, legal */
+  --f-0: 0.809rem;                /* 12.9px — small UI */
+  --f-1: 1rem;                    /* 16px   — body */
+  --f-2: 1.272rem;                /* 20.4px — lead */
+  --f-3: 1.618rem;                /* 25.9px — h3 */
+  --f-4: 2.058rem;                /* 32.9px — h2 small */
+  --f-5: 2.618rem;                /* 41.9px — h2 */
+  --f-6: 3.33rem;                 /* 53.3px — h1 small */
+  --f-7: 4.236rem;                /* 67.8px — display */
+  --f-8: 6.854rem;                /* 109.7px — hero display */
+
+  --lh-tight: 1.12;
+  --lh-snug: 1.28;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.68;
+
+  --ls-tight: -0.022em;
+  --ls-normal: 0;
+  --ls-wide: 0.06em;
+  --ls-wider: 0.16em;
+
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-body: 'Jost', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-vintage: 'IM Fell English SC', 'Cormorant Garamond', Georgia, serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, monospace;
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  /* ---- 8px spacing grid --------------------------------------------------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 40px;
+  --s-8: 48px;
+  --s-9: 64px;
+  --s-10: 80px;
+  --s-11: 96px;
+  --s-12: 128px;
+  --s-13: 160px;
+
+  --space-section: clamp(4rem, 9vw, 8rem);
+  --space-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --measure: 68ch;
+  --measure-narrow: 54ch;
+  --container: 1240px;
+  --container-wide: 1560px;
+  --container-narrow: 860px;
+
+  /* ---- Radii -------------------------------------------------------------- */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  /* ---- Shadows ------------------------------------------------------------ */
+  --sh-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 6px rgb(0 0 0 / 0.25);
+  --sh-md: 0 4px 12px rgb(0 0 0 / 0.42), 0 10px 28px rgb(0 0 0 / 0.3);
+  --sh-lg: 0 12px 32px rgb(0 0 0 / 0.5), 0 28px 64px rgb(0 0 0 / 0.38);
+  --sh-gold: 0 0 0 1px rgb(185 142 62 / 0.35), 0 8px 28px rgb(185 142 62 / 0.14);
+  --sh-inset: inset 0 1px 0 rgb(246 241 231 / 0.08);
+  --sh-bevel: inset 0 1px 0 rgb(246 241 231 / 0.18), inset 0 -2px 0 rgb(0 0 0 / 0.4);
+
+  /* ---- Blur (glassmorphism) ----------------------------------------------- */
+  --blur-sm: 8px;
+  --blur-md: 16px;
+  --blur-lg: 24px;
+  --blur-xl: 36px;
+  --glass-bg: rgb(17 17 19 / 0.62);
+  --glass-bg-strong: rgb(11 11 12 / 0.82);
+  --glass-hair: rgb(217 180 95 / 0.28);
+  --glass-noise-opacity: 0.035;
+
+  /* ---- Z-index map -------------------------------------------------------- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-drawer: 300;
+  --z-canvas: 1;
+  --z-cursor: 9000;
+  --z-chat: 400;
+  --z-banner: 500;
+  --z-skip: 9500;
+
+  /* ---- Easing (two curves, per brief) ------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Durations ---------------------------------------------------------- */
+  --d-fast: 200ms;
+  --d-base: 400ms;
+  --d-slow: 800ms;
+  --d-linger: 1200ms;
+
+  /* ---- Control heights (44 / 52 / 60 token scale) ------------------------- */
+  --h-sm: 44px;
+  --h-md: 52px;
+  --h-lg: 60px;
+
+  /* ---- Layout ------------------------------------------------------------- */
+  --header-h: 76px;
+  --hairline: 1px;
+  --focus-ring: 0 0 0 2px var(--c-black), 0 0 0 4px var(--c-focus);
+}
+
+/* Reduced motion: collapse every duration to a near-instant value.
+   Individual components also check prefers-reduced-motion for behaviour. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-fast: 1ms;
+    --d-base: 1ms;
+    --d-slow: 1ms;
+    --d-linger: 1ms;
+    --ease-out: linear;
+    --ease-in-out: linear;
+    --ease-spring: linear;
+  }
+}
+
+/* Forced high-contrast / no-backdrop-filter fallback for glass surfaces. */
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --glass-bg: rgb(11 11 12 / 0.96);
+    --glass-bg-strong: rgb(8 8 10 / 0.985);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --glass-bg: #0b0b0c;
+    --glass-bg-strong: #08080a;
+    --c-text-muted: #e4ddd0;
+    --c-text-faint: #cfc7b8;
+    --c-border: rgb(217 180 95 / 0.5);
+  }
+}
