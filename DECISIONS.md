@@ -351,3 +351,36 @@ found and changed:
 | "Backend at `public_html/`" | `php/public_html/` in source, `deploy/public_html/` in the bundle | Same reason as the database row: one source tree per runtime, one deploy tree. |
 | "Eight delivery steps (deck pp7–8)" | Eight steps | The deck itself lists **seven** (consultation, site visit, concept, design development, quotation, execution, inspection and handover) plus a documentation list. The brief asks for eight, so handover and documentation are separated — recorded in `CONTENT_TODO.md` §6 for the owner's approval. |
 | "React micro-interaction blocks from bencho.dev" | Vanilla TypeScript re-implementations | The stack is Astro with no React; the brief itself says not to add React. No code was copied, so nothing needs attribution — stated in `THIRD_PARTY.md`. |
+
+## D39. The client preview is a separate static build, not a copy of production
+
+A client who is reviewing a website should not be given a login, a staging server or the
+production database. So the preview is a second build of the same source, published to
+GitHub Pages, and it differs from production in exactly four documented ways:
+
+1. **Noindex everywhere.** Every page carries `noindex, nofollow`; `robots.txt` disallows
+   everything; the sitemap is empty. A preview that competes with the live domain in
+   search is a liability, and the placeholder facts make it worse.
+2. **The enquiry form demonstrates, it does not send.** Pages has no PHP. The form runs
+   the same three-step validation, then shows what a submission would look like and says
+   plainly that nothing was sent. Pretending otherwise — or letting a 404 stand in for a
+   confirmation — would mislead the client about their own website.
+3. **A dismissible "Client preview" badge.** Bottom-left, desktop only, because the
+   bottom-right belongs to the assistant and the sticky bar on mobile would collide.
+4. **Project-path URLs.** Pages serves a project repository from `/Archgridstudio/`, but
+   the site is written with root-absolute URLs because it is deployed at a domain root.
+   `scripts/build-pages-preview.mjs` rewrites every root-absolute URL, the canonical host,
+   CSS `url()` references and the navigation strings inside JS chunks — then **validates
+   the result**: every internal link, image, font, script and `url()` must resolve inside
+   the output tree, or it exits 1. Rewriting without that check would be a silent
+   guarantee of broken links.
+
+`scripts/check-spec.mjs` refuses to grade a preview build, because the noindex and empty
+sitemap that are correct on Pages would look like failures in production. `npm run verify`
+builds the normal artefact first for the same reason.
+
+Publishing needs one action no token can perform: **Settings → Pages → Source: GitHub
+Actions**. GitHub only publishes Pages from private repositories on a paid plan; if the
+setting is refused, the repository must be made public (it holds no secrets — only
+`php/private/.env.example`) or the account upgraded. Recorded here so the constraint is
+not rediscovered later.
