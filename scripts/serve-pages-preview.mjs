@@ -56,6 +56,13 @@ const resolveFile = (urlPath) => {
 
 createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://localhost');
+  // Friendlier than a 404 when opened at the root of the local server.
+  if (url.pathname === '/') {
+    res.writeHead(302, { Location: `${BASE}/` });
+    res.end();
+    return;
+  }
+
   if (!url.pathname.startsWith(BASE)) {
     const notFound = resolveFile('/404.html');
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
