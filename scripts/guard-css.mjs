@@ -227,11 +227,37 @@ for (const rule of sourceRules) {
 
 /* ----------------------------------------------------------------- report */
 
+/* A5 — motion stays on the compositor
+ *
+ * `transition: all` animates whatever changes next, including properties that
+ * force layout. Naming a layout property in a transition is the same mistake
+ * with a smaller blast radius. Both are the cheapest kind of jank to prevent:
+ * the fix is always `transform` or `opacity`.
+ */
+const LAYOUT_PROP = /^(width|height|top|right|bottom|left|inset|margin|padding|border-width)(-|$)/;
+for (const rule of sourceRules) {
+  for (const decl of rule.decls) {
+    if (!/^transition(-property)?$/.test(decl.prop)) continue;
+    if (/\ball\b/.test(decl.value)) {
+      fail('A5', `${rule.file}:${rule.line}`, `${rule.selector} uses \`transition: all\`; name the properties`);
+      continue;
+    }
+    // Each comma-separated segment starts with the property it animates.
+    for (const part of decl.value.split(',')) {
+      const first = part.trim().split(/\s+/)[0];
+      if (LAYOUT_PROP.test(first)) {
+        fail('A5', `${rule.file}:${rule.line}`, `${rule.selector} transitions \`${first}\`; use transform or opacity`);
+      }
+    }
+  }
+}
+
 const checks = [
   ['A1', 'no transform + translate/scale/rotate in one rule'],
   ['A2', 'individual transforms survive the build'],
   ['A3', `no font-size below ${MIN_FONT_PX}px`],
   ['A4', 'every z-index comes from the token map'],
+  ['A5', 'no `transition: all`, no layout properties in a transition'],
 ];
 
 console.log('');

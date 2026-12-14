@@ -75,7 +75,16 @@
   z-index: var(--z-raised);
 }
 .spiral__progress { width: min(280px, 40vw); height: 2px; background: rgb(246 241 231 / 0.14); border-radius: 2px; overflow: hidden; }
-.spiral__progress span { display: block; height: 100%; width: var(--p, 0%); background: var(--grad-gold); transition: width 160ms linear; }
+.spiral__progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--grad-gold);
+  /* --p is a 0–1 fraction; a transform keeps the bar off the layout path. */
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+  transition: transform 160ms linear;
+}
 .spiral__nav {
   width: 44px; height: 44px; border-radius: 50%;
   display: grid; place-items: center;

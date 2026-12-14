@@ -84,7 +84,7 @@ const initReadingProgress = (): void => {
     const rect = article.getBoundingClientRect();
     const total = Math.max(1, rect.height - window.innerHeight);
     const progress = Math.min(1, Math.max(0, -rect.top / total));
-    bar.style.width = `${(progress * 100).toFixed(1)}%`;
+    bar.style.setProperty('--reading', progress.toFixed(4));
   };
   const schedule = (): void => {
     if (!frame) frame = requestAnimationFrame(update);

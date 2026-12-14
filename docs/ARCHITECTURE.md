@@ -47,6 +47,17 @@ Two decisions carry the whole design:
 Everything else in the sheet is unchanged, which is the point: the CSS split is
 provably a no-op on output, and the gates confirm it.
 
+### Second pass (2026-12-14) — `emilkowalski/skills`
+
+| # | Finding | Severity | Fix |
+| --- | --- | --- | --- |
+| 4 | One `transition: all` and two layout-property transitions (`width` on the reading and spiral progress bars) | medium (jank) | explicit property lists; progress bars are `transform: scaleX()` driven by a 0–1 custom property |
+| 5 | Permanent `will-change: transform` on `.btn` and the full-width gallery track — composer layers allocated for elements that are idle most of the time | medium (memory) | removed from buttons; the gallery track gets it on `pointerdown` and drops it when the inertia loop idles |
+| 6 | Every hover ran on the 200ms/400ms scale — the "sluggish dropdown" failure | medium (feel) | `--d-press: 90ms`, `--d-hover: 140ms`; `--ease-out` aligned to `cubic-bezier(0.23, 1, 0.32, 1)` |
+| 7 | Nothing stopped these from coming back | — | `guard-css` **A5**: fails on `transition: all` or any layout property in a transition; proven non-vacuous with two injected violations |
+
+Details and the trade-offs kept on purpose are in `docs/MOTION.md`.
+
 ---
 
 ## 3. Where the guideline checklist stands

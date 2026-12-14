@@ -320,6 +320,8 @@ export function initGallery(): void {
         apply();
       }
       raf = velocity !== 0 || dragging ? requestAnimationFrame(tick) : 0;
+      // The track stops being a compositor layer the moment it stops moving.
+      if (!raf) track.style.willChange = '';
     };
 
     const kick = (): void => {
@@ -330,6 +332,7 @@ export function initGallery(): void {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       dragging = true;
       viewport.dataset.dragging = 'true';
+      track.style.willChange = 'transform';
       startX = lastX = event.clientX;
       startOffset = offset;
       velocity = 0;
