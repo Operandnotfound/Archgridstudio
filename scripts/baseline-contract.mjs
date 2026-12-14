@@ -36,6 +36,7 @@ const NAV_LABELS = ['Home', 'About', 'Services', 'Projects', 'Process', 'Insight
 const HERO_CTAS = ['Discuss Your Project', 'Explore Our Work'];
 const CONCEPT_LABEL = 'Illustrative concept visual';
 const PROD_NOINDEX_ALLOWED = new Set(['/404.html', '/thank-you/']);
+const FOOTER_CONTROLS = ['Cookie preferences', 'Reduce effects'];
 const EXTERNAL_HOSTS = /^(?:https?:\/\/)(?!archgridstudio\.com)[^"']*$/i;
 
 /**
@@ -168,6 +169,39 @@ async function loadPages(args) {
   return { pages, files: walkAll(args.dir), mode: 'file' };
 }
 
+/** Block matcher: index of the closing tag that matches the open tag at `from`. */
+function blockEnd(html, from, tag) {
+  const token = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi');
+  token.lastIndex = from;
+  let depth = 0;
+  for (let m = token.exec(html); m; m = token.exec(html)) {
+    if (m[1] === '/') depth -= 1;
+    else depth += 1;
+    if (depth === 0) return m.index + m[0].length;
+  }
+  return -1;
+}
+
+/** Labels of the primary nav anchors, excluding the services submenu. */
+function primaryNavLabels(html) {
+  const navOpen = html.search(/<nav\b/i);
+  if (navOpen === -1) return null;
+  const navEnd = blockEnd(html, navOpen, 'nav');
+  if (navEnd === -1) return null;
+  let nav = html.slice(navOpen, navEnd);
+
+  // Drop every submenu list: its items are service links, not primary items.
+  for (let guard = 0; guard < 20; guard += 1) {
+    const panel = nav.search(/<ul\b[^>]*data-menu-panel/i);
+    if (panel === -1) break;
+    const panelEnd = blockEnd(nav, panel, 'ul');
+    if (panelEnd === -1) break;
+    nav = nav.slice(0, panel) + nav.slice(panelEnd);
+  }
+
+  return [...nav.matchAll(/<a\b[^>]*class="[^"]*nav__link[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => stripTags(m[1]));
+}
+
 function requiredRoutes(pages) {
   const articles = pages
     ? pages
@@ -185,6 +219,7 @@ function requiredRoutes(pages) {
     '/insights/',
     ...articles,
     '/contact/',
+    '/thank-you/',
     ...LEGAL.map((l) => `/${l}/`),
     '/.well-known/security.txt',
     '/404.html',
@@ -440,13 +475,21 @@ function buildChecks(ctx) {
     return failures;
   });
 
-  add('C15', 'seven-item navigation present', () => {
+  add('C15', 'exactly seven primary nav items, in order', () => {
     const failures = [];
     for (const p of pages) {
-      const header = p.html.match(/<header\b[\s\S]*?<\/header>/i);
-      const scope = header ? header[0] : '';
-      const labels = [...scope.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => stripTags(m[1]));
-      for (const want of NAV_LABELS) if (!labels.includes(want)) failures.push(`${p.route} nav lacks "${want}"`);
+      const labels = primaryNavLabels(p.html);
+      if (!labels) {
+        failures.push(`${p.route} has no <nav><ul> structure`);
+        continue;
+      }
+      if (labels.length !== NAV_LABELS.length) {
+        failures.push(`${p.route} nav has ${labels.length} items: ${labels.join(' / ')}`);
+      }
+      const mismatch = NAV_LABELS.findIndex((want, i) => labels[i] !== want);
+      if (mismatch !== -1) {
+        failures.push(`${p.route} nav item ${mismatch + 1} is "${labels[mismatch] ?? 'missing'}", expected "${NAV_LABELS[mismatch]}"`);
+      }
     }
     return failures;
   });
@@ -465,6 +508,10 @@ function buildChecks(ctx) {
       const scope = footer ? footer[0] : '';
       for (const legal of LEGAL) {
         if (!scope.includes(`/${legal}/`)) failures.push(`${p.route} footer lacks /${legal}/`);
+      }
+      const footerText = stripTags(scope);
+      for (const label of FOOTER_CONTROLS) {
+        if (!footerText.includes(label)) failures.push(`${p.route} footer lacks "${label}"`);
       }
     }
     return failures;

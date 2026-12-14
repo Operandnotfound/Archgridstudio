@@ -419,3 +419,63 @@ different reasons is how gates get disabled.
 Browser measurements are outside this environment's reach (no Chromium, no
 egress to `github.io`), so every report labels them `NOT RUN` with the exact
 command the owner should run.
+
+## D41. Guards over conventions (Phase 0)
+Four rules were being held by discipline rather than by the build. Each is now a
+script that fails the build, because a rule nobody can violate silently is the
+only kind that survives a second developer.
+
+**`scripts/guard-css.mjs`** — A1: no rule may declare `transform` together with
+`translate`/`scale`/`rotate`; A2: every individual transform in the source must
+survive minification **in a rule with the same selector**, checked against the
+built CSS rather than the source, because the loss happens in the minifier; A3:
+no resolved `font-size` below 12px, including through tokens; A4: every literal
+`z-index` must exist in the token map. It found 42 violations on the first run.
+
+**`scripts/guard-selectors.mjs`** — collects every attribute written onto
+`<html>` (nine of them, including a local alias for `document.documentElement`)
+and fails on any `querySelector`/`closest`/`matches` whose selector targets one
+without an element, class or id qualifier. It has a self-test: reintroducing the
+V1 selector was verified to fail it, because a guard that cannot fail is
+decoration.
+
+**What the guards proved, measured, not assumed:**
+1. V2 is real in this tree and worse than reported: `.consent-banner` declared
+   `translate: -50% 0` and `transform: translateY(140%)` in the same rule, and
+   the built CSS (`dist/_assets/BaseLayout.*.css`) contains **no `translate`** —
+   the panel was pinned at `left: 50%` with no centring shift, i.e. its left edge
+   on the middle of the screen and the rest off it. `.zerog__fact` had the same
+   defect. Both now centre with `left: 0; right: 0; margin-inline: auto`.
+2. `--f--1` resolved to **9.9px** and carried 32 rules — eyebrow, badges,
+   captions, breadcrumbs, chat chips, footer legal, field hints and errors. The
+   floor is now `0.75rem` (12px). The golden-ratio scale loses to legibility:
+   precedence R8 puts accessibility above visual effects, and 9.9px fails the
+   plainest reading test there is.
+3. Five `z-index` literals (2, 3, 5, 60, 9999) bypassed the map. They are now
+   `--z-stage`, `--z-fact`, `--z-lift`, `--z-sticky-cta`, `--z-wipe` with
+   identical values, so nothing about stacking changed.
+4. `chat.ts` wrote `data-chat` on `<html>` while the widget container is also
+   `data-chat`; `querySelector('[data-chat]')` would return `<html>` on any
+   re-initialisation after the panel opened. Renamed to `data-chat-state` and the
+   query is qualified. Latent today, guaranteed broken the moment the site gains
+   view-transition re-initialisation — which Phase 2 asks for.
+
+**Contract extensions.** `baseline-contract.mjs` now also requires `/thank-you/`,
+**exactly seven** primary nav items in order (the services submenu is excluded by
+structure, not by counting anchors — a flat nav of 17 anchors passes a
+"contains" test and fails a real one), and the footer labels "Cookie
+preferences" and "Reduce effects". Still 21 checks; C15 got stricter.
+
+**`scripts/geometry-report.mjs`** measures what this environment cannot see: 8
+routes × 12 viewports, overflow, off-screen fixed layers, sub-44px targets,
+sub-12px text, colliding fixed controls, console errors, failed requests, dataset
+stability after clicking empty space, CLS and long tasks. It exits non-zero on
+any category. It runs with `reducedMotion: 'reduce'` so geometry is deterministic;
+motion behaviour is a separate, later measurement. Chromium is not installed in
+this sandbox and cannot be fetched, so this script is written but unexecuted
+here — the owner runs it and pastes the JSON.
+
+**Gate wiring.** `npm run verify` now runs guard-css, guard-selectors and the
+contract between the build and the HTML audit; `npm run build:pages` runs
+guard-css and the sub-path contract before anything is uploaded, so a regression
+cannot reach the live preview.

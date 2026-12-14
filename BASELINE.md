@@ -100,6 +100,9 @@ Append one row per phase. Never rewrite earlier rows.
 | Phase | Commit | Concern | Contract at hand-off | Rollback |
 | --- | --- | --- | --- | --- |
 | R0 | `a9bdd22` | baseline lock: tag, contract, snapshot, gate wiring | 19/21 clean, 2 tracked, 0 failing | `git revert a9bdd22` |
+| R0.1 | `f5ee450` | V2 centring, 12px legibility floor, tokenised z layers | 19/21 clean, 2 tracked | `git revert f5ee450` |
+| R0.2 | `7bafc69` | V1 reduce-effects selector qualified | unchanged | `git revert 7bafc69` |
+| R0.3 | `c969f40` | chat root attribute collision removed | unchanged | `git revert c969f40` |
 
 ## Reproduce the lock
 
