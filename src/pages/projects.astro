@@ -85,7 +85,7 @@ const jsonLd = graph([
               <div class="gallery__item">
                 <img src={item.src} alt={item.alt} width="768" height="503" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
                 <button type="button" data-gallery-open={i} aria-label={`Open ${item.alt} — illustrative concept visual`}></button>
-                <span class="gallery__cap">Concept {String(i + 1).padStart(2, '0')}</span>
+                <span class="gallery__cap">Concept {String(i + 1).padStart(2, '0')} · Illustrative concept visual</span>
               </div>
             ))}
           </div>
@@ -108,11 +108,12 @@ const jsonLd = graph([
   <section class="section" aria-labelledby="grid-heading">
     <div class="container container--wide">
       <h2 id="grid-heading" style="margin-bottom:var(--s-7)">All concept visuals</h2>
-      <div class="grid grid--3">
+      <div class="grid grid--3 concept-grid">
         {galleryItems.map((item) => (
           <figure class="card" style="padding:0; overflow:hidden">
             <Figure name={item.key} ratio="4-3" sizes="(max-width:720px) 92vw, 30vw" />
             <figcaption style="padding:var(--s-4) var(--s-5) var(--s-5)">
+              <p class="vintage-label" style="margin:0 0 var(--s-2)">Illustrative concept visual</p>
               <p style="margin:0; color:var(--c-warm-white); font-size:var(--f-0)">{item.caption}</p>
               <a href={item.serviceHref} class="card__more" style="margin-top:var(--s-2); display:inline-block">Related service →</a>
             </figcaption>

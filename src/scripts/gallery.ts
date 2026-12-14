@@ -23,13 +23,22 @@ function buildLightbox(): HTMLElement {
   el.innerHTML = `
     <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close viewer">✕</button>
     <div class="lightbox__inner">
-      <img data-lightbox-img alt="" width="1920" height="1280" />
+      <div class="lightbox__stage" data-lightbox-stage>
+        <img data-lightbox-img alt="" width="768" height="503" draggable="false" />
+      </div>
+      <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Previous concept visual">‹</button>
+      <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Next concept visual">›</button>
       <div class="lightbox__bar">
         <div>
           <p class="vintage-label" style="margin:0">Illustrative concept visual</p>
           <p data-lightbox-caption style="margin:2px 0 0; color:var(--c-text-muted); font-size:var(--f-0)"></p>
         </div>
-        <a class="btn btn--ghost btn--sm" data-lightbox-link href="#">View related service</a>
+        <div class="lightbox__tools">
+          <button type="button" class="lightbox__tool" data-lightbox-zoom-out aria-label="Zoom out">−</button>
+          <span class="lightbox__count" data-lightbox-count aria-live="polite"></span>
+          <button type="button" class="lightbox__tool" data-lightbox-zoom-in aria-label="Zoom in">+</button>
+          <a class="btn btn--ghost btn--sm" data-lightbox-link href="#">View related service</a>
+        </div>
       </div>
     </div>`;
   document.body.appendChild(el);
@@ -45,55 +54,196 @@ export function initGallery(): void {
 
   let lightbox: HTMLElement | null = null;
   let lastFocus: HTMLElement | null = null;
+  let activeItems: GalleryItem[] = [];
+  let current = 0;
+  let bound = false;
+  let scale = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+  let maxScale = 3;
 
-  const openLightbox = (item: GalleryItem, trigger: HTMLElement): void => {
-    lightbox ??= buildLightbox();
-    lastFocus = trigger;
-    const img = lightbox.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
-    img.src = item.src;
+  const stageOf = (): HTMLElement | null => lightbox?.querySelector<HTMLElement>('[data-lightbox-stage]') ?? null;
+  const imgOf = (): HTMLImageElement | null => lightbox?.querySelector<HTMLImageElement>('[data-lightbox-img]') ?? null;
+
+  /** Zoom is capped by real pixels: never magnify past 1:1 by more than the cap. */
+  const computeMaxScale = (): number => {
+    const img = imgOf();
+    if (!img || !img.naturalWidth || !img.clientWidth) return 3;
+    return Math.max(1, Math.min(3, img.naturalWidth / img.clientWidth));
+  };
+
+  const applyZoom = (): void => {
+    const img = imgOf();
+    const stage = stageOf();
+    if (!img || !stage) return;
+    const limitX = (stage.clientWidth * (scale - 1)) / 2;
+    const limitY = (stage.clientHeight * (scale - 1)) / 2;
+    offsetX = Math.max(-limitX, Math.min(limitX, offsetX));
+    offsetY = Math.max(-limitY, Math.min(limitY, offsetY));
+    img.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+    img.dataset.zoomed = scale > 1.01 ? 'true' : 'false';
+    const count = lightbox?.querySelector<HTMLElement>('[data-lightbox-count]');
+    if (count) count.textContent = `Image ${current + 1} of ${activeItems.length} · ${scale.toFixed(1)}×`;
+  };
+
+  const setZoom = (next: number): void => {
+    maxScale = computeMaxScale();
+    scale = Math.max(1, Math.min(maxScale, Number(next.toFixed(2))));
+    if (scale === 1) {
+      offsetX = 0;
+      offsetY = 0;
+    }
+    applyZoom();
+  };
+
+  const render = (): void => {
+    const item = activeItems[current];
+    const img = imgOf();
+    if (!item || !img) return;
+    // The source is 768px wide; offer the sizes that actually exist rather than
+    // declaring 1920 and letting the browser upscale (G-03).
+    img.src = item.src.replace('-768.jpg', '-768.jpg');
+    img.srcset = `${item.src.replace('-768.jpg', '-480.jpg')} 480w, ${item.src} 768w`;
+    img.sizes = '(max-width: 900px) 92vw, 920px';
     img.alt = item.alt;
-    lightbox.querySelector('[data-lightbox-caption]')!.textContent = item.caption;
-    const link = lightbox.querySelector<HTMLAnchorElement>('[data-lightbox-link]')!;
-    link.href = item.serviceHref;
-    link.textContent = `View ${item.service}`;
+    img.width = 768;
+    img.height = 503;
+    scale = 1;
+    offsetX = 0;
+    offsetY = 0;
+    applyZoom();
+    const caption = lightbox?.querySelector<HTMLElement>('[data-lightbox-caption]');
+    if (caption) caption.textContent = item.caption;
+    const link = lightbox?.querySelector<HTMLAnchorElement>('[data-lightbox-link]');
+    if (link) {
+      link.href = item.serviceHref;
+      link.textContent = `View ${item.service}`;
+    }
+    const count = lightbox?.querySelector<HTMLElement>('[data-lightbox-count]');
+    if (count) count.textContent = `Image ${current + 1} of ${activeItems.length}`;
+  };
 
+  const closeViewer = (): void => {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.dataset.open = 'false';
+    document.body.style.overflow = '';
+    window.setTimeout(() => {
+      if (lightbox) lightbox.hidden = true;
+    }, 260);
+    lastFocus?.focus();
+  };
+
+  const go = (delta: number): void => {
+    if (activeItems.length === 0) return;
+    current = (current + delta + activeItems.length) % activeItems.length;
+    render();
+  };
+
+  const bindViewer = (el: HTMLElement): void => {
+    bound = true;
+    el.querySelector('[data-lightbox-close]')?.addEventListener('click', closeViewer);
+    el.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => go(-1));
+    el.querySelector('[data-lightbox-next]')?.addEventListener('click', () => go(1));
+    el.querySelector('[data-lightbox-zoom-in]')?.addEventListener('click', () => setZoom(scale + 0.5));
+    el.querySelector('[data-lightbox-zoom-out]')?.addEventListener('click', () => setZoom(scale - 0.5));
+    el.addEventListener('click', (event) => {
+      if (event.target === el) closeViewer();
+    });
+    const stage = stageOf();
+    if (stage) {
+      stage.addEventListener('dblclick', () => setZoom(scale > 1 ? 1 : 2));
+      stage.addEventListener('wheel', (event) => {
+        event.preventDefault();
+        setZoom(scale + (event.deltaY < 0 ? 0.25 : -0.25));
+      }, { passive: false });
+
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let baseX = 0;
+      let baseY = 0;
+      stage.addEventListener('pointerdown', (event) => {
+        if (scale <= 1) return;
+        dragging = true;
+        startX = event.clientX;
+        startY = event.clientY;
+        baseX = offsetX;
+        baseY = offsetY;
+        stage.setPointerCapture(event.pointerId);
+      });
+      stage.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        offsetX = baseX + (event.clientX - startX);
+        offsetY = baseY + (event.clientY - startY);
+        applyZoom();
+      });
+      const endDrag = (): void => {
+        dragging = false;
+      };
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (!lightbox || lightbox.hidden) return;
+      switch (event.key) {
+        case 'Escape':
+          closeViewer();
+          break;
+        case 'ArrowRight':
+          event.preventDefault();
+          go(1);
+          break;
+        case 'ArrowLeft':
+          event.preventDefault();
+          go(-1);
+          break;
+        case '+':
+        case '=':
+          event.preventDefault();
+          setZoom(scale + 0.5);
+          break;
+        case '-':
+          event.preventDefault();
+          setZoom(scale - 0.5);
+          break;
+        case '0':
+          event.preventDefault();
+          setZoom(1);
+          break;
+        case 'Tab': {
+          const focusables = [...el.querySelectorAll<HTMLElement>('button, a[href]')];
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (!first || !last) break;
+          if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          } else if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          }
+          break;
+        }
+        default:
+          break;
+      }
+    });
+  };
+
+  const openAt = (list: GalleryItem[], index: number, trigger: HTMLElement | null): void => {
+    activeItems = list;
+    current = index;
+    lightbox ??= buildLightbox();
+    if (!bound) bindViewer(lightbox);
+    if (trigger) lastFocus = trigger;
+    render();
     lightbox.hidden = false;
     requestAnimationFrame(() => {
-      lightbox!.dataset.open = 'true';
+      if (lightbox) lightbox.dataset.open = 'true';
     });
     document.body.style.overflow = 'hidden';
     lightbox.querySelector<HTMLButtonElement>('[data-lightbox-close]')?.focus();
-
-    const onKey = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') close();
-      if (event.key === 'Tab') {
-        const focusables = [...lightbox!.querySelectorAll<HTMLElement>('button, a[href]')];
-        const first = focusables[0]!;
-        const last = focusables[focusables.length - 1]!;
-        if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        } else if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        }
-      }
-    };
-    const close = (): void => {
-      if (!lightbox) return;
-      lightbox.dataset.open = 'false';
-      document.body.style.overflow = '';
-      document.removeEventListener('keydown', onKey);
-      window.setTimeout(() => {
-        lightbox!.hidden = true;
-      }, 260);
-      lastFocus?.focus();
-    };
-    document.addEventListener('keydown', onKey);
-    lightbox.querySelector('[data-lightbox-close]')?.addEventListener('click', close, { once: true });
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) close();
-    }, { once: true });
   };
 
   roots.forEach((root) => {
@@ -106,9 +256,7 @@ export function initGallery(): void {
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.galleryOpen);
-        const item = items[idx];
-        if (item) openLightbox(item, btn);
+        openAt(items, Number(btn.dataset.galleryOpen), btn);
       });
     });
 
@@ -125,9 +273,7 @@ export function initGallery(): void {
       clone.querySelectorAll('button').forEach((b) => {
         b.tabIndex = -1;
         b.addEventListener('click', () => {
-          const idx = Number(b.dataset.galleryOpen);
-          const item = items[idx];
-          if (item) openLightbox(item, b);
+          openAt(items, Number(b.dataset.galleryOpen), b);
         });
       });
       track.appendChild(clone);
