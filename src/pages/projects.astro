@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Figure from '../components/Figure.astro';
 import images from '../data/images.json';
+import { buildSrcset } from '../lib/srcset';
 import { portfolio, site } from '../config/site.config';
 import { graph, organizationSchema, websiteSchema, breadcrumbSchema, canonical } from '../lib/seo';
 import { getCollection } from 'astro:content';
@@ -41,8 +42,7 @@ const items = galleryItems.map((item) => {
   const entry = (images as Record<string, ManifestEntry>)[item.key]!;
   const widths = entry.widths;
   const largest = widths[widths.length - 1] ?? 768;
-  const set = (ext: 'avif' | 'webp' | 'jpg'): string =>
-    widths.map((w) => `${entry.sources[String(w)]![ext]} ${w}w`).join(', ');
+  const set = (ext: 'avif' | 'webp' | 'jpg'): string => buildSrcset(entry, ext);
   return {
     alt: entry.alt,
     caption: `${item.caption} — Illustrative concept visual`,

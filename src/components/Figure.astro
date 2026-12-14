@@ -1,5 +1,6 @@
 ---
 import images from '../data/images.json';
+import { buildSrcset } from '../lib/srcset';
 
 interface Props {
   name: keyof typeof images | string;
@@ -37,8 +38,7 @@ if (!entry) {
 
 const widths = entry.widths;
 const largest = widths[widths.length - 1] ?? 480;
-const srcset = (ext: 'avif' | 'webp' | 'jpg'): string =>
-  widths.map((w) => `${entry.sources[String(w)]![ext]} ${w}w`).join(', ');
+const srcset = (ext: 'avif' | 'webp' | 'jpg'): string => buildSrcset(entry, ext);
 const fallback = entry.sources[String(largest)]!.jpg;
 const displayAlt = alt ?? entry.alt;
 const ratioClass = `ratio-${ratio}`;
