@@ -202,6 +202,15 @@ blockquote {
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 
+/* Grid and flex children default to min-width:auto, so one long word or one
+   unconstrained image sets a floor and the row grows past its column. These
+   are the containers that own that decision (T-02). */
+.grid > *,
+.footer__grid > *,
+.page-hero__grid > *,
+.split > *,
+.rail > * { min-width: 0; }
+
 .flow > * + * { margin-top: var(--s-4); }
 
 /* ---- Utilities ----------------------------------------------------------- */
