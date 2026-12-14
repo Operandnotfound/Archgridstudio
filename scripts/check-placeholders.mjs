@@ -2,9 +2,20 @@
 /**
  * Placeholder + claim integrity check.
  *
- * Fails the production build while any `__CONFIRM_*__` value is unresolved, or
- * when any placeholder has leaked into rendered HTML, or when JSON-LD contains
- * unverified business data, or when a banned marketing claim appears.
+ * Two classes of unfinished business, deliberately treated differently:
+ *
+ * BLOCKING — things that would be wrong to publish:
+ *   - a `__CONFIRM_*__` string that reached rendered HTML,
+ *   - a banned marketing claim,
+ *   - unverified business data inside JSON-LD,
+ *   - no contact route at all (neither email nor phone verified).
+ *
+ * ADVISORY — enrichment a small studio may legitimately not have yet
+ * (GSTIN, CIN, WhatsApp, social profiles, street address, legal name, hours,
+ * grievance officer). Absence is handled by the code: every one of these is
+ * rendered only when `verified: true`, so an unset value leaves no trace in
+ * the HTML. Publishing with only an email and a phone is a complete, honest
+ * site; publishing with a blank or an invented value is not.
  *
  * Usage:
  *   node scripts/check-placeholders.mjs --fail    (build:prod)
@@ -30,6 +41,30 @@ const configSource = readFileSync(join(root, 'src/config/site.config.ts'), 'utf8
 /* -------------------------------------------------------------------------- */
 const placeholderMatches = [...configSource.matchAll(/'(__CONFIRM[A-Z_]*)__'/g)].map((m) => m[1]);
 const uniquePlaceholders = [...new Set(placeholderMatches)];
+
+/** What each unset value costs, so the report reads as a to-do, not a wall. */
+const COST = {
+  __CONFIRM_LEGAL_NAME: 'the footer and contracts show the trading name instead',
+  __CONFIRM_CITY: 'no city in JSON-LD or the contact page',
+  __CONFIRM_ADDRESS: 'no street address published (fine for a studio that meets on site)',
+  __CONFIRM_BUSINESS_HOURS: 'the chatbot says hours are confirmed on enquiry',
+  __CONFIRM_GSTIN: 'no GSTIN line in the footer',
+  __CONFIRM_CIN: 'no CIN line in the footer',
+  __CONFIRM_WHATSAPP: 'no WhatsApp button; the phone number still works',
+  __CONFIRM_INSTAGRAM_URL: 'no Instagram link',
+  __CONFIRM_LINKEDIN_URL: 'no LinkedIn link',
+  __CONFIRM_PINTEREST_URL: 'no Pinterest link',
+  __CONFIRM_BEHANCE_URL: 'no Behance link',
+  __CONFIRM_HOUZZ_URL: 'no Houzz link',
+  __CONFIRM_GRIEVANCE_OFFICER_NAME: 'the privacy policy routes grievances to the studio email',
+  __CONFIRM_GRIEVANCE_OFFICER_EMAIL: 'the privacy policy routes grievances to the studio email',
+  __CONFIRM_GRIEVANCE_OFFICER_PHONE: 'the privacy policy routes grievances to the studio phone',
+  __CONFIRM: 'a service has no in-house/partner delivery decision recorded',
+};
+
+/** A site with no way to reach the business must never ship. */
+const verifiedValue = (key) => new RegExp(`${key}:\\s*\\{\\s*value:\\s*'[^_][^']*'\\s*,\\s*verified:\\s*true`).test(configSource);
+const hasContactRoute = verifiedValue('phone') || verifiedValue('email');
 
 /*
  * Confirmation flags that are booleans rather than placeholder strings. They are
@@ -123,10 +158,15 @@ const lines = [];
 const unresolved = uniquePlaceholders.length;
 
 if (unresolved > 0) {
-  lines.push(`${YELLOW}Unresolved config placeholders: ${unresolved}${RESET}`);
-  for (const name of uniquePlaceholders) lines.push(`  ${RED}✖${RESET} ${name}`);
+  lines.push(`${YELLOW}Optional details still unset: ${unresolved}${RESET}`);
+  for (const name of uniquePlaceholders) {
+    lines.push(`  ${YELLOW}•${RESET} ${name} — ${COST[name] ?? 'not published until confirmed'}`);
+  }
 } else {
   lines.push(`${GREEN}✔ All config values verified — no placeholders remain.${RESET}`);
+}
+if (!hasContactRoute) {
+  lines.push(`${RED}No contact route: both email and phone are unverified.${RESET}`);
 }
 
 if (pending.length > 0) {
@@ -149,11 +189,11 @@ if (schemaIssues.length > 0) {
   for (const issue of schemaIssues) lines.push(`  ${RED}✖${RESET} ${issue}`);
 }
 
-const hardFailures = leaks.length + claims.length + schemaIssues.length;
+const hardFailures = leaks.length + claims.length + schemaIssues.length + (hasContactRoute ? 0 : 1);
 const printed = lines.join('\n');
 
 if (mode === 'fail') {
-  if (unresolved > 0 || hardFailures > 0) {
+  if (hardFailures > 0) {
     console.error(`${RED}Production build blocked.${RESET}\n${printed}`);
     console.error(
       `\n${DIM}Resolve every value in src/config/site.config.ts (set the real value and verified: true).${RESET}\n` +
@@ -161,11 +201,13 @@ if (mode === 'fail') {
     );
     process.exit(1);
   }
-  if (pending.length > 0) {
-    console.error(`${RED}Production build blocked: ${pending.length} decision(s) still open.${RESET}\n${printed}`);
-    process.exit(1);
-  }
   console.log(printed);
+  if (unresolved > 0 || pending.length > 0) {
+    console.log(
+      `${DIM}Advisory only: ${unresolved} optional detail(s) and ${pending.length} open decision(s) are unpublished, ` +
+        `not wrong. Fill them in src/config/site.config.ts whenever the facts exist.${RESET}`,
+    );
+  }
   process.exit(0);
 }
 
@@ -176,7 +218,5 @@ if (hardFailures > 0) {
 }
 console.warn(printed);
 if (unresolved > 0) {
-  console.warn(
-    `${DIM}Preview build allowed. The production build will fail until all ${unresolved} placeholders are resolved.${RESET}`,
-  );
+  console.warn(`${DIM}Preview build allowed. ${unresolved} optional detail(s) remain unpublished.${RESET}`);
 }
