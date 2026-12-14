@@ -1,0 +1,111 @@
+/* ---- Action Spiral ------------------------------------------------------- */
+.spiral {
+  position: relative;
+  /* One owner for the scroll length: ScrollTrigger's pin spacing. The section
+     used to reserve 320vh of its own *and* be pinned, so the stage travelled
+     twice as far as its spacer and drifted off at tablet widths (T-01). */
+  background: radial-gradient(ellipse at 50% 30%, rgb(185 142 62 / 0.06), transparent 62%);
+}
+.spiral__pin {
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+}
+.spiral__stage {
+  position: relative;
+  width: min(1040px, 92vw);
+  height: min(78svh, 720px);
+  perspective: 1500px;
+}
+.spiral__station {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(420px, 78vw);
+  height: fit-content;
+  max-height: 70svh;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 0, -600px) scale(0.6) rotateY(0deg);
+  transition:
+    transform var(--d-slow) var(--ease-out),
+    opacity var(--d-base) var(--ease-out),
+    visibility var(--d-base);
+  will-change: transform, opacity;
+}
+.spiral__station[data-state='active'] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
+}
+.spiral__station[data-state='prev'] {
+  opacity: 0.28;
+  visibility: visible;
+  transform: translate3d(-46%, 0, -260px) scale(0.82) rotateY(16deg);
+  pointer-events: none;
+}
+.spiral__station[data-state='next'] {
+  opacity: 0.28;
+  visibility: visible;
+  transform: translate3d(46%, 0, -260px) scale(0.82) rotateY(-16deg);
+  pointer-events: none;
+}
+.spiral__station[data-state='far'] { visibility: hidden; opacity: 0; transform: translate3d(0, 0, -700px) scale(0.5); }
+
+.spiral__card { padding: var(--s-5); display: grid; gap: var(--s-4); }
+.spiral__media { border-radius: var(--r-md); overflow: hidden; position: relative; }
+.spiral__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.spiral__num {
+  position: absolute; top: var(--s-3); left: var(--s-3);
+  font-family: var(--font-vintage);
+  font-size: var(--f-0);
+  color: var(--c-gold-light);
+  background: rgb(11 11 12 / 0.7);
+  padding: 2px var(--s-2);
+  border-radius: var(--r-xs);
+}
+.spiral__title { font-family: var(--font-display); font-size: var(--f-4); color: var(--c-warm-white); line-height: 1.1; }
+.spiral__desc { font-size: var(--f-0); color: var(--c-text-muted); }
+.spiral__controls {
+  position: absolute;
+  left: 50%; bottom: var(--s-5);
+  translate: -50% 0;
+  display: flex; align-items: center; gap: var(--s-4);
+  z-index: var(--z-raised);
+}
+.spiral__progress { width: min(280px, 40vw); height: 2px; background: rgb(246 241 231 / 0.14); border-radius: 2px; overflow: hidden; }
+.spiral__progress span { display: block; height: 100%; width: var(--p, 0%); background: var(--grad-gold); transition: width 160ms linear; }
+.spiral__nav {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--c-border-strong);
+  color: var(--c-warm-white);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+.spiral__nav:hover { border-color: var(--c-gold); }
+.spiral__counter { font-family: var(--font-vintage); font-size: var(--f-0); color: var(--c-gold-light); letter-spacing: var(--ls-wide); min-width: 56px; text-align: center; }
+
+/* Fallback: vertical list */
+.spiral-list { display: none; }
+html[data-tier='0'] .spiral,
+html[data-motion='reduced'] .spiral { display: none; }
+html[data-tier='0'] .spiral-list,
+html[data-motion='reduced'] .spiral-list { display: grid; }
+.spiral-list { gap: var(--s-5); }
+.spiral__skip-wrap { margin-top: var(--s-4); text-align: center; }
+.spiral__skip {
+  display: inline-block;
+  padding: var(--s-2) var(--s-4);
+  font-family: var(--font-ui);
+  font-size: var(--f--1);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  border-bottom: 1px solid rgb(185 142 62 / 0.4);
+}
+.spiral__skip:hover { color: var(--c-gold-light); border-bottom-color: var(--c-gold); }
+html[data-tier='0'] .spiral__skip-wrap,
+html[data-motion='reduced'] .spiral__skip-wrap { display: none; }

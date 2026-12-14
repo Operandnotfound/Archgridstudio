@@ -125,10 +125,17 @@ function parseDeclarations(body) {
 
 const normaliseSelector = (selector) => selector.replace(/\s+/g, ' ').replace(/\s*([>+~,])\s*/g, '$1').trim();
 
-const files = readdirSync(STYLE_DIR)
-  .filter((name) => name.endsWith('.css'))
-  .map((name) => join(STYLE_DIR, name))
-  .sort();
+// Walk recursively: the styles are split per concern (src/styles/features/*.css)
+// and a guard that only looked at the top level would silently stop checking
+// nine tenths of the sheet.
+const cssFiles = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) return cssFiles(full);
+    return entry.name.endsWith('.css') ? [full] : [];
+  });
+
+const files = cssFiles(STYLE_DIR).sort();
 
 const sourceRules = files.flatMap((file) => parseCss(readFileSync(file, 'utf8')).map((rule) => ({ ...rule, file })));
 const builtFiles = readdirSync(assetDir)
