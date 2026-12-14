@@ -1,0 +1,1144 @@
+{
+  "generatedAt": "2026-12-13T18:49:51.437Z",
+  "commit": "8f03329",
+  "dir": "dist",
+  "base": "",
+  "pages": [
+    {
+      "route": "/",
+      "htmlBytes": 77914,
+      "htmlGzipBytes": 12940,
+      "images": 15,
+      "imageBytes": 743893,
+      "largestImageBytes": 64372,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11759,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/index.BXt-Ip8C.css",
+          "gzipBytes": 126
+        }
+      ]
+    },
+    {
+      "route": "/404.html",
+      "htmlBytes": 15649,
+      "htmlGzipBytes": 4531,
+      "images": 0,
+      "imageBytes": 0,
+      "largestImageBytes": 0,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/about/",
+      "htmlBytes": 31977,
+      "htmlGzipBytes": 8092,
+      "images": 5,
+      "imageBytes": 260761,
+      "largestImageBytes": 58946,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11750,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/about.D_i1Uhpe.css",
+          "gzipBytes": 117
+        }
+      ]
+    },
+    {
+      "route": "/contact/",
+      "htmlBytes": 31026,
+      "htmlGzipBytes": 7989,
+      "images": 1,
+      "imageBytes": 55795,
+      "largestImageBytes": 55795,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/cookie-policy/",
+      "htmlBytes": 18977,
+      "htmlGzipBytes": 5659,
+      "images": 0,
+      "imageBytes": 0,
+      "largestImageBytes": 0,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 12077,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/legal.DhIkQyVR.css",
+          "gzipBytes": 444
+        }
+      ]
+    },
+    {
+      "route": "/disclaimer/",
+      "htmlBytes": 19544,
+      "htmlGzipBytes": 5902,
+      "images": 0,
+      "imageBytes": 0,
+      "largestImageBytes": 0,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 12077,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/legal.DhIkQyVR.css",
+          "gzipBytes": 444
+        }
+      ]
+    },
+    {
+      "route": "/insights/",
+      "htmlBytes": 40998,
+      "htmlGzipBytes": 8232,
+      "images": 10,
+      "imageBytes": 486376,
+      "largestImageBytes": 58946,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/insights/choosing-flooring-for-a-home-tile-stone-wood-and-maintenance/",
+      "htmlBytes": 29462,
+      "htmlGzipBytes": 9018,
+      "images": 1,
+      "imageBytes": 47977,
+      "largestImageBytes": 47977,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/insights/glass-partitions-in-offices-privacy-light-and-layout/",
+      "htmlBytes": 28672,
+      "htmlGzipBytes": 8714,
+      "images": 1,
+      "imageBytes": 54742,
+      "largestImageBytes": 54742,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/insights/gypsum-vs-pop-false-ceilings-what-should-a-client-consider/",
+      "htmlBytes": 28375,
+      "htmlGzipBytes": 8620,
+      "images": 1,
+      "imageBytes": 33051,
+      "largestImageBytes": 33051,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/insights/how-lighting-and-ceiling-design-work-together/",
+      "htmlBytes": 28280,
+      "htmlGzipBytes": 8600,
+      "images": 1,
+      "imageBytes": 33051,
+      "largestImageBytes": 33051,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/insights/how-to-plan-a-home-interior-project-from-brief-to-handover/",
+      "htmlBytes": 28769,
+      "htmlGzipBytes": 8891,
+      "images": 1,
+      "imageBytes": 55795,
+      "largestImageBytes": 55795,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/insights/modular-kitchen-planning-layout-storage-and-finish-decisions/",
+      "htmlBytes": 29011,
+      "htmlGzipBytes": 8955,
+      "images": 1,
+      "imageBytes": 47745,
+      "largestImageBytes": 47745,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/insights/planning-an-office-fit-out-with-minimal-operational-disruption/",
+      "htmlBytes": 27544,
+      "htmlGzipBytes": 8239,
+      "images": 1,
+      "imageBytes": 58946,
+      "largestImageBytes": 58946,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/insights/wardrobe-planning-internal-storage-shutters-and-hardware/",
+      "htmlBytes": 28412,
+      "htmlGzipBytes": 8590,
+      "images": 1,
+      "imageBytes": 51351,
+      "largestImageBytes": 51351,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/insights/what-should-an-interior-design-quotation-include/",
+      "htmlBytes": 28187,
+      "htmlGzipBytes": 8520,
+      "images": 1,
+      "imageBytes": 55795,
+      "largestImageBytes": 55795,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/insights/what-to-check-before-selecting-an-epoxy-flooring-system/",
+      "htmlBytes": 28633,
+      "htmlGzipBytes": 8809,
+      "images": 1,
+      "imageBytes": 47923,
+      "largestImageBytes": 47923,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/privacy-policy/",
+      "htmlBytes": 24710,
+      "htmlGzipBytes": 7755,
+      "images": 0,
+      "imageBytes": 0,
+      "largestImageBytes": 0,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 12077,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/legal.DhIkQyVR.css",
+          "gzipBytes": 444
+        }
+      ]
+    },
+    {
+      "route": "/process/",
+      "htmlBytes": 36668,
+      "htmlGzipBytes": 8674,
+      "images": 1,
+      "imageBytes": 58946,
+      "largestImageBytes": 58946,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11745,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/process.B0i3pIfF.css",
+          "gzipBytes": 112
+        }
+      ]
+    },
+    {
+      "route": "/projects/",
+      "htmlBytes": 43678,
+      "htmlGzipBytes": 8131,
+      "images": 18,
+      "imageBytes": 923804,
+      "largestImageBytes": 64372,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/services/",
+      "htmlBytes": 42001,
+      "htmlGzipBytes": 8503,
+      "images": 10,
+      "imageBytes": 494953,
+      "largestImageBytes": 64372,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    },
+    {
+      "route": "/services/aluminium-and-glass/",
+      "htmlBytes": 40877,
+      "htmlGzipBytes": 9490,
+      "images": 1,
+      "imageBytes": 54742,
+      "largestImageBytes": 54742,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11745,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/_slug_.DR1smHic.css",
+          "gzipBytes": 112
+        }
+      ]
+    },
+    {
+      "route": "/services/commercial-projects/",
+      "htmlBytes": 41412,
+      "htmlGzipBytes": 9688,
+      "images": 1,
+      "imageBytes": 58946,
+      "largestImageBytes": 58946,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11745,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/_slug_.DR1smHic.css",
+          "gzipBytes": 112
+        }
+      ]
+    },
+    {
+      "route": "/services/epoxy-flooring/",
+      "htmlBytes": 40804,
+      "htmlGzipBytes": 9532,
+      "images": 1,
+      "imageBytes": 47923,
+      "largestImageBytes": 47923,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11745,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/_slug_.DR1smHic.css",
+          "gzipBytes": 112
+        }
+      ]
+    },
+    {
+      "route": "/services/false-ceiling-and-electrical/",
+      "htmlBytes": 42876,
+      "htmlGzipBytes": 10001,
+      "images": 1,
+      "imageBytes": 33051,
+      "largestImageBytes": 33051,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11745,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/_slug_.DR1smHic.css",
+          "gzipBytes": 112
+        }
+      ]
+    },
+    {
+      "route": "/services/hvac-solutions/",
+      "htmlBytes": 41152,
+      "htmlGzipBytes": 9457,
+      "images": 1,
+      "imageBytes": 33051,
+      "largestImageBytes": 33051,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11745,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/_slug_.DR1smHic.css",
+          "gzipBytes": 112
+        }
+      ]
+    },
+    {
+      "route": "/services/interior-design-and-execution/",
+      "htmlBytes": 41974,
+      "htmlGzipBytes": 9873,
+      "images": 1,
+      "imageBytes": 55795,
+      "largestImageBytes": 55795,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11745,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/_slug_.DR1smHic.css",
+          "gzipBytes": 112
+        }
+      ]
+    },
+    {
+      "route": "/services/residential-projects/",
+      "htmlBytes": 41352,
+      "htmlGzipBytes": 9585,
+      "images": 1,
+      "imageBytes": 64372,
+      "largestImageBytes": 64372,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11745,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/_slug_.DR1smHic.css",
+          "gzipBytes": 112
+        }
+      ]
+    },
+    {
+      "route": "/services/tiles-and-flooring/",
+      "htmlBytes": 41033,
+      "htmlGzipBytes": 9595,
+      "images": 1,
+      "imageBytes": 47977,
+      "largestImageBytes": 47977,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11745,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/_slug_.DR1smHic.css",
+          "gzipBytes": 112
+        }
+      ]
+    },
+    {
+      "route": "/services/wall-design-and-finishes/",
+      "htmlBytes": 41072,
+      "htmlGzipBytes": 9639,
+      "images": 1,
+      "imageBytes": 51351,
+      "largestImageBytes": 51351,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11745,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/_slug_.DR1smHic.css",
+          "gzipBytes": 112
+        }
+      ]
+    },
+    {
+      "route": "/services/wooden-and-modular/",
+      "htmlBytes": 41975,
+      "htmlGzipBytes": 9800,
+      "images": 1,
+      "imageBytes": 47745,
+      "largestImageBytes": 47745,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11745,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/_slug_.DR1smHic.css",
+          "gzipBytes": 112
+        }
+      ]
+    },
+    {
+      "route": "/terms-of-use/",
+      "htmlBytes": 21068,
+      "htmlGzipBytes": 6403,
+      "images": 0,
+      "imageBytes": 0,
+      "largestImageBytes": 0,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 12077,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        },
+        {
+          "file": "_assets/legal.DhIkQyVR.css",
+          "gzipBytes": 444
+        }
+      ]
+    },
+    {
+      "route": "/thank-you/",
+      "htmlBytes": 17836,
+      "htmlGzipBytes": 5203,
+      "images": 1,
+      "imageBytes": 33051,
+      "largestImageBytes": 33051,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11633,
+      "scripts": [
+        {
+          "file": "scripts/boot.js",
+          "group": "app",
+          "gzipBytes": 813
+        },
+        {
+          "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+          "group": "app",
+          "gzipBytes": 11179
+        }
+      ],
+      "styles": [
+        {
+          "file": "_assets/BaseLayout.CfluCZlZ.css",
+          "gzipBytes": 11633
+        }
+      ]
+    }
+  ],
+  "bundles": {
+    "js": [
+      {
+        "file": "_assets/three.C9TXg8DX.js",
+        "group": "webgl",
+        "rawBytes": 530190,
+        "gzipBytes": 129476
+      },
+      {
+        "file": "_assets/gsap.CqN2QHPN.js",
+        "group": "motion",
+        "rawBytes": 114073,
+        "gzipBytes": 44510
+      },
+      {
+        "file": "_assets/BaseLayout.astro_astro_type_script_index_0_lang.C_7Tmbo_.js",
+        "group": "app",
+        "rawBytes": 32885,
+        "gzipBytes": 11179
+      },
+      {
+        "file": "_assets/chatbot-kb.BK43t4WL.js",
+        "group": "app",
+        "rawBytes": 23644,
+        "gzipBytes": 7013
+      },
+      {
+        "file": "_assets/chatbot-matcher.BX-q2lBu.js",
+        "group": "app",
+        "rawBytes": 6121,
+        "gzipBytes": 2531
+      },
+      {
+        "file": "_assets/scene.C3oSI7CW.js",
+        "group": "app",
+        "rawBytes": 5887,
+        "gzipBytes": 2600
+      },
+      {
+        "file": "_assets/spiral.CrVO2B11.js",
+        "group": "app",
+        "rawBytes": 2868,
+        "gzipBytes": 1357
+      },
+      {
+        "file": "scripts/boot.js",
+        "group": "app",
+        "rawBytes": 1815,
+        "gzipBytes": 813
+      }
+    ],
+    "css": [
+      {
+        "file": "_assets/BaseLayout.CfluCZlZ.css",
+        "group": "app",
+        "rawBytes": 52772,
+        "gzipBytes": 11633
+      },
+      {
+        "file": "_assets/legal.DhIkQyVR.css",
+        "group": "app",
+        "rawBytes": 1043,
+        "gzipBytes": 444
+      },
+      {
+        "file": "_assets/index.BXt-Ip8C.css",
+        "group": "app",
+        "rawBytes": 140,
+        "gzipBytes": 126
+      },
+      {
+        "file": "_assets/about.D_i1Uhpe.css",
+        "group": "app",
+        "rawBytes": 100,
+        "gzipBytes": 117
+      },
+      {
+        "file": "_assets/process.B0i3pIfF.css",
+        "group": "app",
+        "rawBytes": 94,
+        "gzipBytes": 112
+      },
+      {
+        "file": "_assets/_slug_.DR1smHic.css",
+        "group": "app",
+        "rawBytes": 94,
+        "gzipBytes": 112
+      }
+    ]
+  },
+  "summary": {
+    "pages": 33,
+    "htmlBytesTotal": 1121918,
+    "home": {
+      "route": "/",
+      "htmlBytes": 77914,
+      "jsGzip": 11992,
+      "jsGzipExcl3d": 11992,
+      "cssGzip": 11759,
+      "images": 15,
+      "imageBytes": 743893,
+      "largestImageBytes": 64372
+    },
+    "jsGzipExcl3dLargest": 11992,
+    "cssGzipLargest": 12077
+  },
+  "budgets": {
+    "jsGzipExcl3d": 92160,
+    "cssGzip": 40960,
+    "heroBytes": 122880
+  }
+}

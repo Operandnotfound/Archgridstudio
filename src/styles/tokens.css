@@ -42,7 +42,7 @@
 
   /* ---- Type scale — ratio 1.618, base 16px -------------------------------- */
   --f-base: 1rem;
-  --f--1: 0.618rem;               /* 9.9px  — captions, legal */
+  --f--1: 0.75rem;                /* 12px   — captions, legal (floor) */
   --f-0: 0.809rem;                /* 12.9px — small UI */
   --f-1: 1rem;                    /* 16px   — body */
   --f-2: 1.272rem;                /* 20.4px — lead */
@@ -133,6 +133,12 @@
   --z-chat: 400;
   --z-banner: 500;
   --z-skip: 9500;
+  /* role layers inside their own stacking context (values unchanged) */
+  --z-stage: 2;
+  --z-fact: 3;
+  --z-lift: 5;
+  --z-sticky-cta: 60;
+  --z-wipe: 9999;
 
   /* ---- Easing (two curves, per brief) ------------------------------------- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

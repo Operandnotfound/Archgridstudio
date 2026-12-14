@@ -30,3 +30,6 @@ archgridstudio-client-preview.zip
 
 # GitHub Pages preview output (built by npm run build:pages, published by CI)
 preview-pages/
+
+# Baseline reference build (R0 lock) — regenerable, never committed
+.baseline/

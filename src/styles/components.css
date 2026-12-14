@@ -675,9 +675,10 @@ tbody tr:last-child td { border-bottom: 0; }
 /* ---- Consent banner ------------------------------------------------------ */
 .consent-banner {
   position: fixed;
-  left: 50%;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   bottom: var(--s-4);
-  translate: -50% 0;
   z-index: var(--z-banner);
   width: min(720px, calc(100vw - var(--s-6)));
   padding: var(--s-5) var(--s-6);

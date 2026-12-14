@@ -24,13 +24,20 @@
     "test:php": "php tests/php/run.php",
     "a11y": "node scripts/a11y-audit.mjs",
     "audit:html": "node scripts/audit-html.mjs",
-    "verify": "node scripts/check-php-syntax.mjs && npm run lint && npm run typecheck && npm run test && astro build && node scripts/audit-html.mjs && npm run check-duplicates && npm run check:spec && npm run check:keywords && npm run a11y",
+    "verify": "node scripts/check-php-syntax.mjs && npm run lint && npm run typecheck && npm run test && astro build && npm run guard:css && npm run guard:selectors && npm run baseline:contract && node scripts/audit-html.mjs && npm run check-duplicates && npm run check:spec && npm run check:keywords && npm run a11y",
     "preview:mock": "node scripts/preview-server.mjs",
     "check-duplicates": "node scripts/check-duplicates.mjs",
     "check:spec": "node scripts/check-spec.mjs",
     "check:keywords": "node scripts/check-keywords.mjs",
-    "build:pages": "PREVIEW=1 astro build && node scripts/build-pages-preview.mjs",
-    "preview:pages": "node scripts/serve-pages-preview.mjs"
+    "build:pages": "PREVIEW=1 astro build && node scripts/build-pages-preview.mjs && node scripts/guard-css.mjs && node scripts/baseline-contract.mjs --dir preview-pages --base /Archgridstudio",
+    "preview:pages": "node scripts/serve-pages-preview.mjs",
+    "baseline:contract": "node scripts/baseline-contract.mjs",
+    "baseline:preview": "node scripts/baseline-contract.mjs --dir preview-pages --base /Archgridstudio",
+    "baseline:snapshot": "node scripts/baseline-snapshot.mjs",
+    "guard:css": "node scripts/guard-css.mjs",
+    "guard:selectors": "node scripts/guard-selectors.mjs",
+    "geometry": "node scripts/geometry-report.mjs",
+    "geometry:shots": "node scripts/geometry-report.mjs --shots"
   },
   "engines": {
     "node": ">=22.12",
