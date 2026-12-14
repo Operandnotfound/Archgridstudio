@@ -103,6 +103,7 @@ Append one row per phase. Never rewrite earlier rows.
 | R0.1 | `f5ee450` | V2 centring, 12px legibility floor, tokenised z layers | 19/21 clean, 2 tracked | `git revert f5ee450` |
 | R0.2 | `7bafc69` | V1 reduce-effects selector qualified | unchanged | `git revert 7bafc69` |
 | R0.3 | `c969f40` | chat root attribute collision removed | unchanged | `git revert c969f40` |
+| R0.4 | `9ba1d4f` | Phase 0 guards: css, selectors, geometry, contract extension | guards 0 violations, contract 0 failing | `git revert 9ba1d4f` |
 
 ## Reproduce the lock
 
