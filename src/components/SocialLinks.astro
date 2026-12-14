@@ -1,0 +1,51 @@
+---
+/**
+ * Verified social profiles only.
+ *
+ * Same rule as the rest of the config: an unconfirmed profile is not rendered
+ * at all rather than rendering a dead or invented link. External links open in
+ * a new tab and carry rel="noopener noreferrer"; they fire no request until
+ * someone clicks them.
+ */
+import { site, isVerified } from '../config/site.config';
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+
+const { class: className = '', label = 'Follow the studio' } = Astro.props;
+
+const NAMES: Array<[keyof typeof site.social, string]> = [
+  ['instagram', 'Instagram'],
+  ['linkedin', 'LinkedIn'],
+  ['pinterest', 'Pinterest'],
+  ['behance', 'Behance'],
+  ['houzz', 'Houzz'],
+];
+
+const profiles = NAMES.filter(([key]) => isVerified(site.social[key])).map(([key, name]) => ({
+  name,
+  href: site.social[key].value,
+}));
+---
+
+{profiles.length > 0 && (
+  <nav class={`social-links ${className}`} aria-label={label}>
+    <ul class="social-links__list" role="list">
+      {profiles.map((p) => (
+        <li>
+          <a
+            class="social-links__link"
+            href={p.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${p.name} (opens in a new tab)`}
+          >
+            {p.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

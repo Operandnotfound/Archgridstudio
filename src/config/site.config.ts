@@ -43,7 +43,7 @@ export const site = {
   city: { value: '__CONFIRM_CITY__', verified: false } as Verified<string>,
   address: { value: '__CONFIRM_ADDRESS__', verified: false } as Verified<string>,
   phone: { value: '+91-8796122271', verified: true } as Verified<string>,
-  whatsapp: { value: '__CONFIRM_WHATSAPP__', verified: false } as Verified<string>,
+  whatsapp: { value: '+91-8796122271', verified: true } as Verified<string>,
   email: { value: 'info@archgridstudio.com', verified: true } as Verified<string>,
   businessHours: { value: '__CONFIRM_BUSINESS_HOURS__', verified: false } as Verified<string>,
   gstin: { value: '__CONFIRM_GSTIN__', verified: false } as Verified<string>,
@@ -53,7 +53,7 @@ export const site = {
   serviceAreas: [] as ServiceArea[],
 
   social: {
-    instagram: { value: '__CONFIRM_INSTAGRAM_URL__', verified: false } as Verified<string>,
+    instagram: { value: 'https://www.instagram.com/archgrid_studio7/', verified: true } as Verified<string>,
     linkedin: { value: '__CONFIRM_LINKEDIN_URL__', verified: false } as Verified<string>,
     pinterest: { value: '__CONFIRM_PINTEREST_URL__', verified: false } as Verified<string>,
     behance: { value: '__CONFIRM_BEHANCE_URL__', verified: false } as Verified<string>,

@@ -83,6 +83,8 @@ live with just the email and phone. Add any of them in
 | --- | --- |
 | Email (footer, contact page, JSON-LD, security.txt, chatbot) | `info@archgridstudio.com` |
 | Phone (footer, contact page, JSON-LD, chatbot) | `+91-8796122271` |
+| WhatsApp (footer, contact page, chatbot) | `+91-8796122271` → `wa.me/918796122271` |
+| Instagram (footer, contact page, JSON-LD `sameAs`) | `@archgrid_studio7` |
 | Enquiry inbox and sender (`MAIL_FROM`, `MAIL_TO_COMPANY`) | `info@archgridstudio.com` |
 | Support for the site itself | Ibrahim Ali — `+91-9911130943` |
 

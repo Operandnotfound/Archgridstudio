@@ -450,18 +450,36 @@ check('SEO-4', 'robots.txt, security.txt and the 404 are in place', () => {
   return 'robots + security.txt + 404';
 });
 
-check('SEO-5', 'No third-party origins are referenced anywhere in the built site', () => {
-  const hosts = new Map();
+check('SEO-5', 'No third-party origins are loaded; outbound links are safe', () => {
+  // Two different things were being conflated. A stylesheet, script, font,
+  // image or iframe from another origin fires a request the moment the page
+  // opens, before consent — that is what this gate exists to stop. A plain
+  // <a href> to the studio's own Instagram profile fires nothing until someone
+  // clicks it, and refusing those would forbid having a social profile at all.
+  const loaded = new Map();
+  const unsafeLinks = [];
   for (const file of htmlFiles) {
     const html = readFileSync(file, 'utf8');
-    for (const m of html.matchAll(/(?:href|src)="(https?:\/\/[^"]+)"/g)) {
+    for (const m of html.matchAll(/<(?:img|script|iframe|source|video|audio)\b[^>]*\bsrc="(https?:\/\/[^"]+)"/g)) {
       const host = new URL(m[1]).origin;
-      hosts.set(host, (hosts.get(host) ?? 0) + 1);
+      loaded.set(host, (loaded.get(host) ?? 0) + 1);
+    }
+    for (const m of html.matchAll(/<link\b[^>]*\bhref="(https?:\/\/[^"]+)"[^>]*>/g)) {
+      const tag = m[0];
+      if (!/rel="(?:stylesheet|preconnect|preload|dns-prefetch|modulepreload)"/.test(tag)) continue;
+      const host = new URL(m[1]).origin;
+      loaded.set(host, (loaded.get(host) ?? 0) + 1);
+    }
+    for (const m of html.matchAll(/<a\b[^>]*\btarget="_blank"[^>]*>/g)) {
+      if (!/rel="[^"]*noopener/.test(m[0])) {
+        unsafeLinks.push(`${relative(dist, file)}: ${m[0].slice(0, 90)}`);
+      }
     }
   }
-  const unexpected = [...hosts.keys()].filter((h) => h !== 'https://archgridstudio.com');
-  assert(unexpected.length === 0, `external origins: ${unexpected.join(', ')}`);
-  return [...hosts.entries()].map(([h, n]) => `${h} ×${n}`).join(', ');
+  const unexpected = [...loaded.keys()].filter((h) => h !== 'https://archgridstudio.com');
+  assert(unexpected.length === 0, `third-party origins loaded: ${unexpected.join(', ')}`);
+  assert(unsafeLinks.length === 0, `target=_blank without noopener: ${unsafeLinks.slice(0, 3).join(' | ')}`);
+  return `0 third-party requests · ${htmlFiles.length} pages · outbound links safe`;
 });
 
 check('SEO-6', 'Images carry dimensions, loading behaviour and honest alt text', () => {
