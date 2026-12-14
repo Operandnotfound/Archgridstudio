@@ -17,7 +17,9 @@
   inset: 0;
   display: flex;
   align-items: center;
-  will-change: transform;
+  /* `will-change` is set by gallery.ts only while a drag or its inertia is
+     running, then removed: a permanently promoted full-width layer is memory
+     spent on a strip that is still most of the time. */
 }
 .gallery__item {
   position: relative;
@@ -30,7 +32,7 @@
   border: 1px solid rgb(217 180 95 / 0.22);
   background: var(--c-black-3);
   transform-style: preserve-3d;
-  transition: box-shadow var(--d-base) var(--ease-out), border-color var(--d-base) var(--ease-out);
+  transition: box-shadow var(--d-hover) var(--ease-out), border-color var(--d-hover) var(--ease-out);
 }
 .gallery__item picture { display: block; width: 100%; height: 100%; }
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }

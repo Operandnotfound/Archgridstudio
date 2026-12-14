@@ -141,13 +141,15 @@
   --z-wipe: 9999;
 
   /* ---- Easing (two curves, per brief) ------------------------------------- */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);   /* strong UI ease-out */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* ---- Durations ---------------------------------------------------------- */
-  --d-fast: 200ms;
-  --d-base: 400ms;
+  --d-press: 90ms;                /* :active feedback — must land before the eye checks */
+  --d-hover: 140ms;               /* hover/state changes: near-imperceptible, not a show */
+  --d-fast: 200ms;                /* small overlays, tooltips */
+  --d-base: 400ms;                /* panels and drawers, where travel is the point */
   --d-slow: 800ms;
   --d-linger: 1200ms;
 
@@ -166,6 +168,8 @@
    Individual components also check prefers-reduced-motion for behaviour. */
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --d-press: 1ms;
+    --d-hover: 1ms;
     --d-fast: 1ms;
     --d-base: 1ms;
     --d-slow: 1ms;

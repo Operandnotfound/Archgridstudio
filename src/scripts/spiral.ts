@@ -77,7 +77,7 @@ export async function initSpiral(): Promise<void> {
     });
     const fraction = (active + 1) / total;
     if (progressBar) {
-      progressBar.style.setProperty('--p', `${fraction * 100}%`);
+      progressBar.style.setProperty('--p', fraction.toFixed(4));
       progressBar.setAttribute('aria-valuenow', String(active + 1));
       progressBar.setAttribute('aria-valuetext', `Station ${active + 1} of ${total}`);
     }
@@ -118,7 +118,7 @@ export async function initSpiral(): Promise<void> {
         }
         if (progressBar) {
           const pct = ((self.progress * (total - 1) + 1) / total) * 100;
-          progressBar.style.setProperty('--p', `${Math.min(100, pct).toFixed(1)}%`);
+          progressBar.style.setProperty('--p', Math.min(1, pct / 100).toFixed(4));
         }
       },
     },

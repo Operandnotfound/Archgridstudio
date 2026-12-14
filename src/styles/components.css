@@ -24,12 +24,13 @@
   cursor: pointer;
   white-space: nowrap;
   transform-style: preserve-3d;
-  will-change: transform;
+  /* No permanent will-change: twenty buttons each promoted to their own layer
+     is memory spent on nothing until the pointer arrives. */
   transition:
-    transform var(--d-fast) var(--ease-out),
-    box-shadow var(--d-fast) var(--ease-out),
-    background-color var(--d-fast) var(--ease-out),
-    color var(--d-fast) var(--ease-out),
+    transform var(--d-hover) var(--ease-out),
+    box-shadow var(--d-hover) var(--ease-out),
+    background-color var(--d-hover) var(--ease-out),
+    color var(--d-hover) var(--ease-out),
     border-color var(--d-fast) var(--ease-out);
 }
 .btn--sm { --btn-h: var(--h-sm); padding-inline: var(--s-5); font-size: var(--f--1); }
@@ -485,7 +486,13 @@
   color: var(--c-text-muted);
   cursor: pointer;
   user-select: none;
-  transition: all var(--d-fast) var(--ease-out);
+  /* Never `transition: all` — it animates whatever changes next, including
+     properties that force layout. */
+  transition:
+    border-color var(--d-hover) var(--ease-out),
+    background-color var(--d-hover) var(--ease-out),
+    color var(--d-hover) var(--ease-out),
+    box-shadow var(--d-hover) var(--ease-out);
 }
 .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
 .chip:has(input:checked) { background: rgb(217 180 95 / 0.16); border-color: var(--c-gold); color: var(--c-warm-white); }
@@ -513,10 +520,11 @@
   background: linear-gradient(180deg, rgb(246 241 231 / 0.045), rgb(246 241 231 / 0.012));
   border: 1px solid var(--c-border);
   border-radius: var(--r-lg);
-  transition: border-color var(--d-base) var(--ease-out), transform var(--d-base) var(--ease-out), box-shadow var(--d-base) var(--ease-out);
+  transition: border-color var(--d-hover) var(--ease-out), transform var(--d-hover) var(--ease-out), box-shadow var(--d-hover) var(--ease-out);
   height: 100%;
 }
 .card:hover { border-color: rgb(217 180 95 / 0.45); transform: translateY(-3px); box-shadow: var(--sh-md); }
+.card:active { transform: translateY(-1px); transition-duration: var(--d-press); }
 .card__index {
   font-family: var(--font-vintage);
   font-size: var(--f-0);

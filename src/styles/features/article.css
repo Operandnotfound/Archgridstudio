@@ -10,9 +10,12 @@
 .reading-progress span {
   display: block;
   height: 100%;
-  width: 0%;
+  width: 100%;
   background: var(--grad-gold);
-  transition: width 80ms linear;
+  /* scaleX, not width: a transform is composited, a width change re-lays-out. */
+  transform: scaleX(var(--reading, 0));
+  transform-origin: left center;
+  transition: transform 80ms linear;
 }
 .article-toc {
   border: 1px solid var(--c-border);
