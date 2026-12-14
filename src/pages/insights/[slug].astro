@@ -51,6 +51,22 @@ const jsonLd = graph([
     dateModified: modified,
   }),
 ]);
+// Contents come from the article's own headings — content-specific by
+// construction, so two articles cannot present the same block (A-02).
+const headingSlugs = (body: string | undefined): Array<{ id: string; label: string }> =>
+  [...(body ?? '').matchAll(/^##\s+(.+)$/gm)]
+    .map((m) => (m[1] ?? '').replace(/[*_`]/g, '').trim())
+    .filter(Boolean)
+    .map((label) => ({
+      id: label
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .trim()
+        .replace(/\s+/g, '-'),
+      label,
+    }));
+
+const contents = headingSlugs(entry.body).slice(0, 8);
 ---
 
 <BaseLayout
@@ -61,6 +77,8 @@ const jsonLd = graph([
   jsonLd={jsonLd}
   image="/images/og/archgrid-studio.jpg"
 >
+  <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
+
   <article>
     <header class="page-hero">
       <div class="container container--narrow">
@@ -83,6 +101,14 @@ const jsonLd = graph([
 
     <div class="section section--tight">
       <div class="container container--narrow">
+        {contents.length > 3 && (
+          <nav class="article-toc" aria-labelledby="toc-title">
+            <h2 id="toc-title" class="vintage-label">In this article</h2>
+            <ol>
+              {contents.map((item) => (<li><a href={`#${item.id}`}>{item.label}</a></li>))}
+            </ol>
+          </nav>
+        )}
         <div class="prose">
           <Content />
         </div>
@@ -93,13 +119,25 @@ const jsonLd = graph([
           </p>
         )}
 
-        <div class="glass glass--pad" role="note" style="margin-top:var(--s-9); display:flex; flex-wrap:wrap; gap:var(--s-5); align-items:center; justify-content:space-between">
-          <div>
-            <h2 style="font-size:var(--f-3); margin:0">Planning something similar?</h2>
-            <p class="text-muted" style="margin-top:var(--s-2); font-size:var(--f-0)">A short brief is enough to start the conversation.</p>
-          </div>
-          <a class="btn btn--primary" href="/contact/">Discuss Your Project</a>
-        </div>
+        {contents.length > 2 && (
+          <nav class="article-decisions glass glass--pad" aria-labelledby="decisions-title" style="margin-top:var(--s-9)">
+            <h2 id="decisions-title" style="font-size:var(--f-3); margin:0">Key decisions in this article</h2>
+            <p class="text-muted" style="margin-top:var(--s-2); font-size:var(--f-0)">
+              The questions this piece works through, in order.
+            </p>
+            <ol class="article-decisions__list">
+              {contents.slice(0, 4).map((item) => (
+                <li><a href={`#${item.id}`}>{item.label}</a></li>
+              ))}
+            </ol>
+            <div class="article-decisions__foot">
+              {service && (
+                <a class="btn btn--ghost" href={`/services/${service.slug}/`}>{service.title}</a>
+              )}
+              <a class="btn btn--primary" href="/contact/">Discuss Your Project</a>
+            </div>
+          </nav>
+        )}
       </div>
     </div>
 

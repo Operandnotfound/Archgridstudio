@@ -40,6 +40,17 @@ html[data-reduce-effects='true'] #webgl-stage { display: none; }
 }
 @media (max-width: 940px) { .hero__grid { grid-template-columns: 1fr; } }
 
+/* --- Tablet composition (721-1023), the range that had no rules at all ----- */
+@media (min-width: 721px) and (max-width: 1023px) {
+  .hero__title { font-size: clamp(3.4rem, 9vw, 5rem); }
+  .hero__meta { max-width: 62ch; }
+  .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spiral__stage { width: min(680px, 90vw); height: min(64svh, 560px); }
+  .spiral__desc { font-size: var(--f-0); max-width: 46ch; }
+  .zerog__object { max-width: 26vw; }
+  .gallery__item { width: clamp(240px, 42vw, 380px); }
+}
+
 .hero__title {
   font-size: clamp(var(--f-6), 7.4vw, var(--f-8));
   line-height: 0.98;
@@ -83,12 +94,12 @@ html[data-reduce-effects='true'] #webgl-stage { display: none; }
 /* ---- Action Spiral ------------------------------------------------------- */
 .spiral {
   position: relative;
-  min-height: 320vh;
+  /* One owner for the scroll length: ScrollTrigger's pin spacing. The section
+     used to reserve 320vh of its own *and* be pinned, so the stage travelled
+     twice as far as its spacer and drifted off at tablet widths (T-01). */
   background: radial-gradient(ellipse at 50% 30%, rgb(185 142 62 / 0.06), transparent 62%);
 }
 .spiral__pin {
-  position: sticky;
-  top: 0;
   height: 100svh;
   display: grid;
   place-items: center;
@@ -268,11 +279,51 @@ html[data-tier='0'] .gallery__item { scroll-snap-align: center; }
 .lightbox__bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); flex-wrap: wrap; }
 .lightbox__close {
   position: absolute; top: var(--s-5); right: var(--s-5);
-  width: 44px; height: 44px;
+  width: 52px; height: 52px;
   display: grid; place-items: center;
   background: var(--glass-bg); border: 1px solid var(--c-border-strong);
   border-radius: 50%; color: var(--c-warm-white); cursor: pointer;
 }
+.lightbox__stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--c-bg-sunken);
+  touch-action: none;
+  cursor: zoom-in;
+}
+.lightbox__stage img { display: block; transform-origin: 50% 50%; transition: transform 120ms var(--ease-out); will-change: transform; }
+.lightbox__stage img[data-zoomed='true'] { cursor: grab; }
+.lightbox__nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  font-size: 1.6rem; line-height: 1;
+  background: var(--glass-bg); border: 1px solid var(--c-border-strong);
+  border-radius: 50%; color: var(--c-warm-white); cursor: pointer;
+}
+.lightbox__nav--prev { left: var(--s-4); }
+.lightbox__nav--next { right: var(--s-4); }
+.lightbox__nav:hover, .lightbox__nav:focus-visible { border-color: var(--c-gold); color: var(--c-gold-light); }
+.lightbox__tools { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.lightbox__tool {
+  min-width: 44px; min-height: 44px;
+  display: grid; place-items: center;
+  background: var(--glass-bg); border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-sm); color: var(--c-warm-white); cursor: pointer;
+  font-size: var(--f-1); line-height: 1;
+}
+.lightbox__count { font-family: var(--font-vintage); font-size: var(--f-0); color: var(--c-gold-light); letter-spacing: var(--ls-wide); }
+@media (max-width: 600px) {
+  .lightbox__nav { width: 44px; height: 44px; }
+  .lightbox__inner { max-width: 100%; }
+}
+
+/* The static grid is the no-JS and crawlable copy of the gallery. Once the
+   carousel is running it is a second presentation of the same nine items, so it
+   steps aside (G-01) — the DOM keeps the content, only the pixels go. */
+html[data-tier='1'] .concept-grid,
+html[data-tier='2'] .concept-grid { display: none; }
 
 /* ---- Zero-G Studio ------------------------------------------------------- */
 .zerog {
@@ -516,7 +567,7 @@ html[data-preview='true'] .preview-badge[hidden] { display: none; }
   right: var(--s-5);
   bottom: calc(var(--s-5) + 70px);
   z-index: var(--z-chat);
-  width: min(400px, calc(100vw - var(--s-8)));
+  width: min(400px, calc(100% - var(--s-8)));
   height: min(560px, 72svh);
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -917,4 +968,47 @@ html[data-reduce-effects='true'] .bloom__leaf {
     flex: 1 1 auto;
     justify-content: center;
   }
+}
+
+/* ---- Article pages (R3) -------------------------------------------------- */
+.reading-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: var(--z-header);
+  background: transparent;
+  pointer-events: none;
+}
+.reading-progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--grad-gold);
+  transition: width 80ms linear;
+}
+.article-toc {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: var(--s-5) var(--s-6);
+  margin-bottom: var(--s-8);
+  background: rgb(17 17 19 / 0.5);
+}
+.article-toc ol { margin: var(--s-3) 0 0; padding-left: var(--s-5); display: grid; gap: var(--s-2); }
+.article-toc a { color: var(--c-text-muted); text-decoration: none; border-bottom: 1px solid transparent; }
+.article-toc a:hover, .article-toc a:focus-visible { color: var(--c-gold-light); border-bottom-color: var(--c-gold); }
+.article-decisions__list { margin: var(--s-4) 0 0; padding-left: var(--s-5); display: grid; gap: var(--s-2); }
+.article-decisions__list a { color: var(--c-warm-white); text-decoration: none; border-bottom: 1px solid var(--c-border); }
+.article-decisions__list a:hover, .article-decisions__list a:focus-visible { color: var(--c-gold-light); border-bottom-color: var(--c-gold); }
+.article-decisions__foot { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+.prose > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.4em;
+  line-height: 0.86;
+  padding: 0.08em 0.12em 0 0;
+  color: var(--c-gold);
+}
+@media (max-width: 600px) {
+  .article-toc { padding: var(--s-4) var(--s-5); }
+  .prose > p:first-of-type::first-letter { font-size: 2.8em; }
 }

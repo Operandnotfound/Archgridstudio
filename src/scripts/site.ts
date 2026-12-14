@@ -72,6 +72,28 @@ function initPreviewBadge(): void {
   });
 }
 
+/** Reading progress: one rAF-throttled scroll reader, only on article pages. */
+const initReadingProgress = (): void => {
+  const bar = document.querySelector<HTMLElement>('[data-reading-progress] span');
+  if (!bar) return;
+  let frame = 0;
+  const update = (): void => {
+    frame = 0;
+    const article = document.querySelector<HTMLElement>('article');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const total = Math.max(1, rect.height - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, -rect.top / total));
+    bar.style.width = `${(progress * 100).toFixed(1)}%`;
+  };
+  const schedule = (): void => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+};
+
 const run = (): void => {
   initPreviewBadge();
   initHeader();
@@ -87,6 +109,7 @@ const run = (): void => {
   initChat();
   initEnquiryForm();
   initStickyCta();
+  initReadingProgress();
   initWebGL();
 
   // The Action Spiral pulls GSAP only on pages that contain one.
