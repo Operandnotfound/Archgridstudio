@@ -102,6 +102,57 @@ function auditPage(maxWidth) {
   if (overflow.length) problems.push({ kind: 'overflow', items: overflow.slice(0, 12), count: overflow.length });
   if (clippedText.length) problems.push({ kind: 'clipped-text', items: clippedText.slice(0, 8), count: clippedText.length });
 
+  // ANG-1 — a header link that wraps its label onto a second line lifts that
+  // label above the row and drops the caret below it (the owner's 1568 px
+  // screenshot). Every visible top-level nav link must share one baseline.
+  const navLinks = [...document.querySelectorAll('.nav .nav__link')].filter((el) => {
+    const style = getComputedStyle(el);
+    return style.display !== 'none' && style.visibility !== 'hidden' && el.getBoundingClientRect().height > 0;
+  });
+  if (navLinks.length > 1) {
+    const centers = navLinks.map((el) => {
+      const rect = el.getBoundingClientRect();
+      return Math.round(rect.top + rect.height / 2);
+    });
+    const spread = Math.max(...centers) - Math.min(...centers);
+    if (spread > 2) {
+      problems.push({ kind: 'nav-multiline', detail: `nav links differ by ${spread}px vertically`, items: navLinks.map(describe) });
+    }
+  }
+
+  // ANG-2 — the header must fit its own row: nothing in it may cross the right
+  // edge (the 1512 px screenshot cut "Discuss Your Project" in half).
+  const header = document.querySelector('.header__inner');
+  if (header) {
+    const spill = [...header.querySelectorAll('*')]
+      .filter((el) => {
+        const style = getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden') return false;
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && rect.right > viewportWidth + 1;
+      })
+      .map(describe);
+    if (spill.length) problems.push({ kind: 'header-clipped', items: spill.slice(0, 8), count: spill.length });
+  }
+
+  // ANG-3 — the gallery card must be shaped like its content. In the reduced
+  // tier the track is a static strip, so a fixed aspect-ratio box around it
+  // leaves hundreds of pixels of empty card (the owner's screenshot).
+  const galleryBox = document.querySelector('.gallery__viewport');
+  const galleryTrack = document.querySelector('.gallery__track');
+  const trackStatic = galleryTrack ? getComputedStyle(galleryTrack).position === 'static' : false;
+  if (galleryBox && trackStatic) {
+    const boxRect = galleryBox.getBoundingClientRect();
+    const items = [...galleryBox.querySelectorAll('.gallery__item')].map((el) => el.getBoundingClientRect().height);
+    const tallest = items.length ? Math.max(...items) : 0;
+    if (tallest > 0) {
+      const slack = boxRect.height - tallest;
+      if (slack > Math.max(120, tallest * 0.55)) {
+        problems.push({ kind: 'gallery-letterbox', detail: `${Math.round(boxRect.height)}px box around ${Math.round(tallest)}px items` });
+      }
+    }
+  }
+
   const fixedControls = ['header', '.consent-banner', '.chat-launcher', '[data-chat-launcher]', '.sticky-cta']
     .flatMap((selector) => [...document.querySelectorAll(selector)])
     .filter((el) => {
