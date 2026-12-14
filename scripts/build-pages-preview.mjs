@@ -25,6 +25,9 @@ const out = join(root, 'preview-pages');
 
 const BASE = '/Archgridstudio';
 const PAGES_HOST = 'https://operandnotfound.github.io';
+
+/** Hosts a visitor may be sent to on purpose (a click, not a request). */
+const OUTBOUND_LINK_HOSTS = new Set(['wa.me', 'www.instagram.com', 'instagram.com']);
 const LIVE_HOST = 'https://archgridstudio.com';
 
 const SEGMENTS = [
@@ -151,7 +154,14 @@ for (const rel of htmlFiles) {
   for (const ref of refs) {
     if (!ref || ref.startsWith('#') || ref.startsWith('data:') || ref.startsWith('mailto:') || ref.startsWith('tel:')) continue;
     if (/^https?:\/\//.test(ref)) {
-      if (!ref.startsWith(PAGES_HOST)) problems.push(`${url}: external reference ${ref}`);
+      if (ref.startsWith(PAGES_HOST)) continue;
+      // Outbound profile links are legitimate on the real site (WhatsApp,
+      // Instagram) and cost the preview nothing: they only fire when clicked.
+      // The "no third-party requests" rule is enforced by check-spec SEO-5,
+      // which looks at subresources rather than anchors.
+      const host = new URL(ref).host;
+      if (OUTBOUND_LINK_HOSTS.has(host)) continue;
+      problems.push(`${url}: external reference ${ref}`);
       continue;
     }
     if (ref.startsWith('//')) continue;
