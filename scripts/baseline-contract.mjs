@@ -60,6 +60,7 @@ function parseArgs(argv) {
     else if (arg === '--base') out.base = (argv[++i] || '').replace(/\/$/, '');
     else if (arg === '--base-url') out.baseUrl = (argv[++i] || '').replace(/\/$/, '');
     else if (arg === '--json') out.json = true;
+    else if (arg === '--require-sweep') out.requireSweep = true;
   }
   return out;
 }
@@ -529,6 +530,26 @@ function buildChecks(ctx) {
     return failures;
   });
 
+  add('C22', 'responsive width sweep recorded and clean', () => {
+    // The sweep needs a real browser, which this environment does not have. The
+    // contract therefore reads the artefact: absent means NOT RUN (noted in the
+    // report, or fatal with --require-sweep), present means it must be green.
+    const artifact = '.audit/width-sweep.json';
+    if (!existsSync(artifact)) {
+      ctx.sweepMissing = true;
+      return ctx.requireSweep ? [`${artifact} is missing (run: npm run sweep)`] : [];
+    }
+    try {
+      const sweep = JSON.parse(readFileSync(artifact, 'utf8'));
+      if (sweep.passed === false) {
+        return [`${(sweep.failures || []).length} width/route failures in ${artifact}`];
+      }
+      return [];
+    } catch (error) {
+      return [`${artifact} is unreadable: ${String(error).slice(0, 80)}`];
+    }
+  });
+
   if (mode === 'file') {
     const read = (rel) => (ctx.files.has(rel) ? readFileSync(join(ctx.dir, rel), 'utf8') : null);
     const robots = read('robots.txt');
@@ -574,7 +595,7 @@ async function main() {
   }
 
   const preview = pages.some((p) => /data-preview="true"/.test(p.html));
-  const ctx = { pages, files, mode, base: args.base, dir: args.dir, preview };
+  const ctx = { pages, files, mode, base: args.base, dir: args.dir, preview, requireSweep: Boolean(args.requireSweep), sweepMissing: false };
   const checks = buildChecks(ctx);
 
   const rows = [];
@@ -588,13 +609,14 @@ async function main() {
       if (entry) known.push({ failure, entry });
       else fresh.push(failure);
     }
+    const notRun = check.id === 'C22' && ctx.sweepMissing && !ctx.requireSweep;
     rows.push({
       ...check,
       failures,
       known,
       fresh,
       ok: failures.length === 0,
-      state: failures.length === 0 ? 'PASS' : fresh.length === 0 ? 'KNOWN' : 'FAIL',
+      state: notRun ? 'NOT RUN' : failures.length === 0 ? 'PASS' : fresh.length === 0 ? 'KNOWN' : 'FAIL',
     });
   }
 
@@ -609,9 +631,11 @@ async function main() {
       const detail =
         row.state === 'PASS'
           ? '0 issues'
-          : row.state === 'KNOWN'
-            ? `${row.failures.length} known defect(s)`
-            : `${row.fresh.length} failing`;
+          : row.state === 'NOT RUN'
+            ? 'needs npm run sweep'
+            : row.state === 'KNOWN'
+              ? `${row.failures.length} known defect(s)`
+              : `${row.fresh.length} failing`;
       console.log(`${row.id}  ${row.state.padEnd(5)}  ${row.title.padEnd(52)} ${detail}`);
     }
     console.log('-'.repeat(96));
@@ -626,6 +650,10 @@ async function main() {
           console.log(`KNOWN  ${row.id}  ${entry}`);
         }
       }
+    }
+
+    if (ctx.sweepMissing && !ctx.requireSweep) {
+      console.log('NOTE  C22 width sweep: .audit/width-sweep.json absent — NOT RUN (npm run sweep)');
     }
 
     const failed = rows.filter((r) => r.state === 'FAIL');

@@ -15,6 +15,7 @@ disturbing the others.
 | Merged equivalent | `main` @ `f854821` (PR #1, the live preview) |
 | Reference build | `.baseline/dist-v1/` — 33 pages, 4.9 MB, git-ignored, read-only reference |
 | Metrics | `baseline-metrics.json` — committed, so size changes are visible in diffs |
+| **baseline-v2** | tag at `9261625` — revamp start (R0), reference build `.baseline/dist-v2/` |
 
 `.baseline/dist-v1/` is regenerable at any time with the two commands at the
 bottom of this file. It is ignored by Git so it can never be mistaken for source.
@@ -104,7 +105,8 @@ Append one row per phase. Never rewrite earlier rows.
 | R0.2 | `7bafc69` | V1 reduce-effects selector qualified | unchanged | `git revert 7bafc69` |
 | R0.3 | `c969f40` | chat root attribute collision removed | unchanged | `git revert c969f40` |
 | R0.4 | `9ba1d4f` | Phase 0 guards: css, selectors, geometry, contract extension | guards 0 violations, contract 0 failing | `git revert 9ba1d4f` |
-| BRAND | (this commit) | supplied logo embedded everywhere from one master | verify exit 0, spec 40/40, axe 0 | `git revert <sha>` |
+| BRAND | `9261625` | supplied logo embedded everywhere from one master | verify exit 0, spec 40/40, axe 0 | `git revert 9261625` |
+| R0-v3 | (this commit) | revamp baseline: tag `baseline-v2`, sitemap contract + fix, width-sweep harness, C22 | contract 22 checks, 0 failing, sweep NOT RUN | `git revert <sha>` |
 
 ## Reproduce the lock
 

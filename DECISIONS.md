@@ -523,3 +523,37 @@ every surface from that single master, `public/images/source/brand-logo.png`:
 Header mark stays at 30px with a 2x source rather than growing to 36px: the
 brief's first rule is not to break what already works, and the header rhythm is
 measured and accepted.
+
+## D43. Revamp baseline: what is locked, and one fix pulled forward
+The revamp starts from tag **`baseline-v2`** at `9261625` with the build archived
+in `.baseline/dist-v2/`. The contract grew from 21 to 22 checks, and the sitemap
+gained its own contract rather than extending the page one, because it compares
+two artefacts against each other (XML against canonicals) instead of inspecting
+one.
+
+**One fix was pulled forward out of R7, deliberately.** `scripts/check-sitemap.mjs`
+failed on the baseline in three ways, all measured:
+1. `<changefreq>` and `<priority>` were emitted for every URL. Search engines
+   ignore both; my check fails on their presence (§9).
+2. Every static and service URL carried the same hardcoded `lastmod`
+   (`2026-12-13`), which is a build stamp wearing a content date's clothes. It is
+   now `src/data/content-dates.ts` — one editorial date per page, changed in the
+   same commit as the copy, with articles keeping their own front-matter dates.
+3. The production sitemap response set `X-Robots-Tag: noindex`, telling crawlers
+   not to index the sitemap itself. Removed for production, kept for preview.
+
+Leaving a red gate in place so a later phase could turn it green would teach
+everyone to ignore the gate. The fix is three lines of intent in one file, it is
+tested by the new checker, and R7 keeps its real work: Search Console submission,
+`lastmod` discipline across future content, and a live crawl.
+
+**The width sweep is an artefact, not a promise.** `scripts/width-sweep.mjs`
+walks 320–1440 in 8px steps plus 13 named devices (portrait and landscape) plus
+125/150/200% zoom at 1280, asserting no sideways scroll, no element off the
+viewport, no clipped text, no colliding fixed controls, no undersized CTA, and a
+pinned spiral that fits the screen. This environment has no Chromium, so the
+contract's C22 check reads `.audit/width-sweep.json`: absent means **NOT RUN**
+(reported, and fatal only with `--require-sweep`), present means every failure in
+it fails the contract. The zoom pass is a CSS-`zoom` approximation because
+Playwright cannot set the browser's own zoom; every record carries
+`zoomMethod: "css-zoom-approximation"` so no one mistakes it for the real thing.
