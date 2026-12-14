@@ -8,6 +8,86 @@ Follow the steps in order. Each one states what you should see before moving on.
 
 ---
 
+## The short version — twelve steps, plain words
+
+Do these in order. If one of them confuses you, the matching long version is in
+the numbered sections underneath (they start at section 0).
+
+You need, once: the project folder on your computer, and Node.js installed
+(nodejs.org, "LTS" button, click Next until it finishes).
+
+1. **Build the upload folder.** Open Terminal (Mac) or Command Prompt (Windows)
+   in the project folder and type these two lines, pressing Enter after each:
+   ```
+   npm install
+   npm run build:prod
+   ```
+   When it finishes you have a folder called `deploy`. That folder is the thing
+   you upload. Nothing else gets uploaded.
+2. **Log in** to Hostinger, click **hPanel**, click your domain.
+3. **Files → File Manager** → open `public_html`.
+4. **Delete everything inside it** (the default `default.php` / `index.html`).
+5. **Upload the site.** On your computer open `deploy/public_html`. Zip its
+   *contents* (not the folder itself), upload the zip into `public_html`, and
+   choose **Extract**. Turn on **Show hidden files** first so `.htaccess` and
+   `.well-known/` go up too.
+6. **Upload the server folder.** In File Manager, go one level **up** so you can
+   see `public_html` itself. Upload `deploy/private` so it sits **next to**
+   `public_html` — never inside it.
+7. **Make a database.** hPanel → **Databases → MySQL Databases → Create**. Write
+   down the three things it shows you: database name, user name, password.
+8. **Load the tables.** hPanel → **Databases → phpMyAdmin** → pick the database
+   → **Import** → **Choose file** → `private/database/schema.sql` → **Go**.
+   Seven tables appear.
+9. **Make the mailbox.** hPanel → **Emails → Email Accounts → Create**:
+   `info@archgridstudio.com`. Set a password you keep. This address is both the
+   sender of enquiry emails and the inbox that receives them.
+10. **Fill in the settings file.** hPanel → **File Manager** → open
+    `private/.env.example`, copy it, rename the copy to `.env`, then edit it and
+    put in your own values:
+    ```
+    DB_NAME=  (from step 7)
+    DB_USER=  (from step 7)
+    DB_PASS=  (from step 7)
+    SMTP_USER=info@archgridstudio.com
+    SMTP_PASS=(the mailbox password from step 9)
+    MAIL_FROM=info@archgridstudio.com
+    MAIL_TO_COMPANY=info@archgridstudio.com
+    ```
+    Everything else in the file is already correct for Hostinger.
+11. **Test it.** Visit `https://archgridstudio.com/healthz.php` — it should say
+    `ok`. Then send one enquiry from `/contact/` using your own email, and check
+    that it arrives at `info@archgridstudio.com`. Delete that test row in
+    phpMyAdmin afterwards.
+12. **Turn on the padlock.** hPanel → **Security → SSL** → install the free
+    certificate → switch **Force HTTPS** on. Reload the site: the address should
+    start with `https://` and the browser should show a padlock.
+
+**Then, when you have five more minutes (recommended):** hPanel → **Advanced →
+Cron Jobs**, add the two jobs from section 8 — one clears old enquiries, one
+retries failed emails. Without them the site still works; mail that fails once
+will not retry by itself.
+
+### If step 1 prints a list of `__CONFIRM_*` names
+
+That is not an error. Those are optional details the site does not have yet —
+GSTIN, CIN, social links, street address, business hours, grievance officer.
+The site leaves them out completely rather than showing a blank, so you can go
+live with just the email and phone. Add any of them in
+`src/config/site.config.ts` (set the real value and `verified: true`), run
+`npm run build:prod` again, and re-upload.
+
+### The contact details already built in
+
+| Where | Value |
+| --- | --- |
+| Email (footer, contact page, JSON-LD, security.txt, chatbot) | `info@archgridstudio.com` |
+| Phone (footer, contact page, JSON-LD, chatbot) | `+91-8796122271` |
+| Enquiry inbox and sender (`MAIL_FROM`, `MAIL_TO_COMPANY`) | `info@archgridstudio.com` |
+| Support for the site itself | Ibrahim Ali — `+91-9911130943` |
+
+---
+
 ## 0. Before you start
 
 You need:
@@ -28,10 +108,11 @@ deploy/
   private/            ← PHP library, cron, vendor, database, logs
 ```
 
-If `READ-ME-FIRST.txt` says **“REVIEW BUNDLE — DO NOT PUBLISH AS-IS”**, stop: the site
-still contains unresolved `__CONFIRM_*__` placeholders. Fill them in
-`src/config/site.config.ts` (see CONTENT_TODO.md), run `npm run build:prod` again, and
-only then continue.
+`READ-ME-FIRST.txt` will list any **optional** details the site does not have yet
+(GSTIN, CIN, social links, address, hours). That is expected and does not block a
+deploy — every one of those fields is rendered only when verified, so the site
+simply omits them. It would only say **“REVIEW BUNDLE — DO NOT PUBLISH AS-IS”** for
+a `--preview` bundle, which you should not upload.
 
 ---
 
@@ -119,11 +200,11 @@ DB_PASS=…
 SMTP_HOST=smtp.hostinger.com
 SMTP_PORT=465
 SMTP_ENCRYPTION=ssl
-SMTP_USER=studio@archgridstudio.com
+SMTP_USER=info@archgridstudio.com
 SMTP_PASS=…
-MAIL_FROM=studio@archgridstudio.com
+MAIL_FROM=info@archgridstudio.com
 MAIL_FROM_NAME=ARCHGRID STUDIO
-MAIL_TO_COMPANY=studio@archgridstudio.com
+MAIL_TO_COMPANY=info@archgridstudio.com
 
 RETENTION_MONTHS=24
 CHAT_RETENTION_DAYS=90
