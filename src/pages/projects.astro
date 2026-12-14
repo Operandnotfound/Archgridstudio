@@ -13,16 +13,21 @@ const crumbs = [
   { label: 'Projects', href: '/projects/' },
 ];
 
-const galleryItems = [
-  { key: 'living-room', caption: 'Living space with a fluted feature wall and a sculpted ring light', service: 'Interior design and execution', serviceHref: '/services/interior-design-and-execution/' },
-  { key: 'ceiling-lighting', caption: 'Ceiling detail with concealed cove lighting', service: 'False ceiling and electrical', serviceHref: '/services/false-ceiling-and-electrical/' },
-  { key: 'modular-kitchen', caption: 'Modular kitchen with a stone island', service: 'Wooden and modular work', serviceHref: '/services/wooden-and-modular/' },
-  { key: 'office-interior', caption: 'Open workplace with glazed meeting rooms', service: 'Commercial projects', serviceHref: '/services/commercial-projects/' },
-  { key: 'fluted-feature-wall', caption: 'Fluted timber feature wall and console', service: 'Wall design and finishes', serviceHref: '/services/wall-design-and-finishes/' },
-  { key: 'epoxy-flooring', caption: 'Seamless metallic epoxy floor', service: 'Epoxy flooring', serviceHref: '/services/epoxy-flooring/' },
-  { key: 'glass-partition', caption: 'Glass office façade and partition', service: 'Aluminium and glass', serviceHref: '/services/aluminium-and-glass/' },
-  { key: 'stone-flooring', caption: 'Polished stone flooring in a lobby', service: 'Tiles and flooring', serviceHref: '/services/tiles-and-flooring/' },
-  { key: 'residential-exterior', caption: 'Residence at dusk', service: 'Residential projects', serviceHref: '/services/residential-projects/' },
+/**
+ * The nine studies, in narrative order. `title` is the short name used on the
+ * drop plates and the looping strip; `caption` is the full sentence used on the
+ * wall and in the viewer's caption bar.
+ */
+const studies = [
+  { key: 'living-room', title: 'Living space', caption: 'Living space with a fluted feature wall and a sculpted ring light', service: 'Interior design and execution', serviceHref: '/services/interior-design-and-execution/' },
+  { key: 'ceiling-lighting', title: 'Ceiling light', caption: 'Ceiling detail with concealed cove lighting', service: 'False ceiling and electrical', serviceHref: '/services/false-ceiling-and-electrical/' },
+  { key: 'modular-kitchen', title: 'Modular kitchen', caption: 'Modular kitchen with a stone island', service: 'Wooden and modular work', serviceHref: '/services/wooden-and-modular/' },
+  { key: 'office-interior', title: 'Workplace', caption: 'Open workplace with glazed meeting rooms', service: 'Commercial projects', serviceHref: '/services/commercial-projects/' },
+  { key: 'fluted-feature-wall', title: 'Fluted wall', caption: 'Fluted timber feature wall and console', service: 'Wall design and finishes', serviceHref: '/services/wall-design-and-finishes/' },
+  { key: 'epoxy-flooring', title: 'Epoxy floor', caption: 'Seamless metallic epoxy floor', service: 'Epoxy flooring', serviceHref: '/services/epoxy-flooring/' },
+  { key: 'glass-partition', title: 'Glass façade', caption: 'Glass office façade and partition', service: 'Aluminium and glass', serviceHref: '/services/aluminium-and-glass/' },
+  { key: 'stone-flooring', title: 'Stone floor', caption: 'Polished stone flooring in a lobby', service: 'Tiles and flooring', serviceHref: '/services/tiles-and-flooring/' },
+  { key: 'residential-exterior', title: 'Residence', caption: 'Residence at dusk', service: 'Residential projects', serviceHref: '/services/residential-projects/' },
 ];
 
 type ManifestEntry = {
@@ -38,16 +43,18 @@ type ManifestEntry = {
  * of truth: every width that exists on disk is listed here, nothing is guessed,
  * and the modern formats come along for free.
  */
-const items = galleryItems.map((item) => {
-  const entry = (images as Record<string, ManifestEntry>)[item.key]!;
+const items = studies.map((study) => {
+  const entry = (images as Record<string, ManifestEntry>)[study.key]!;
   const widths = entry.widths;
   const largest = widths[widths.length - 1] ?? 768;
   const set = (ext: 'avif' | 'webp' | 'jpg'): string => buildSrcset(entry, ext);
   return {
+    key: study.key,
+    title: study.title,
     alt: entry.alt,
-    caption: `${item.caption} — Illustrative concept visual`,
-    service: item.service,
-    serviceHref: item.serviceHref,
+    caption: `${study.caption} — Illustrative concept visual`,
+    service: study.service,
+    serviceHref: study.serviceHref,
     avif: set('avif'),
     webp: set('webp'),
     jpg: set('jpg'),
@@ -57,7 +64,28 @@ const items = galleryItems.map((item) => {
   };
 });
 
-const CAROUSEL_SIZES = '(max-width: 720px) 82vw, (max-width: 1200px) 42vw, 460px';
+const indexOf = (key: string): number => items.findIndex((item) => item.key === key);
+
+/** Movement 1 — three plates drop in under the title. */
+const dropItems = ['living-room', 'ceiling-lighting', 'modular-kitchen']
+  .map(indexOf)
+  .filter((i) => i >= 0)
+  .map((i) => items[i]!);
+
+/** Movement 4 — two detail studies, revealed blade by blade. */
+const sliceItems = ['fluted-feature-wall', 'glass-partition']
+  .map(indexOf)
+  .filter((i) => i >= 0)
+  .map((i) => items[i]!);
+
+/** Movement 3 — the same nine, twice, in opposite directions. */
+const stripRowA = items;
+const stripRowB = [...items].reverse();
+
+const DROP_SIZES = '(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 30vw';
+const WALL_SIZES = '(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 31vw';
+const STRIP_SIZES = '(max-width: 720px) 60vw, 330px';
+const SLICE_SIZES = '(max-width: 900px) 92vw, 45vw';
 
 // `_template` documents the schema and stays in the collection so the folder is
 // never empty; it is excluded here and, independently, by its own flags.
@@ -101,66 +129,165 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="section section--tight" aria-labelledby="gallery-heading">
-    <div class="container container--wide">
-      <h2 id="gallery-heading" class="visually-hidden">Concept visual carousel</h2>
-      <div class="gallery" data-gallery data-items={JSON.stringify(items)}>
-        <div class="gallery__viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Concept visuals — drag, scroll or use arrow keys">
-          <div class="gallery__track">
-            {items.map((item, i) => (
-              <div class="gallery__item">
-                <picture>
-                  <source type="image/avif" srcset={item.avif} sizes={CAROUSEL_SIZES} />
-                  <source type="image/webp" srcset={item.webp} sizes={CAROUSEL_SIZES} />
-                  <img
-                    src={item.src}
-                    srcset={item.jpg}
-                    sizes={CAROUSEL_SIZES}
-                    alt={item.alt}
-                    width={item.width}
-                    height={item.height}
-                    loading={i < 2 ? 'eager' : 'lazy'}
-                    decoding="async"
-                  />
-                </picture>
-                <button type="button" data-gallery-open={i} aria-label={`Open ${item.alt} — illustrative concept visual`}></button>
-                <span class="gallery__cap">Concept {String(i + 1).padStart(2, '0')} · Illustrative concept visual</span>
+  {/*
+    The gallery is one component with four movements: plates drop in, the wall
+    zooms and sweeps, the strip loops behind a lifting curtain, the detail
+    studies arrive in blades. `data-gallery` + `data-items` is the lightbox
+    contract; every `[data-gallery-open]` inside it opens the same nine studies,
+    so no movement needs its own viewer.
+  */}
+  <div class="gal" data-gallery data-items={JSON.stringify(items)}>
+
+    {/* 1 — drop: three plates fall in and settle. */}
+    <section class="gal-drop" aria-label="Featured concept visuals" data-reveal>
+      <div class="container container--wide">
+        <div class="gal-drop__rail">
+          {dropItems.map((item, i) => (
+            <figure class="gal-drop__frame" style={`--i:${i}`}>
+              <Figure
+                name={item.key}
+                ratio="3-2"
+                sizes={DROP_SIZES}
+                priority={i === 0}
+              />
+              <span class="gal-sweep" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="gal-hit"
+                data-gallery-open={indexOf(item.key)}
+                aria-label={`Open ${item.alt} — illustrative concept visual`}
+              ></button>
+              <figcaption class="gal-drop__cap">
+                <span class="gal-drop__kicker">Concept {String(indexOf(item.key) + 1).padStart(2, '0')}</span>
+                <span class="gal-drop__name">{item.title}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* 2 — wall: portfolio zoom, dimmed siblings, gradient sweep. */}
+    <section class="section gal-wall" aria-labelledby="grid-heading" data-reveal>
+      <div class="container container--wide">
+        <div class="gal-wall__head">
+          <p class="eyebrow">The wall</p>
+          <h2 id="grid-heading">All concept visuals</h2>
+          <p class="gal-wall__lead">
+            Nine studies in material, light and proportion. Hover or focus a plate
+            to bring it forward, and open any of them for the full frame — every
+            one is labelled as an illustrative concept visual, because that is what
+            it is.
+          </p>
+        </div>
+        <ul class="gal-wall__grid">
+          {items.map((item, i) => (
+            <li class="gal-card" style={`--i:${i}`}>
+              <div class="gal-card__frame">
+                <Figure name={item.key} ratio="3-2" sizes={WALL_SIZES} />
+                <span class="gal-sweep" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  class="gal-hit"
+                  data-gallery-open={i}
+                  aria-label={`Open ${item.alt} — illustrative concept visual`}
+                ></button>
               </div>
+              <div class="gal-card__body">
+                <p class="vintage-label" style="margin:0">Concept {String(i + 1).padStart(2, '0')}</p>
+                <h3 class="gal-card__title">{item.caption.replace(' — Illustrative concept visual', '')}</h3>
+                <a class="gal-card__more" href={item.serviceHref}>{item.service} →</a>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="text-faint" style="font-size:var(--f--1); margin-top:var(--s-6)">
+          Every item is an <strong>illustrative concept visual</strong>. Real project
+          photography will only appear here once the owner confirms permissions.
+        </p>
+      </div>
+    </section>
+
+    {/* 3 — strip: the infinite gallery, behind a curtain that lifts. */}
+    <section class="section section--sunk gal-strip" aria-labelledby="strip-heading" data-reveal>
+      <div class="container container--wide">
+        <div class="gal-strip__head">
+          <div>
+            <p class="eyebrow">In motion</p>
+            <h2 id="strip-heading">Nine studies, on a loop</h2>
+          </div>
+          <p class="gal-strip__hint">
+            The strip runs on its own and holds still while you point at it. With
+            effects reduced it becomes a strip you can drag or scroll.
+          </p>
+        </div>
+      </div>
+      <div class="gal-strip__viewport" data-marquee aria-hidden="true">
+        <span class="gal-strip__sheen"></span>
+        {[stripRowA, stripRowB].map((row, rowIndex) => (
+          <div
+            class="gal-strip__row"
+            data-marquee-row
+            data-dir={rowIndex === 1 ? 'rtl' : 'ltr'}
+          >
+            {row.map((item) => (
+              <figure class="gal-strip__cell">
+                {/* The strip is either moving or about to be: lazy loading
+                    cannot see a horizontally transformed row, so these load
+                    eagerly from the same nine cached files as the wall. */}
+                <Figure name={item.key} ratio="3-2" sizes={STRIP_SIZES} loading="eager" />
+                <figcaption>
+                  {String(indexOf(item.key) + 1).padStart(2, '0')} · {item.title}
+                </figcaption>
+              </figure>
             ))}
           </div>
-        </div>
-        <div class="gallery__hint">
-          <span>Drag, scroll horizontally, or focus the strip and use ← →</span>
-          <div class="gallery__dots" role="group" aria-label="Gallery position">
-            {items.map((_, i) => <button type="button" class="gallery__dot" aria-current={i === 0 ? 'true' : 'false'} aria-label={`Go to concept ${i + 1}`}></button>)}
-          </div>
-        </div>
-      </div>
-
-      <p class="text-faint" style="font-size:var(--f--1); margin-top:var(--s-4)">
-        Every item is an <strong>illustrative concept visual</strong>. Real project
-        photography will only appear here once the owner confirms permissions.
-      </p>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="grid-heading">
-    <div class="container container--wide">
-      <h2 id="grid-heading" style="margin-bottom:var(--s-7)">All concept visuals</h2>
-      <div class="grid grid--3 concept-grid">
-        {galleryItems.map((item) => (
-          <figure class="card" style="padding:0; overflow:hidden">
-            <Figure name={item.key} ratio="4-3" sizes="(max-width:720px) 92vw, 30vw" />
-            <figcaption style="padding:var(--s-4) var(--s-5) var(--s-5)">
-              <p class="vintage-label" style="margin:0 0 var(--s-2)">Illustrative concept visual</p>
-              <p style="margin:0; color:var(--c-warm-white); font-size:var(--f-0)">{item.caption}</p>
-              <a href={item.serviceHref} class="card__more" style="margin-top:var(--s-2); display:inline-block">Related service →</a>
-            </figcaption>
-          </figure>
         ))}
+        <div class="gal-strip__curtain">
+          {[0, 1, 2, 3].map((k) => <span style={`--k:${k}`}></span>)}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    {/* 4 — slices: two detail studies, revealed blade by blade. */}
+    <section class="section gal-slice" aria-labelledby="slice-heading">
+      <div class="container container--wide">
+        <div class="gal-wall__head">
+          <p class="eyebrow">Detail studies</p>
+          <h2 id="slice-heading">Layer by layer</h2>
+          <p class="gal-wall__lead">
+            Two studies read vertically, the way a façade reads when you walk past
+            it: in strips, each one a little further behind or in front of the last.
+          </p>
+        </div>
+        <div class="gal-slice__pair">
+          {sliceItems.map((item) => (
+            <figure class="gal-slice__fig" data-reveal>
+              <div class="gal-slice__frame">
+                <Figure name={item.key} ratio="3-2" sizes={SLICE_SIZES} />
+                <div class="gal-slice__blades" aria-hidden="true">
+                  {[0, 1, 2, 3, 4, 5, 6].map((k) => <span style={`--k:${k}`}></span>)}
+                </div>
+                <button
+                  type="button"
+                  class="gal-hit"
+                  data-gallery-open={indexOf(item.key)}
+                  aria-label={`Open ${item.alt} — illustrative concept visual`}
+                ></button>
+              </div>
+              <figcaption class="gal-slice__cap">
+                <span class="gal-drop__kicker">Concept {String(indexOf(item.key) + 1).padStart(2, '0')}</span>
+                {' '}{item.caption.replace(' — Illustrative concept visual', '')} ·{' '}
+                <a href={item.serviceHref} class="gal-card__more" style="text-transform:none; letter-spacing:normal">
+                  {item.service}
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
 
   {realProjects.length > 0 && (
     <section class="section section--sunk" aria-labelledby="real-title">

@@ -80,9 +80,11 @@ export function initCursor(): void {
         setState('write');
         return;
       }
-      const gallery = node.closest<HTMLElement>('[data-cursor="grab"], .gallery__viewport');
-      if (gallery) {
-        setState(gallery.dataset.dragging === 'true' ? 'grabbing' : 'grab', 'drag');
+      // Only the static strip is draggable: in motion mode the row moves itself
+      // and a grab cursor would promise something the page does not do.
+      const strip = node.closest('[data-cursor="grab"], .gal-strip__viewport[data-mode="static"]');
+      if (strip) {
+        setState('grab', 'drag');
         return;
       }
       const zeroG = node.closest<HTMLElement>('[data-cursor="push"], .zerog');

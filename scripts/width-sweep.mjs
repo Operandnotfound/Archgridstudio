@@ -135,20 +135,20 @@ function auditPage(maxWidth) {
     if (spill.length) problems.push({ kind: 'header-clipped', items: spill.slice(0, 8), count: spill.length });
   }
 
-  // ANG-3 — the gallery card must be shaped like its content. In the reduced
-  // tier the track is a static strip, so a fixed aspect-ratio box around it
-  // leaves hundreds of pixels of empty card (the owner's screenshot).
-  const galleryBox = document.querySelector('.gallery__viewport');
-  const galleryTrack = document.querySelector('.gallery__track');
-  const trackStatic = galleryTrack ? getComputedStyle(galleryTrack).position === 'static' : false;
-  if (galleryBox && trackStatic) {
-    const boxRect = galleryBox.getBoundingClientRect();
-    const items = [...galleryBox.querySelectorAll('.gallery__item')].map((el) => el.getBoundingClientRect().height);
-    const tallest = items.length ? Math.max(...items) : 0;
-    if (tallest > 0) {
-      const slack = boxRect.height - tallest;
-      if (slack > Math.max(120, tallest * 0.55)) {
-        problems.push({ kind: 'gallery-letterbox', detail: `${Math.round(boxRect.height)}px box around ${Math.round(tallest)}px items` });
+  // ANG-3 — the gallery strip must be shaped like its content. In the reduced
+  // tier the rows are a static native scroller, so a fixed-height box around
+  // them leaves hundreds of pixels of empty card (the owner's screenshot, two
+  // of them, before the gallery was rebuilt).
+  const strip = document.querySelector('[data-marquee]');
+  if (strip && strip.dataset.mode === 'static') {
+    const boxRect = strip.getBoundingClientRect();
+    const cells = [...strip.querySelectorAll('.gal-strip__cell')].map((el) => el.getBoundingClientRect().height);
+    const rows = [...strip.querySelectorAll('[data-marquee-row]')].length;
+    const content = cells.length ? (Math.max(...cells) + 8) * rows : 0;
+    if (content > 0) {
+      const slack = boxRect.height - content;
+      if (slack > Math.max(120, content * 0.55)) {
+        problems.push({ kind: 'gallery-letterbox', detail: `${Math.round(boxRect.height)}px box around ${Math.round(content)}px of rows` });
       }
     }
   }

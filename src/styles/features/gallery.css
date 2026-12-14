@@ -1,80 +1,418 @@
-/* ---- Infinite gallery ---------------------------------------------------- */
-.gallery { position: relative; }
-.gallery__viewport {
-  position: relative;
-  overflow: hidden;
-  cursor: grab;
-  touch-action: pan-y;
-  border-radius: var(--r-lg);
-  border: 1px solid var(--c-border);
-  background: var(--c-bg-sunken);
-  aspect-ratio: 21 / 9;
-  user-select: none;
-}
-.gallery__viewport:active { cursor: grabbing; }
-.gallery__track {
+/* ---- The Design Gallery --------------------------------------------------
+   Four movements, one page. Everything animates `transform` and `opacity` only
+   (guard A5), every z-index comes from the token map (guard A4), and every
+   picture is revealed by CSS that only *hides* while JavaScript is present and
+   motion is allowed:
+
+     html.js[data-motion='full'] .thing { …hidden… }
+     html.js[data-motion='full'] .thing.is-in { …shown… }
+
+   The negation is the safety property. No JavaScript, reduced motion, the
+   "Reduce effects" toggle, or a failed module all leave the pictures visible —
+   they can never ship as a page of empty frames again.
+
+     1  DROP      three visuals fall in and settle under the page title
+     2  WALL      nine cards: portfolio zoom, dimming siblings, gradient sweep
+     3  STRIP     two rows of the same nine, looping forever behind a lifted
+                  curtain — the infinite gallery
+     4  SLICES    vertical blades lift in sequence off two detail studies
+   ------------------------------------------------------------------------- */
+
+/* ---- Shared -------------------------------------------------------------- */
+
+/* The whole frame is the target. A transparent button on top of the picture is
+   the smallest thing that is both clickable and screen-reader honest: it carries
+   the accessible name, and it is the same `[data-gallery-open]` contract the
+   lightbox has always listened for. */
+.gal-hit {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  /* `will-change` is set by gallery.ts only while a drag or its inertia is
-     running, then removed: a permanently promoted full-width layer is memory
-     spent on a strip that is still most of the time. */
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  z-index: var(--z-raised);
 }
-.gallery__item {
-  position: relative;
-  flex: none;
-  width: clamp(260px, 30vw, 460px);
-  aspect-ratio: 4 / 3;
-  margin-inline: var(--s-3);
-  border-radius: var(--r-md);
-  overflow: hidden;
-  border: 1px solid rgb(217 180 95 / 0.22);
-  background: var(--c-black-3);
-  transform-style: preserve-3d;
-  transition: box-shadow var(--d-hover) var(--ease-out), border-color var(--d-hover) var(--ease-out);
+.gal-hit:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
-.gallery__item picture { display: block; width: 100%; height: 100%; }
-.gallery__item img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.gallery__item button {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  background: transparent; border: 0; cursor: pointer; padding: 0;
-}
-.gallery__item:hover, .gallery__item:focus-within { border-color: var(--c-gold); box-shadow: var(--sh-gold); }
-.gallery__cap {
-  position: absolute; left: var(--s-3); bottom: var(--s-3);
-  max-width: calc(100% - var(--s-6));
-  font-family: var(--font-vintage); font-size: var(--f--1); color: var(--c-gold-light);
-  line-height: 1.35;
-  background: rgb(11 11 12 / 0.72); padding: 2px var(--s-2); border-radius: var(--r-xs);
-}
-.gallery__hint {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: var(--s-3) var(--s-4); margin-top: var(--s-4);
-  /* the chat button is fixed bottom-right; keep the dots clear of it */
-  padding-inline-end: clamp(0px, 5vw, 76px);
-  font-size: var(--f--1); color: var(--c-text-faint);
-}
-.gallery__dots { display: flex; gap: var(--s-2); }
-.gallery__dot { width: 8px; height: 8px; border-radius: 50%; background: rgb(246 241 231 / 0.2); border: 0; padding: 0; cursor: pointer; }
-.gallery__dot[aria-current='true'] { background: var(--c-gold-light); }
 
-/* CSS fallback when WebGL is off: horizontal snap scroll instead of JS track.
-   The card must size itself to the strip here — a fixed 21/9 box around static
-   content is what produced the empty card and the stray scrollbar. */
-html[data-tier='0'] .gallery__viewport {
+/* Gold sweep across a frame on hover/focus. One gradient, translated. */
+.gal-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-stage);
+  background: linear-gradient(
+    112deg,
+    transparent 32%,
+    rgb(217 180 95 / 0.2) 47%,
+    rgb(246 241 231 / 0.14) 52%,
+    transparent 68%
+  );
+  transform: translateX(-115%);
+  transition: transform 900ms var(--ease-out);
+}
+.gal-card:hover .gal-sweep,
+.gal-card:focus-within .gal-sweep,
+.gal-drop__frame:hover .gal-sweep,
+.gal-drop__frame:focus-within .gal-sweep {
+  transform: translateX(115%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gal-sweep { display: none; }
+}
+html[data-motion='reduced'] .gal-sweep { display: none; }
+
+/* ---- 1 · Drop ------------------------------------------------------------ */
+.gal-drop { padding-block: 0 var(--s-9); }
+
+.gal-drop__rail {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+.gal-drop__frame {
+  position: relative;
+  margin: 0;
+}
+/* The middle plate hangs a little low: three identical tops read as a table of
+   thumbnails, one offset reads as a composition. */
+.gal-drop__frame:nth-child(2) { margin-top: var(--s-7); }
+.gal-drop__frame:nth-child(3) { margin-top: var(--s-3); }
+
+.gal-drop__frame .figure {
+  border: 1px solid var(--c-border);
+  box-shadow: var(--sh-md);
+}
+.gal-drop__cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-3);
+  padding-top: var(--s-3);
+  font-size: var(--f--1);
+  color: var(--c-text-faint);
+}
+.gal-drop__kicker {
+  font-family: var(--font-vintage);
+  color: var(--c-gold-light);
+  letter-spacing: var(--ls-wide);
+}
+.gal-drop__name { color: var(--c-text-muted); font-size: var(--f-0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js[data-motion='full'] .gal-drop__frame {
+    opacity: 0;
+    transform: translate3d(0, -34px, 0) scale(1.015);
+    transition:
+      opacity 700ms var(--ease-out) calc(var(--i, 0) * 110ms),
+      transform 1000ms var(--ease-out) calc(var(--i, 0) * 110ms);
+  }
+  html.js[data-motion='full'] .gal-drop.is-in .gal-drop__frame {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- 2 · Wall ------------------------------------------------------------ */
+.gal-wall__head { max-width: 62ch; margin-bottom: var(--s-8); }
+.gal-wall__head h2 { margin-top: var(--s-3); }
+.gal-wall__lead {
+  margin-top: var(--s-4);
+  color: var(--c-text-muted);
+  font-size: var(--f-1);
+  line-height: var(--lh-relaxed);
+}
+
+.gal-wall__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-7) var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: opacity var(--d-hover) var(--ease-out);
+}
+/* Dim what is not being looked at, so the one being looked at is unmistakable.
+   `:not(:hover)` needs no :has(), so it works everywhere. */
+.gal-wall__grid:hover .gal-card:not(:hover),
+.gal-wall__grid:focus-within .gal-card:not(:focus-within) {
+  opacity: 0.55;
+}
+
+.gal-card__frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-border);
+  background: var(--c-black-3);
+  transition: border-color var(--d-hover) var(--ease-out), box-shadow var(--d-hover) var(--ease-out);
+}
+.gal-card:hover .gal-card__frame,
+.gal-card:focus-within .gal-card__frame {
+  border-color: rgb(217 180 95 / 0.5);
+  box-shadow: var(--sh-gold);
+}
+.gal-card__frame .figure { border-radius: 0; }
+/* Portfolio zoom: the picture grows inside a fixed window. */
+.gal-card__frame .figure img {
+  transition: transform 900ms var(--ease-out);
+}
+.gal-card:hover .gal-card__frame .figure img,
+.gal-card:focus-within .gal-card__frame .figure img {
+  transform: scale(1.09);
+}
+
+.gal-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: var(--s-4);
+}
+.gal-card__title {
+  margin: var(--s-2) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--f-3);
+  font-weight: 400;
+  line-height: var(--lh-snug);
+}
+/* Pushed to the foot of the card so the nine service links sit on one line per
+   row, whatever length the titles above them happen to be. */
+.gal-card__more {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: var(--s-3);
+  font-size: var(--f--1);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+  text-decoration: none;
+}
+.gal-card__more:hover,
+.gal-card__more:focus-visible { color: var(--c-warm-white); }
+
+@media (max-width: 1100px) {
+  .gal-wall__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .gal-wall__grid { grid-template-columns: 1fr; gap: var(--s-6); }
+  .gal-drop__rail { grid-template-columns: 1fr; }
+  .gal-drop__frame:nth-child(2),
+  .gal-drop__frame:nth-child(3) { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gal-card__frame .figure img,
+  .gal-card:hover .gal-card__frame .figure img,
+  .gal-card:focus-within .gal-card__frame .figure img { transition: none; transform: none; }
+}
+html[data-motion='reduced'] .gal-card__frame .figure img,
+html[data-motion='reduced'] .gal-card:hover .gal-card__frame .figure img,
+html[data-motion='reduced'] .gal-card:focus-within .gal-card__frame .figure img {
+  transition: none;
+  transform: none;
+}
+
+/* ---- 3 · Strip (the infinite gallery) ------------------------------------ */
+.gal-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-6);
+}
+.gal-strip__head h2 { margin-top: var(--s-3); }
+.gal-strip__hint {
+  max-width: 34ch;
+  color: var(--c-text-faint);
+  font-size: var(--f--1);
+  line-height: var(--lh-normal);
+}
+
+.gal-strip__viewport {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--s-3);
+  /* The strip dissolves at both edges instead of being sliced by the viewport. */
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.gal-strip__row {
+  display: flex;
+  width: max-content;
+  padding-block: var(--s-2);
+}
+.gal-strip__row + .gal-strip__row { margin-top: var(--s-5); }
+.gal-strip__cell {
+  flex: none;
+  width: clamp(220px, 23vw, 330px);
+  margin: 0 var(--s-4) 0 0;
+}
+.gal-strip__cell .figure { border: 1px solid var(--c-border); }
+.gal-strip__cell figcaption {
+  padding-top: var(--s-2);
+  font-family: var(--font-vintage);
+  font-size: var(--f--1);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text-faint);
+}
+
+/* Motion is declared only once the row has been duplicated (data-loop, written
+   by gallery.ts). Without the clone the loop is not seamless, so an un-cloned
+   row must not animate at all — it stays a static, readable strip instead. */
+.gal-strip__row[data-loop='true'] {
+  animation: gal-lap var(--gal-dur, 60s) linear infinite;
+}
+.gal-strip__row[data-dir='rtl'][data-loop='true'] { animation-direction: reverse; }
+.gal-strip__viewport:hover .gal-strip__row,
+.gal-strip__viewport:focus-within .gal-strip__row { animation-play-state: paused; }
+
+@keyframes gal-lap {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Static mode: reduced motion, or the no-WebGL tier. The row becomes a native
+   horizontal scroller — the drag/scroll the owner asked for, delivered by the
+   browser instead of by hand-written pointer maths. */
+html[data-motion='reduced'] .gal-strip__row,
+html[data-tier='0'] .gal-strip__row { animation: none; }
+html[data-motion='reduced'] .gal-strip__viewport,
+html[data-tier='0'] .gal-strip__viewport {
+  padding-inline: var(--space-gutter);
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  aspect-ratio: auto;
-  padding-block: var(--s-5);
+  scroll-snap-type: x proximity;
   scrollbar-width: thin;
   scrollbar-color: var(--c-gold) transparent;
-  -webkit-overflow-scrolling: touch;
+  mask-image: none;
+  -webkit-mask-image: none;
 }
-html[data-tier='0'] .gallery__viewport::-webkit-scrollbar { height: 6px; }
-html[data-tier='0'] .gallery__viewport::-webkit-scrollbar-track { background: transparent; }
-html[data-tier='0'] .gallery__viewport::-webkit-scrollbar-thumb { background: rgb(185 142 62 / 0.5); border-radius: 999px; }
-html[data-tier='0'] .gallery__track { position: static; transform: none !important; padding-inline: var(--s-3); }
-html[data-tier='0'] .gallery__item { scroll-snap-align: center; }
+html[data-motion='reduced'] .gal-strip__cell,
+html[data-tier='0'] .gal-strip__cell { scroll-snap-align: center; }
+html[data-motion='reduced'] .gal-strip__row,
+html[data-tier='0'] .gal-strip__row { width: auto; }
+html[data-motion='reduced'] .gal-strip__row + .gal-strip__row,
+html[data-tier='0'] .gal-strip__row + .gal-strip__row { margin-top: 0; }
+
+.gal-strip__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-stage);
+  background: linear-gradient(
+    105deg,
+    transparent 34%,
+    rgb(217 180 95 / 0.16) 50%,
+    transparent 66%
+  );
+  transform: translateX(-100%);
+}
+
+/* Curtain: four opaque panels over the strip. They lift in sequence when the
+   block arrives, each trailing a gold edge, and hand the strip to the reader. */
+.gal-strip__curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  pointer-events: none;
+  z-index: var(--z-lift);
+}
+.gal-strip__curtain span {
+  display: block;
+  background: linear-gradient(180deg, var(--c-bg-raised), var(--c-bg-sunken));
+  border-block-end: 1px solid rgb(217 180 95 / 0.45);
+  transform: translateY(-101%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js[data-motion='full'] .gal-strip__curtain span {
+    transform: translateY(0);
+    transition: transform 1100ms var(--ease-out);
+    transition-delay: calc(var(--k, 0) * 80ms);
+  }
+  html.js[data-motion='full'] .gal-strip.is-in .gal-strip__curtain span {
+    transform: translateY(-101%);
+  }
+  html.js[data-motion='full'] .gal-strip__sheen {
+    transform: translateX(-100%);
+    transition: transform 1600ms var(--ease-out) 260ms;
+  }
+  html.js[data-motion='full'] .gal-strip.is-in .gal-strip__sheen {
+    transform: translateX(100%);
+  }
+}
+
+
+/* ---- 4 · Slices ---------------------------------------------------------- */
+.gal-slice__pair {
+  display: grid;
+  gap: var(--s-7);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: var(--s-7);
+}
+.gal-slice__fig { margin: 0; }
+.gal-slice__frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-border);
+  background: var(--c-bg-sunken);
+}
+.gal-slice__frame .figure { border-radius: 0; }
+.gal-slice__blades {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+  z-index: var(--z-stage);
+}
+.gal-slice__blades span {
+  flex: 1 1 0;
+  background: linear-gradient(180deg, var(--c-bg-raised), var(--c-bg-sunken));
+  border-inline-end: 1px solid rgb(217 180 95 / 0.16);
+  transform: translateY(-101%);
+}
+.gal-slice__cap {
+  padding-top: var(--s-4);
+  color: var(--c-text-muted);
+  font-size: var(--f-0);
+  line-height: var(--lh-normal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js[data-motion='full'] .gal-slice__blades span {
+    transform: translateY(0);
+    transition: transform 1000ms var(--ease-out);
+    transition-delay: calc(var(--k, 0) * 80ms);
+  }
+  html.js[data-motion='full'] .gal-slice__fig.is-in .gal-slice__blades span {
+    transform: translateY(-101%);
+  }
+  /* Depth: the picture settles out of a slight push-in as the blades clear. */
+  html.js[data-motion='full'] .gal-slice__frame .figure img {
+    transform: scale(1.06);
+    transition: transform 1600ms var(--ease-out);
+  }
+  html.js[data-motion='full'] .gal-slice__fig.is-in .gal-slice__frame .figure img {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .gal-slice__pair { grid-template-columns: 1fr; }
+}
