@@ -121,7 +121,8 @@ Commits on `main`: `7fe3348` (responsive), `88de42a` (gallery), `8d42eff`
 | A-03 | fixed | reading-progress bar + drop cap |
 | D-09 | fixed | 404 emits no canonical; C05 exempts it explicitly |
 | D-10 | fixed | label text server-rendered; the baseline allowlist is now empty |
-| D-03, D-06, D-07, D-08 | open | D-03 needs the services copy decision; D-06/D-07 need a device/console/recording |
+| D-03 | mitigated | the second run of the ten summaries is gone: the grid is now a title index (`.service-index`) that the spiral's "skip to list view" still targets. Full removal is the owner's call |
+| D-06, D-07, D-08 | open | need a device/console/recording |
 
 Still owed for T-01: a `gsap.matchMedia` rebuild and `ScrollTrigger.refresh()`
 after fonts and images settle, so rotation does not leave a stale pin.

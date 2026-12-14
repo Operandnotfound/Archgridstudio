@@ -1012,3 +1012,30 @@ html[data-reduce-effects='true'] .bloom__leaf {
   .article-toc { padding: var(--s-4) var(--s-5); }
   .prose > p:first-of-type::first-letter { font-size: 2.8em; }
 }
+
+/* ---- Home service index (D-03) ------------------------------------------- */
+.service-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0;
+  border-top: 1px solid var(--c-border);
+}
+.service-index__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-2);
+  border-bottom: 1px solid var(--c-border);
+}
+.service-index__link {
+  color: var(--c-warm-white);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: var(--f-1);
+  border-bottom: 1px solid transparent;
+}
+.service-index__link:hover,
+.service-index__link:focus-visible { color: var(--c-gold-light); border-bottom-color: var(--c-gold); }
