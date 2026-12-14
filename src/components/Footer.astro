@@ -1,6 +1,7 @@
 ---
 import { site, offeredServices, contactChannels, isVerified } from '../config/site.config';
 import { services } from '../data/services';
+import SocialLinks from './SocialLinks.astro';
 
 const offeredSlugs = new Set(offeredServices().map((s) => s.slug));
 const serviceLinks = services.filter((s) => offeredSlugs.has(s.slug)).slice(0, 6);
@@ -47,6 +48,8 @@ const legalLinks = [
             ))}
           </ul>
         )}
+        <SocialLinks class="footer__social" />
+
         {channels.length === 0 && (
           <p class="text-faint" style="margin-top: var(--s-5); font-size: var(--f--1); max-width: 36ch">
             Contact details are being confirmed. Use the <a href="/contact/">enquiry form</a> and the team will respond.
