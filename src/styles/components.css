@@ -224,7 +224,8 @@
   align-items: center;
   gap: 5px;
   white-space: nowrap;
-  padding: var(--s-3) clamp(8px, 0.65vw, var(--s-4));
+  --nav-pad: clamp(8px, 0.65vw, var(--s-4));
+  padding: var(--s-3) var(--nav-pad);
   font-size: var(--f-0);
   letter-spacing: var(--ls-wide);
   text-transform: uppercase;
@@ -236,7 +237,7 @@
 .nav__link::after {
   content: '';
   position: absolute;
-  left: var(--s-4); right: var(--s-4); bottom: 6px;
+  left: var(--nav-pad, var(--s-4)); right: var(--nav-pad, var(--s-4)); bottom: 6px;
   height: 1px;
   background: var(--grad-gold);
   transform: scaleX(0);
