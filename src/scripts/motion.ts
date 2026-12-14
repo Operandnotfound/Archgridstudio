@@ -108,7 +108,9 @@ export function initTransitions(): void {
 }
 
 export function initEffectsToggle(): void {
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-reduce-effects]');
+  // Qualify by element: boot.js writes data-reduce-effects on <html>, so a bare
+  // attribute selector would also match the document root and toggle on any click.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('button[data-reduce-effects]');
   if (buttons.length === 0) return;
 
   const apply = (reducedNow: boolean): void => {
