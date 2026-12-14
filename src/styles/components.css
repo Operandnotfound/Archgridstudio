@@ -771,3 +771,19 @@ main:has(.closing) + .site-footer { margin-top: 0; }
 @media (max-width: 720px) {
   .closing__actions .btn { flex: 1 1 auto; justify-content: center; }
 }
+
+/* Creator credit — the very last line on every page. Quiet, but legible
+   (faint on black measures 7.63:1, above the 4.5:1 body minimum). */
+.footer__credit {
+  margin: var(--s-6) 0 0;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-border);
+  font-family: var(--font-vintage);
+  font-size: var(--f--1);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-text-faint);
+  text-align: center;
+}
+.footer__credit a { color: var(--c-text-muted); text-decoration: none; border-bottom: 1px solid var(--c-border); }
+.footer__credit a:hover,
+.footer__credit a:focus-visible { color: var(--c-gold-light); border-bottom-color: var(--c-gold); }

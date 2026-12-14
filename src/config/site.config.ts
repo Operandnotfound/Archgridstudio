@@ -42,9 +42,9 @@ export const site = {
   tradingName: { value: 'ARCHGRID STUDIO', verified: true } as Verified<string>,
   city: { value: '__CONFIRM_CITY__', verified: false } as Verified<string>,
   address: { value: '__CONFIRM_ADDRESS__', verified: false } as Verified<string>,
-  phone: { value: '__CONFIRM_PHONE__', verified: false } as Verified<string>,
+  phone: { value: '+91-8796122271', verified: true } as Verified<string>,
   whatsapp: { value: '__CONFIRM_WHATSAPP__', verified: false } as Verified<string>,
-  email: { value: '__CONFIRM_EMAIL__', verified: false } as Verified<string>,
+  email: { value: 'info@archgridstudio.com', verified: true } as Verified<string>,
   businessHours: { value: '__CONFIRM_BUSINESS_HOURS__', verified: false } as Verified<string>,
   gstin: { value: '__CONFIRM_GSTIN__', verified: false } as Verified<string>,
   cin: { value: '__CONFIRM_CIN__', verified: false } as Verified<string>,
@@ -127,7 +127,7 @@ export const offeredServices = (): ServiceConfig[] => services.filter((s) => s.o
 export const contactChannels = () => {
   const channels: Array<{ kind: 'phone' | 'whatsapp' | 'email'; label: string; href: string }> = [];
   if (isVerified(site.phone)) {
-    channels.push({ kind: 'phone', label: site.phone.value, href: `tel:${site.phone.value.replace(/\s+/g, '')}` });
+    channels.push({ kind: 'phone', label: site.phone.value, href: `tel:${site.phone.value.replace(/[^\d+]/g, '')}` });
   }
   if (isVerified(site.whatsapp)) {
     const digits = site.whatsapp.value.replace(/\D/g, '');

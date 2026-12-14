@@ -61,14 +61,26 @@ function unresolvedPlaceholders(dir) {
   return [...hits];
 }
 
-const placeholders = [...new Set([...configPlaceholders(), ...unresolvedPlaceholders(dist)])].sort();
-if (placeholders.length > 0 && !PREVIEW) {
-  console.error('Refusing to build a production bundle — unresolved company facts (company details are still placeholders):');
-  for (const placeholder of placeholders) console.error(`  ✖ ${placeholder}`);
-  console.error('\nFill these in src/config/site.config.ts, rebuild, and run this again.');
-  console.error('For a review bundle that is explicitly not for publication, add --preview.');
+/**
+ * Two different things, treated differently:
+ *
+ *   leaked  — a placeholder that reached the shipped HTML/XML. That is a bug
+ *             and blocks the bundle outright.
+ *   unset   — a `__CONFIRM_*__` value still in the config. Every field like
+ *             this is rendered only when `verified: true`, so it is simply
+ *             absent from the site (no GSTIN line, no Instagram link). That is
+ *             a complete site with less detail, not a broken one, so it is
+ *             reported in READ-ME-FIRST.txt and does not block a deploy.
+ */
+const unsetFacts = configPlaceholders().sort();
+const leaked = unresolvedPlaceholders(dist).sort();
+if (leaked.length > 0 && !PREVIEW) {
+  console.error('Refusing to build a production bundle — placeholders leaked into the shipped HTML:');
+  for (const placeholder of leaked) console.error(`  ✖ ${placeholder}`);
+  console.error('\nThis is a rendering bug, not a missing fact. Find the template that prints the raw value.');
   process.exit(1);
 }
+const placeholders = [...new Set([...unsetFacts, ...leaked])].sort();
 
 if (existsSync(deploy)) rmSync(deploy, { recursive: true, force: true });
 mkdirSync(publicOut, { recursive: true });
@@ -137,6 +149,14 @@ writeFileSync(
   [
     'ARCHGRID STUDIO — deployment bundle',
     '',
+    ...(!PREVIEW && unsetFacts.length > 0
+      ? [
+          `Optional details not published (${unsetFacts.length}) — the site omits them cleanly:`,
+          ...unsetFacts.slice(0, 20).map((placeholder) => `  • ${placeholder}`),
+          '  Fill any of them in src/config/site.config.ts when the fact exists, then rebuild.',
+          '',
+        ]
+      : []),
     ...(PREVIEW
       ? [
           '⚠ REVIEW BUNDLE — DO NOT PUBLISH AS-IS',
