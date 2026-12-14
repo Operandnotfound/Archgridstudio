@@ -173,16 +173,17 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
         <a class="btn btn--ghost" href="/services/">All services</a>
       </div>
 
-      <div class="grid grid--3">
+      <!-- D-03: this grid is the accessible index the spiral links to, so the
+           ten services stay listed once — as titles, not as a second run of the
+           same summaries the spiral already shows. -->
+      <ul class="service-index" role="list">
         {spiralServices.map((service) => (
-          <article class="card reveal">
+          <li class="service-index__row reveal">
             <span class="card__index">{service.number}</span>
-            <h3 class="card__title"><a href={`/services/${service.slug}/`}>{service.title}</a></h3>
-            <p class="card__body">{service.summary}</p>
-            <span class="card__more">Explore service →</span>
-          </article>
+            <a class="service-index__link" href={`/services/${service.slug}/`}>{service.title}</a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
