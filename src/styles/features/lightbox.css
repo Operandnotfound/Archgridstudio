@@ -58,9 +58,3 @@
   .lightbox__nav { width: 44px; height: 44px; }
   .lightbox__inner { max-width: 100%; }
 }
-
-/* The static grid is the no-JS and crawlable copy of the gallery. Once the
-   carousel is running it is a second presentation of the same nine items, so it
-   steps aside (G-01) — the DOM keeps the content, only the pixels go. */
-html[data-tier='1'] .concept-grid,
-html[data-tier='2'] .concept-grid { display: none; }

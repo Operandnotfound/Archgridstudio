@@ -102,14 +102,35 @@ test.describe('consent', () => {
 });
 
 test.describe('design gallery', () => {
-  test('every image is labelled as an illustrative concept visual', async ({ page }) => {
+  test('every concept image carries the visible label', async ({ page }) => {
     await seed(page);
     await page.goto('/projects/');
-    const captions = page.locator('figcaption');
-    expect(await captions.count()).toBeGreaterThan(3);
-    const texts = await captions.allInnerTexts();
-    expect(texts.some((t) => /illustrative/i.test(t))).toBe(true);
+    // The label rides on the frame itself (the `.figure__label` pill), so it is
+    // present for every plate in every one of the four movements — not only for
+    // the ones that happen to have a figcaption.
+    const labels = page.locator('.gal .figure__label');
+    const frames = page.locator('.gal picture');
+    expect(await labels.count()).toBeGreaterThan(0);
+    expect(await labels.count()).toBe(await frames.count());
+    await expect(labels.first()).toBeVisible();
+    await expect(labels.first()).toHaveText(/illustrative concept visual/i);
     await expect(page.locator('main')).toContainText(/concept visual/i);
+  });
+
+  test('the strip loops and the wall opens the viewer', async ({ page }) => {
+    await seed(page);
+    await page.goto('/projects/');
+    // Duplicated exactly once, so a -50% lap lands on an identical frame.
+    const row = page.locator('[data-marquee-row]').first();
+    await expect(row).toHaveAttribute('data-loop', 'true');
+    const cells = await row.locator('.gal-strip__cell').count();
+    expect(cells % 2).toBe(0);
+
+    const card = page.locator('.gal-wall .gal-card [data-gallery-open]').first();
+    await card.click();
+    await expect(page.locator('.lightbox')).toHaveAttribute('data-open', 'true');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.lightbox')).toHaveAttribute('data-open', 'false');
   });
 
   test('lightbox opens with the keyboard and closes on Escape', async ({ page }) => {

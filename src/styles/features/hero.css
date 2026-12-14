@@ -43,7 +43,6 @@ html[data-reduce-effects='true'] #webgl-stage { display: none; }
   .spiral__stage { width: min(680px, 90vw); height: min(64svh, 560px); }
   .spiral__desc { font-size: var(--f-0); max-width: 46ch; }
   .zerog__object { max-width: 26vw; }
-  .gallery__item { width: clamp(240px, 42vw, 380px); }
 }
 
 .hero__title {

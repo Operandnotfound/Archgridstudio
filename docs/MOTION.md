@@ -112,3 +112,61 @@ A5  PASS  no `transition: all`, no layout properties in a transition 0 violation
 Frame timing on a mid-range phone is unmeasured. `npm run sweep` needs Chromium,
 which this workspace does not have, so the honest statement is: the properties
 are right and the gate enforces them; the frame rate is unconfirmed.
+
+## Design Gallery rebuild (2026-12-14) — four movements, no physics
+
+The old infinite carousel is gone. It moved a track with hand-written pointer
+maths, inertia and wheel handling, and it had three failure modes the owner hit
+in one afternoon: in the reduced tier it collapsed to a tall empty box with a
+stranded focus ring, in the middle it could refuse to scroll at all, and the
+"all concept visuals" grid that should have carried the page was `display:none`
+for every visitor with WebGL — a heading over an empty section.
+
+The replacement is four blocks, each with one job and one technique:
+
+| Movement | Effect | Technique | Falls back to |
+| --- | --- | --- | --- |
+| Drop | three plates fall in and settle | `transform` + `opacity`, staggered by `--i` | shown immediately |
+| Wall | portfolio zoom, dimmed siblings, gold sweep | `scale()` on the picture, `opacity` on the sibling, one translated gradient | static grid, no dimming |
+| Strip | infinite two-row loop behind a lifting curtain | CSS `animation` on `translateX` over a row cloned exactly once | native horizontal scroller |
+| Slices | vertical blades lift off two detail studies | `translateY` per blade, `--k` stagger, picture settles from `scale(1.06)` | picture shown, no blades |
+
+**Why CSS owns the strip.** A marquee is predetermined motion: it must keep
+running while the main thread is busy, and it must be pausable. A CSS animation
+does both and cannot leak an rAF loop. The lap duration is *derived*, not fixed —
+`lapSeconds(halfWidth)` in `src/lib/marquee.ts`, tested in
+`tests/unit/marquee.test.mjs` — because a fixed duration makes a wide row sprint
+and a narrow row crawl. Measured on the nine-study row: 3114px half-track →
+**82s** per lap at 38px/s.
+
+**Why the duplication is measured, not assumed.** `translateX(-50%)` is only
+seamless if the row is exactly two identical halves, and the glow only starts
+when the clone exists: `data-loop="true"` is written *after* cloning, and the
+animation is declared on that attribute. An un-cloned row never animates.
+
+**Why lazy loading was a bug here, not an optimisation.** The strip's pictures
+sit in a horizontally transformed row. Chromium's lazy-loading heuristic never
+sees them enter the viewport, so eighteen frames stayed blank — the strip read as
+an empty black band. They are authored `loading="eager"` (same nine cached files
+as the wall), and `Figure` gained an explicit `loading` prop rather than
+overloading `priority`.
+
+**The safety property.** Every hiding rule is written as
+`html.js[data-motion='full'] …` so the *absence* of JavaScript, motion or a
+working observer leaves the pictures visible. `initGalleryReveals` also adds
+`.is-in` to everything after five seconds regardless — a picture that arrives
+without its transition beats a picture that never arrives.
+
+### Verified in a real browser this time
+
+A sandboxed headless Chromium became available (npm `@sparticuz/chromium`, its
+AL2023 library bundle unpacked onto `LD_LIBRARY_PATH`), so the gallery and the
+spiral were measured rather than reasoned about:
+
+- strip: 18 cells, `data-loop="true"`, `--gal-dur: 82s`, mask computed, 0 page errors
+- reduced tier: `data-mode="static"`, 9 cells, `overflow-x: auto`, scrolls (491px after a 400px nudge)
+- reveals: 5/5 `[data-reveal]` reach `.is-in`; curtain and blades end at `translateY(-101%)`
+- images: 0 unloaded after one scroll pass (was 18 strip frames before the eager fix)
+- lightbox: click opens, Escape closes, Enter opens from the keyboard, focus returns to the opener
+- layout: no horizontal overflow on `/`, `/projects/`, `/about/`, `/services/` at 320–1920px
+- spiral: pins for 7200px of scroll, one station visible at a time, index 0 → 9, then unpins
