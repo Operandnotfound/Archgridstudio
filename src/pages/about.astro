@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingBand from '../components/ClosingBand.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Figure from '../components/Figure.astro';
 import Laurel from '../components/Laurel.astro';
@@ -205,6 +206,13 @@ const awards = trust.awards.filter((a) => a.verified);
       </div>
     </div>
   </section>
+  <ClosingBand
+    eyebrow="Next step"
+    heading="Meet the studio before you brief it."
+    body="A conversation is the fastest way to judge whether the way we work suits the way you build."
+    secondaryHref="/projects/"
+    secondaryLabel="See the gallery"
+  />
 </BaseLayout>
 
 <style>

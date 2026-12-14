@@ -20,6 +20,25 @@ const nav = [
 const offeredSlugs = new Set(offeredServices().map((s) => s.slug));
 const serviceLinks = services.filter((s) => offeredSlugs.has(s.slug));
 
+// Miller (chunk it) + Hick (fewer visible choices at once): ten links in one
+// flat column is a wall. Three named groups of at most four read as a menu.
+// Anything not listed falls into the last group, so a new service can never
+// disappear from the menu.
+const SERVICE_GROUPS: Array<{ label: string; slugs: string[] }> = [
+  { label: 'Design & build', slugs: ['interior-design-and-execution', 'wall-design-and-finishes', 'false-ceiling-and-electrical'] },
+  { label: 'Surfaces & joinery', slugs: ['tiles-and-flooring', 'epoxy-flooring', 'wooden-and-modular', 'aluminium-and-glass'] },
+  { label: 'Projects & systems', slugs: ['commercial-projects', 'residential-projects', 'hvac-solutions'] },
+];
+const groupedServices = SERVICE_GROUPS.map((group) => ({
+  label: group.label,
+  links: serviceLinks.filter((s) => group.slugs.includes(s.slug)),
+}));
+const grouped = new Set(groupedServices.flatMap((g) => g.links.map((l) => l.slug)));
+const leftovers = serviceLinks.filter((s) => !grouped.has(s.slug));
+if (leftovers.length) {
+  groupedServices[groupedServices.length - 1]!.links.push(...leftovers);
+}
+
 const isCurrent = (href: string) =>
   href === '/' ? currentPath === '/' : currentPath.startsWith(href);
 ---
@@ -58,15 +77,22 @@ const isCurrent = (href: string) =>
               {item.label}
               <svg width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" fill="none" stroke-width="1.2"/></svg>
             </a>
-            <ul class="menu glass" id="services-menu" data-menu-panel>
-              {serviceLinks.map((s) => (
-                <li>
-                  <a href={`/services/${s.slug}/`} aria-current={currentPath === `/services/${s.slug}/` ? 'page' : undefined}>
-                    {s.title}
-                  </a>
-                </li>
+            <div class="menu glass" id="services-menu" data-menu-panel>
+              {groupedServices.map((group) => (
+                <div class="menu__group">
+                  <p class="menu__label">{group.label}</p>
+                  <ul class="menu__list">
+                    {group.links.map((s) => (
+                      <li>
+                        <a href={`/services/${s.slug}/`} aria-current={currentPath === `/services/${s.slug}/` ? 'page' : undefined}>
+                          {s.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         ) : (
           <a class="nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>

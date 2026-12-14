@@ -245,6 +245,10 @@ blockquote {
 .text-center { text-align: center; }
 .text-balance { text-wrap: balance; }
 
+/* Editorial type rhythm: balanced headings, no orphans in body copy. */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+
 .eyebrow {
   display: inline-flex;
   align-items: center;

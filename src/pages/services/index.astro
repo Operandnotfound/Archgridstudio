@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Figure from '../../components/Figure.astro';
 import { services, clusters } from '../../data/services';
@@ -139,4 +140,11 @@ const jsonLd = graph([
       </div>
     </div>
   </section>
+  <ClosingBand
+    eyebrow="Next step"
+    heading="One coordination point for all ten."
+    body="Pick the service that is closest to your problem and we will map the rest of the scope around it."
+    secondaryHref="/process/"
+    secondaryLabel="How delivery runs"
+  />
 </BaseLayout>
