@@ -65,7 +65,7 @@ const preview = import.meta.env.PREVIEW === '1';
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
+    {!path.includes('404') && <link rel="canonical" href={url} />}
     {(noindex || preview) && <meta name="robots" content="noindex, nofollow" />}
     {!noindex && !preview && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
 

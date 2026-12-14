@@ -46,8 +46,9 @@ const EXTERNAL_HOSTS = /^(?:https?:\/\/)(?!archgridstudio\.com)[^"']*$/i;
  * failure not listed here, so a known defect can never hide a regression.
  */
 const KNOWN_BASELINE = new Map([
-  ['C05 /404.html', 'D-09 canonical of /404.html points at /404/ (fix R1)'],
-  ['C09 /projects/', 'D-10 gallery captions are JS-rendered, label absent from served HTML (fix R1)'],
+  // Empty on purpose. D-09 (404 canonical) and D-10 (JS-only gallery captions)
+  // were fixed in the revamp's R2; the entries are removed so a regression in
+  // either fails the gate instead of being absorbed.
 ]);
 
 /* ------------------------------------------------------------------ args */
@@ -336,6 +337,8 @@ function buildChecks(ctx) {
     const failures = [];
     const origins = new Set();
     for (const p of pages) {
+      // A 404 page must not advertise a canonical: it is not a resource.
+      if (p.route === '/404.html') continue;
       const canonical = linkHref(p.html, 'canonical');
       if (!canonical) {
         failures.push(`${p.route} has no canonical`);
