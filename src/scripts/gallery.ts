@@ -5,7 +5,14 @@
  */
 
 interface GalleryItem {
+  /** Largest JPEG variant — the fallback for a browser without srcset support. */
   src: string;
+  /** Complete srcsets built from src/data/images.json, not from filename math. */
+  avif: string;
+  webp: string;
+  jpg: string;
+  width: number;
+  height: number;
   alt: string;
   caption: string;
   service: string;
@@ -100,14 +107,15 @@ export function initGallery(): void {
     const item = activeItems[current];
     const img = imgOf();
     if (!item || !img) return;
-    // The source is 768px wide; offer the sizes that actually exist rather than
-    // declaring 1920 and letting the browser upscale (G-03).
-    img.src = item.src.replace('-768.jpg', '-768.jpg');
-    img.srcset = `${item.src.replace('-768.jpg', '-480.jpg')} 480w, ${item.src} 768w`;
-    img.sizes = '(max-width: 900px) 92vw, 920px';
+    // Every width listed in the manifest, straight from the build — the old
+    // version derived the 480w file by string-replacing `-768.jpg` and would
+    // have silently 404ed the day a filename changed.
+    img.src = item.src;
+    img.srcset = item.jpg;
+    img.sizes = '(max-width: 900px) 94vw, 900px';
     img.alt = item.alt;
-    img.width = 768;
-    img.height = 503;
+    img.width = item.width;
+    img.height = item.height;
     scale = 1;
     offsetX = 0;
     offsetY = 0;

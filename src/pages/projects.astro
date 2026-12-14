@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Figure from '../components/Figure.astro';
-import { imageUrl } from '../lib/images';
 import images from '../data/images.json';
 import { portfolio, site } from '../config/site.config';
 import { graph, organizationSchema, websiteSchema, breadcrumbSchema, canonical } from '../lib/seo';
@@ -25,13 +24,40 @@ const galleryItems = [
   { key: 'residential-exterior', caption: 'Residence at dusk', service: 'Residential projects', serviceHref: '/services/residential-projects/' },
 ];
 
-const items = galleryItems.map((item) => ({
-  src: imageUrl(item.key),
-  alt: (images as Record<string, { alt: string }>)[item.key]!.alt,
-  caption: `${item.caption} — illustrative concept visual`,
-  service: item.service,
-  serviceHref: item.serviceHref,
-}));
+type ManifestEntry = {
+  alt: string;
+  intrinsic: { width: number; height: number };
+  widths: number[];
+  sources: Record<string, { avif: string; webp: string; jpg: string }>;
+};
+
+/**
+ * The carousel used to derive its 480w variant by string-replacing `-768.jpg`,
+ * which silently breaks the day a filename changes. The manifest is the source
+ * of truth: every width that exists on disk is listed here, nothing is guessed,
+ * and the modern formats come along for free.
+ */
+const items = galleryItems.map((item) => {
+  const entry = (images as Record<string, ManifestEntry>)[item.key]!;
+  const widths = entry.widths;
+  const largest = widths[widths.length - 1] ?? 768;
+  const set = (ext: 'avif' | 'webp' | 'jpg'): string =>
+    widths.map((w) => `${entry.sources[String(w)]![ext]} ${w}w`).join(', ');
+  return {
+    alt: entry.alt,
+    caption: `${item.caption} — Illustrative concept visual`,
+    service: item.service,
+    serviceHref: item.serviceHref,
+    avif: set('avif'),
+    webp: set('webp'),
+    jpg: set('jpg'),
+    src: entry.sources[String(largest)]!.jpg,
+    width: largest,
+    height: Math.round(largest / (entry.intrinsic.width / entry.intrinsic.height)),
+  };
+});
+
+const CAROUSEL_SIZES = '(max-width: 720px) 82vw, (max-width: 1200px) 42vw, 460px';
 
 // `_template` documents the schema and stays in the collection so the folder is
 // never empty; it is excluded here and, independently, by its own flags.
@@ -83,7 +109,20 @@ const jsonLd = graph([
           <div class="gallery__track">
             {items.map((item, i) => (
               <div class="gallery__item">
-                <img src={item.src} alt={item.alt} width="768" height="503" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                <picture>
+                  <source type="image/avif" srcset={item.avif} sizes={CAROUSEL_SIZES} />
+                  <source type="image/webp" srcset={item.webp} sizes={CAROUSEL_SIZES} />
+                  <img
+                    src={item.src}
+                    srcset={item.jpg}
+                    sizes={CAROUSEL_SIZES}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    loading={i < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </picture>
                 <button type="button" data-gallery-open={i} aria-label={`Open ${item.alt} — illustrative concept visual`}></button>
                 <span class="gallery__cap">Concept {String(i + 1).padStart(2, '0')} · Illustrative concept visual</span>
               </div>

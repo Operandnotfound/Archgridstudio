@@ -1,0 +1,55 @@
+/* ---- Zero-G Studio ------------------------------------------------------- */
+.zerog {
+  position: relative;
+  height: clamp(440px, 70svh, 720px);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-border);
+  background:
+    radial-gradient(circle at 30% 20%, rgb(79 127 115 / 0.12), transparent 55%),
+    radial-gradient(circle at 72% 76%, rgb(185 142 62 / 0.1), transparent 58%),
+    var(--c-bg-sunken);
+  overflow: hidden;
+  touch-action: none;
+}
+.zerog__toolbar { position: absolute; top: var(--s-4); left: var(--s-4); right: var(--s-4); display: flex; justify-content: space-between; gap: var(--s-3); z-index: var(--z-stage); pointer-events: none; }
+.zerog__hint { font-family: var(--font-vintage); font-size: var(--f--1); color: var(--c-stone); letter-spacing: var(--ls-wide); }
+.zerog__object {
+  position: absolute;
+  top: 50%; left: 50%;
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  min-height: 40px;
+  border-radius: var(--r-pill);
+  background: var(--glass-bg-strong);
+  border: 1px solid rgb(217 180 95 / 0.3);
+  color: var(--c-warm-white);
+  font-size: var(--f-0);
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
+  box-shadow: var(--sh-sm);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.zerog__object[data-kind='swatch'] { width: 52px; height: 52px; padding: 0; border-radius: var(--r-md); }
+.zerog__object[data-kind='leaf'] { padding: 0; background: transparent; border: 0; box-shadow: none; }
+.zerog__object[data-kind='leaf'] svg { width: 46px; height: 46px; color: var(--c-verd); opacity: 0.85; }
+.zerog__object:active { cursor: grabbing; }
+.zerog__object.is-lifted { z-index: var(--z-lift); box-shadow: var(--sh-gold); }
+.zerog__fact {
+  position: absolute;
+  left: 0; right: 0; margin-inline: auto;
+  bottom: var(--s-5);
+  width: min(560px, calc(100% - var(--s-8)));
+  padding: var(--s-4) var(--s-5);
+  z-index: var(--z-fact);
+  font-size: var(--f-0);
+  color: var(--c-text-muted);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--d-base) var(--ease-out), transform var(--d-base) var(--ease-out);
+}
+.zerog__fact[data-show='true'] { opacity: 1; transform: none; }
+html[data-motion='reduced'] .zerog { height: auto; min-height: 320px; padding: var(--s-6) var(--s-5) 96px; touch-action: auto; }
+html[data-motion='reduced'] .zerog__object { position: static; display: inline-flex; margin: var(--s-2); transform: none !important; }
+html[data-motion='reduced'] .zerog__stage { display: flex; flex-wrap: wrap; justify-content: center; padding-top: 56px; }

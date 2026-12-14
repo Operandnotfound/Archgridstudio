@@ -1,0 +1,27 @@
+/* ---- View transitions + gold wipe ---------------------------------------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out 320ms var(--ease-out) both; }
+::view-transition-new(root) { animation: vt-in 420ms var(--ease-out) both; }
+@keyframes vt-out { to { opacity: 0; transform: scale(0.995); } }
+@keyframes vt-in { from { opacity: 0; transform: scale(1.005); } }
+
+.gold-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-wipe);
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 0%, rgb(185 142 62 / 0.0) 34%, rgb(217 180 95 / 0.55) 50%, rgb(185 142 62 / 0) 66%, transparent 100%);
+  background-size: 260% 100%;
+  background-position: 140% 0;
+  opacity: 0;
+}
+html[data-transition='wipe'] .gold-wipe { animation: gold-sweep 620ms var(--ease-in-out) forwards; }
+@keyframes gold-sweep {
+  0% { opacity: 0; background-position: 140% 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; background-position: -40% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold-wipe, ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}

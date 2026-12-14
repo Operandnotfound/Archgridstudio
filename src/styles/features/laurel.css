@@ -1,0 +1,5 @@
+/* ---- Laurel ornament ----------------------------------------------------- */
+.laurel { display: inline-block; color: var(--c-gold); opacity: 0.85; }
+.laurel svg { width: 100%; height: auto; }
+.laurel path { stroke-dasharray: var(--len, 300); stroke-dashoffset: var(--len, 300); }
+.laurel.is-grown path { transition: stroke-dashoffset 1.6s var(--ease-out); stroke-dashoffset: 0; }
