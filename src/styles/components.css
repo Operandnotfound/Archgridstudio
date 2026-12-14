@@ -198,7 +198,7 @@
   color: var(--c-warm-white);
   flex: none;
 }
-.brand__mark { width: 30px; height: 30px; color: var(--c-gold); flex: none; }
+.brand__mark { width: 30px; height: 30px; object-fit: contain; color: var(--c-gold); flex: none; }
 .brand__name {
   font-family: var(--font-body);
   font-size: var(--f-0);

@@ -104,6 +104,7 @@ Append one row per phase. Never rewrite earlier rows.
 | R0.2 | `7bafc69` | V1 reduce-effects selector qualified | unchanged | `git revert 7bafc69` |
 | R0.3 | `c969f40` | chat root attribute collision removed | unchanged | `git revert c969f40` |
 | R0.4 | `9ba1d4f` | Phase 0 guards: css, selectors, geometry, contract extension | guards 0 violations, contract 0 failing | `git revert 9ba1d4f` |
+| BRAND | (this commit) | supplied logo embedded everywhere from one master | verify exit 0, spec 40/40, axe 0 | `git revert <sha>` |
 
 ## Reproduce the lock
 

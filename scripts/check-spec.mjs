@@ -468,6 +468,14 @@ check('SEO-6', 'Images carry dimensions, loading behaviour and honest alt text',
     for (const img of d.querySelectorAll('img')) {
       images += 1;
       const alt = img.getAttribute('alt') ?? '';
+      const decorative = img.getAttribute('aria-hidden') === 'true';
+      // A decorative image (the brand mark inside a labelled link) must carry an
+      // empty alt, never an invented one. Everything else needs a real sentence.
+      if (decorative) {
+        assert(alt === '', `${relative(dist, file)}: decorative image needs alt=""`);
+        assert(img.getAttribute('width') && img.getAttribute('height'), `${relative(dist, file)}: missing width/height`);
+        continue;
+      }
       assert(alt.length >= 12 && alt.length <= 180, `${relative(dist, file)}: alt "${alt}"`);
       assert(!alt.includes(';'), `${relative(dist, file)}: alt reads as a list`);
       assert(img.getAttribute('width') && img.getAttribute('height'), `${relative(dist, file)}: missing width/height`);

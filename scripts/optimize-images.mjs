@@ -139,46 +139,13 @@ async function main() {
 
   writeFileSync(join(root, 'src/data/images.json'), JSON.stringify(manifest, null, 2) + '\n');
 
-  /* ---- Brand assets ------------------------------------------------------ */
-  const brandDir = join(root, 'public/images/brand');
-  mkdirSync(brandDir, { recursive: true });
-  const mark = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-    <rect width="512" height="512" rx="96" fill="#0B0B0C"/>
-    <g transform="translate(106 106) scale(7.5)" fill="none" stroke="#D9B45F" stroke-width="1.1">
-      <path d="M20 3.5 36 12.5v15L20 36.5 4 27.5v-15L20 3.5Z"/>
-      <path d="M20 10.5v19M12.5 15.5 20 20l7.5-4.5M12.5 24.5 20 20l7.5 4.5" stroke-width="0.9" opacity="0.8"/>
-      <circle cx="20" cy="20" r="1.6" fill="#D9B45F"/>
-    </g>
-  </svg>`;
-  await sharp(Buffer.from(mark)).png().toFile(join(brandDir, 'archgrid-mark.png'));
-  await sharp(Buffer.from(mark)).resize(180, 180).png().toFile(join(brandDir, 'apple-touch-icon.png'));
-  writeFileSync(join(root, 'public/favicon.svg'), mark);
-
-  /* ---- Open Graph (1200×630) --------------------------------------------- */
-  const ogDir = join(root, 'public/images/og');
-  mkdirSync(ogDir, { recursive: true });
-  const heroPath = join(srcDir, 'living-room.jpg');
-  const ogBase = existsSync(heroPath)
-    ? await sharp(heroPath).resize(1200, 630, { fit: 'cover', position: 'centre' }).modulate({ brightness: 0.42, saturation: 0.7 }).toBuffer()
-    : await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#0B0B0C' } }).png().toBuffer();
-
-  const overlay = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-    <defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0B0B0C" stop-opacity="0.92"/><stop offset="0.7" stop-color="#0B0B0C" stop-opacity="0.55"/><stop offset="1" stop-color="#0B0B0C" stop-opacity="0.18"/>
-    </linearGradient></defs>
-    <rect width="1200" height="630" fill="url(#f)"/>
-    <g stroke="#D9B45F" stroke-opacity="0.55" fill="none" stroke-width="1.4">
-      <rect x="48" y="48" width="1104" height="534"/><path d="M48 120h1104"/>
-    </g>
-    <text x="96" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="74" fill="#F6F1E7" letter-spacing="2">ARCHGRID STUDIO</text>
-    <text x="96" y="356" font-family="Georgia, serif" font-size="30" fill="#D9B45F" letter-spacing="1">Designing Spaces. Creating Experiences.</text>
-    <text x="96" y="516" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#BDB2A0" letter-spacing="3">ARCHITECTURE · INTERIORS · COORDINATED EXECUTION</text>
-  </svg>`;
-
-  await sharp(ogBase)
-    .composite([{ input: Buffer.from(overlay), top: 0, left: 0 }])
-    .jpeg({ quality: 84, mozjpeg: true })
-    .toFile(join(ogDir, 'archgrid-studio.jpg'));
+  /* ---- Brand assets ------------------------------------------------------
+   * The lockup, social card, favicons and app icons belong to a single master
+   * file, public/images/source/brand-logo.png, and are derived by
+   * scripts/brand-assets.mjs (`npm run brand`). They are deliberately not
+   * written here so an image optimisation pass cannot overwrite the real logo
+   * with a drawn placeholder.
+   */
 
   // A small transparent 1×1 gif-free placeholder is not needed: LQIP is a data URI.
 

@@ -398,6 +398,9 @@ function buildChecks(ctx) {
     for (const p of pages) {
       const marks = [...p.html.matchAll(/<img\b[^>]*>/gi)];
       marks.forEach((m, i) => {
+        // Only the nine concept visuals carry the label; brand marks are
+        // decorative and belong to the header, footer and share card.
+        if (!(attrOf(m[0], 'src') || '').includes('/images/generated/')) return;
         const start = (m.index ?? 0) + m[0].length;
         const end = i + 1 < marks.length ? (marks[i + 1].index ?? p.html.length) : p.html.length;
         const visible = stripTags(p.html.slice(start, end));

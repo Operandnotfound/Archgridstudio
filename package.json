@@ -37,7 +37,8 @@
     "guard:css": "node scripts/guard-css.mjs",
     "guard:selectors": "node scripts/guard-selectors.mjs",
     "geometry": "node scripts/geometry-report.mjs",
-    "geometry:shots": "node scripts/geometry-report.mjs --shots"
+    "geometry:shots": "node scripts/geometry-report.mjs --shots",
+    "brand": "node scripts/brand-assets.mjs"
   },
   "engines": {
     "node": ">=22.12",

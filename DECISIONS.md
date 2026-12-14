@@ -479,3 +479,47 @@ here — the owner runs it and pastes the JSON.
 contract between the build and the HTML audit; `npm run build:pages` runs
 guard-css and the sub-path contract before anything is uploaded, so a regression
 cannot reach the live preview.
+
+## D42. One master file owns every brand surface
+The supplied logo arrived as a 490×470 raster lockup on a dark background
+(`#2A2F32`), not a transparent vector. Rather than hand-place it in the header
+and leave the rest of the brand inconsistent, `scripts/brand-assets.mjs` derives
+every surface from that single master, `public/images/source/brand-logo.png`:
+
+1. **Keyed, not cropped square.** The background is removed by mapping luminance
+   to alpha with a smoothstep between 58 and 120, so the gold keeps its
+   antialiasing and the mark sits on ink, on glass and in a browser tab without a
+   grey rectangle behind it.
+2. **Split by measured bands, not guesswork.** The script scans row occupancy to
+   find the artwork bands — mark 46–290, ARCHGRID 316–362, STUDIO 378–403,
+   tagline 421–432 — then trims each crop to its own bounding box.
+3. **Six outputs, all reproducible:** `logo-mark.png` (512, 58 KB),
+   `logo-mark-192` / `logo-mark-96` for 2x and 3x header rendering,
+   `archgrid-mark.png` + `archgrid-mark-192.png` (mark on an ink tile for the
+   manifest and JSON-LD), `apple-touch-icon.png` (180), `favicon-32/16.png`,
+   a self-contained `favicon.svg` with the 64px mark embedded as a data URI
+   (5 KB), and a 1200×630 social card (40 KB, down from 64 KB) built from the
+   lockup over a faint gold grid.
+4. **Two owners would drift.** `scripts/optimize-images.mjs` used to draw the
+   brand mark and OG card from a hard-coded SVG. That block is deleted and
+   replaced with a pointer to `npm run brand`, so an image-optimisation pass can
+   never overwrite the real logo with a placeholder.
+5. **Placement:** header and footer mark on all 33 pages — decorative, so
+   `alt=""` with `aria-hidden="true"` and the accessible name stays on the link
+   ("ARCHGRID STUDIO — home"); the wordmark remains real text, because an image
+   of a word is worse for screens, search and translation than the word. Tab
+   icon, home-screen icon and social card all carry the supplied artwork.
+
+**Two rules adjusted, deliberately, both recorded here:**
+- `check-spec` SEO-6 required every `<img>` alt to be 12–180 characters. That is
+  wrong for a decorative image: WCAG requires an empty alt so assistive tech
+  skips it. The check now requires `alt=""` **and** `aria-hidden="true"` for
+  decorative images and keeps the strict rule for everything else.
+- `baseline-contract` C09 applied the "Illustrative concept visual" label rule to
+  every image. It now applies to the nine concept visuals under
+  `/images/generated/`; brand marks are not concept imagery and must not be
+  labelled as such.
+
+Header mark stays at 30px with a 2x source rather than growing to 36px: the
+brief's first rule is not to break what already works, and the header rhythm is
+measured and accepted.
