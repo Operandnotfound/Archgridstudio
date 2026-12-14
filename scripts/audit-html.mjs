@@ -72,7 +72,9 @@ for (const file of pages) {
 
   const canonicalTag = html.match(/<link rel="canonical" href="([^"]+)"/);
   const noindex = /<meta name="robots" content="noindex/.test(html);
-  if (!canonicalTag) pageIssues.push('missing canonical');
+  // A 404 page is not a resource: it must not advertise a canonical (D-09).
+  const is404 = /(^|\/)404(\.html)?$/.test(file);
+  if (!canonicalTag && !is404) pageIssues.push('missing canonical');
   if (!noindex && canonicalTag && !canonicalTag[1].startsWith('https://archgridstudio.com')) {
     pageIssues.push('canonical is not absolute HTTPS');
   }

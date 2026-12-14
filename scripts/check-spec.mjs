@@ -390,7 +390,10 @@ check('SEO-1', 'Every page has one H1, a unique title and description, canonical
     assert(title.length > 0 && title.length <= 65, `${url}: title is ${title.length} chars`);
     const desc = d.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
     assert(desc.length >= 70 && desc.length <= 175, `${url}: description is ${desc.length} chars`);
-    assert(d.querySelector('link[rel="canonical"]'), `${url}: no canonical`);
+    // A 404 page is not a resource and must not advertise a canonical (D-09).
+    if (!/(^|\/)404(\.html)?$/.test(url)) {
+      assert(d.querySelector('link[rel="canonical"]'), `${url}: no canonical`);
+    }
     assert(d.querySelector('meta[property="og:title"]'), `${url}: no og:title`);
     assert(d.querySelector('meta[name="twitter:card"]'), `${url}: no twitter card`);
     if (!/noindex/.test(d.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '')) {
