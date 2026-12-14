@@ -141,6 +141,25 @@ export async function initSpiral(): Promise<void> {
     );
   });
 
+  // T-01: the pin length is measured in pixels. A rotation, a resize or a font
+  // swap changes both the viewport and the layout, so re-measure instead of
+  // trusting the values captured on first paint.
+  let refreshFrame = 0;
+  const refresh = (): void => {
+    if (refreshFrame) return;
+    refreshFrame = window.requestAnimationFrame(() => {
+      refreshFrame = 0;
+      ScrollTrigger.refresh();
+      paint(index, true);
+    });
+  };
+  window.addEventListener('resize', refresh, { passive: true });
+  window.addEventListener('orientationchange', refresh, { passive: true });
+  window.addEventListener('load', refresh, { once: true });
+  if (document.fonts && 'ready' in document.fonts) {
+    void document.fonts.ready.then(refresh).catch(() => undefined);
+  }
+
   prevBtn?.addEventListener('click', () => goTo(index - 1));
   nextBtn?.addEventListener('click', () => goTo(index + 1));
 
@@ -164,6 +183,9 @@ export async function initSpiral(): Promise<void> {
   document.addEventListener(
     'astro:before-preparation',
     () => {
+      window.removeEventListener('resize', refresh);
+      window.removeEventListener('orientationchange', refresh);
+      if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
       ScrollTrigger.getAll().forEach((t) => t.kill());
       gsap.globalTimeline.clear();
     },

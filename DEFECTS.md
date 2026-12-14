@@ -1,6 +1,7 @@
 # DEFECTS.md — the revamp register
 
-One row per defect. **Nothing in this phase was fixed.** Every claim cites source
+One row per defect. Nothing in this file was fixed *in R1*; the R2 ledger at
+its foot records what has since been fixed, with commits. Every claim cites source
 that was read, or says `UNCONFIRMED` and names the measurement that would prove it.
 Severity: **blocker** = breaks a flow or the layout at a real size; **major** =
 clearly poor but usable; **minor** = polish.
@@ -93,3 +94,34 @@ changefreq/priority/'build-stamp lastmod'.
 | A-01 | a screenshot of one article page | owner | identity confirmed in one line |
 | D-06 | console output plus a phone recording of the spiral and a route change | owner | cause named |
 | D-07 | 250-utterance evaluation harness | to be written in R3 of the chatbot work | top-1 ≥ 90% on held-out |
+
+---
+
+## R2 ledger — what the revamp has since fixed
+
+Commits on `main`: `7fe3348` (responsive), `88de42a` (gallery), `8d42eff`
+(articles), `23051ad` (gates). `npm run verify` exit 0, contract 22/22 clean.
+
+| ID | State | Evidence |
+| --- | --- | --- |
+| T-01 | fixed (code) | one pin owner: `.spiral` 320vh spacer and `.spiral__pin` sticky removed; ScrollTrigger pins alone. Spiral *rebuild on resize* is still owed — see below |
+| T-02 | fixed | `min-width: 0` on `.grid`, `.footer__grid`, `.page-hero__grid`, `.split`, `.rail` children |
+| T-03 | fixed | consent banner and chat panel sized `min(…, calc(100% - var(--s-6/8)))`; guard A3 passes |
+| T-04 | fixed | dropdown `min-width: min(320px, calc(100vw - var(--s-6)))` |
+| T-05 | open | minor; fixed target sizing on the carousel arrows only |
+| T-06 | fixed | new `@media (min-width: 721px) and (max-width: 1023px)` band in `features.css` |
+| G-01 | fixed | static collage grid hidden at tiers 1–2, still in the DOM |
+| G-02 | fixed | prev/next with wrap-around |
+| G-03 | fixed | 480/768 srcset + `sizes`; the nine `-480.jpg` files exist on disk |
+| G-04 | fixed | zoom to `naturalWidth/clientWidth`, ≤3×, pointer pan |
+| G-05 | fixed | "Image n of 9" in a live region |
+| G-06 | fixed | captions name the image and label it "Illustrative concept visual" |
+| A-01 | fixed | identical closing panel replaced by a per-article decisions block |
+| A-02 | fixed | 10/10 articles render distinct blocks (hash of served HTML) |
+| A-03 | fixed | reading-progress bar + drop cap |
+| D-09 | fixed | 404 emits no canonical; C05 exempts it explicitly |
+| D-10 | fixed | label text server-rendered; the baseline allowlist is now empty |
+| D-03, D-06, D-07, D-08 | open | D-03 needs the services copy decision; D-06/D-07 need a device/console/recording |
+
+Still owed for T-01: a `gsap.matchMedia` rebuild and `ScrollTrigger.refresh()`
+after fonts and images settle, so rotation does not leave a stale pin.
