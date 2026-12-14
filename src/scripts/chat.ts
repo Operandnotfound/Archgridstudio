@@ -40,7 +40,9 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string): 
 }
 
 export function initChat(): void {
-  const shell = document.querySelector<HTMLElement>('[data-chat]');
+  // Qualified: <html> also carries data-chat-state while the panel is open, and a
+  // bare [data-chat] would match the root element first on any re-initialisation.
+  const shell = document.querySelector<HTMLElement>('.chat-shell[data-chat]');
   if (!shell) return;
 
   const launcher = shell.querySelector<HTMLButtonElement>('[data-chat-launcher]');
@@ -226,7 +228,7 @@ export function initChat(): void {
       panel.dataset.open = 'true';
     });
     launcher.setAttribute('aria-expanded', 'true');
-    document.documentElement.dataset.chat = 'open';
+    document.documentElement.dataset.chatState = 'open';
     void start();
     window.setTimeout(() => input.focus(), 180);
   };
@@ -234,7 +236,7 @@ export function initChat(): void {
   const close = (): void => {
     panel.dataset.open = 'false';
     launcher.setAttribute('aria-expanded', 'false');
-    document.documentElement.dataset.chat = 'closed';
+    document.documentElement.dataset.chatState = 'closed';
     window.setTimeout(() => {
       panel.hidden = true;
     }, 240);
