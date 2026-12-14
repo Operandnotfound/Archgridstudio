@@ -287,7 +287,7 @@ html[data-tier='0'] .gallery__item { scroll-snap-align: center; }
   overflow: hidden;
   touch-action: none;
 }
-.zerog__toolbar { position: absolute; top: var(--s-4); left: var(--s-4); right: var(--s-4); display: flex; justify-content: space-between; gap: var(--s-3); z-index: 2; pointer-events: none; }
+.zerog__toolbar { position: absolute; top: var(--s-4); left: var(--s-4); right: var(--s-4); display: flex; justify-content: space-between; gap: var(--s-3); z-index: var(--z-stage); pointer-events: none; }
 .zerog__hint { font-family: var(--font-vintage); font-size: var(--f--1); color: var(--c-stone); letter-spacing: var(--ls-wide); }
 .zerog__object {
   position: absolute;
@@ -311,14 +311,14 @@ html[data-tier='0'] .gallery__item { scroll-snap-align: center; }
 .zerog__object[data-kind='leaf'] { padding: 0; background: transparent; border: 0; box-shadow: none; }
 .zerog__object[data-kind='leaf'] svg { width: 46px; height: 46px; color: var(--c-verd); opacity: 0.85; }
 .zerog__object:active { cursor: grabbing; }
-.zerog__object.is-lifted { z-index: 5; box-shadow: var(--sh-gold); }
+.zerog__object.is-lifted { z-index: var(--z-lift); box-shadow: var(--sh-gold); }
 .zerog__fact {
   position: absolute;
-  left: 50%; bottom: var(--s-5);
-  translate: -50% 0;
+  left: 0; right: 0; margin-inline: auto;
+  bottom: var(--s-5);
   width: min(560px, calc(100% - var(--s-8)));
   padding: var(--s-4) var(--s-5);
-  z-index: 3;
+  z-index: var(--z-fact);
   font-size: var(--f-0);
   color: var(--c-text-muted);
   opacity: 0;
@@ -561,7 +561,7 @@ html[data-preview='true'] .preview-badge[hidden] { display: none; }
 .gold-wipe {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: var(--z-wipe);
   pointer-events: none;
   background: linear-gradient(115deg, transparent 0%, rgb(185 142 62 / 0.0) 34%, rgb(217 180 95 / 0.55) 50%, rgb(185 142 62 / 0) 66%, transparent 100%);
   background-size: 260% 100%;
@@ -810,7 +810,7 @@ html[data-transition='wipe'] .gold-wipe { animation: gold-sweep 620ms var(--ease
   left: var(--s-4);
   right: calc(var(--s-4) + 72px); /* clears the chat launcher */
   bottom: calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
-  z-index: 60;
+  z-index: var(--z-sticky-cta);
   display: grid;
   gap: 2px;
   padding: 12px 16px;
@@ -835,7 +835,7 @@ html[data-transition='wipe'] .gold-wipe { animation: gold-sweep 620ms var(--ease
 }
 
 .sticky-cta__sub {
-  font-size: 0.6875rem;
+  font-size: var(--f--1);
   color: var(--c-text-faint);
   overflow: hidden;
   text-overflow: ellipsis;
