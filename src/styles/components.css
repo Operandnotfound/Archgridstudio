@@ -539,6 +539,10 @@
 
 /* Figure with honest labelling */
 .figure { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-md); background: var(--c-black-3); }
+/* `picture` is display:block with height:auto from the reset, so the img's
+   height:100% had no definite parent to resolve against and every cropped
+   figure quietly fell back to the source ratio. */
+.figure picture { height: 100%; }
 .figure img { width: 100%; height: 100%; object-fit: cover; }
 .figure__label {
   position: absolute;
@@ -563,6 +567,11 @@
 .ratio-4-3 { aspect-ratio: 4 / 3; }
 .ratio-3-2 { aspect-ratio: 3 / 2; }
 .ratio-1-1 { aspect-ratio: 1 / 1; }
+/* Both of these are offered by <Figure ratio> and were never styled, so the
+   frame silently fell back to the source image's own ratio: a "21:9" banner on
+   the home page and the thank-you page rendered at 3:2. */
+.ratio-4-5 { aspect-ratio: 4 / 5; }
+.ratio-21-9 { aspect-ratio: 21 / 9; }
 
 /* ---- FAQ (details/summary, works without JS) ------------------------------ */
 .faq { border-top: 1px solid var(--c-border); }

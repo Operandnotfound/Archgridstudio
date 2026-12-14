@@ -150,9 +150,17 @@ function initGalleryReveals(): void {
   items.forEach((el) => io.observe(el));
 
   // Belt and braces: a picture that never arrives is worse than a picture that
-  // arrives without its transition. If the observer has not fired for a block
-  // within five seconds, show it anyway.
-  window.setTimeout(() => items.forEach(show), 5000);
+  // arrives without its transition. This sweep only reveals what is already on
+  // screen — revealing the whole page on a timer would open every curtain long
+  // before the reader walked through it.
+  const sweep = (): void => {
+    for (const el of items) {
+      if (el.classList.contains('is-in')) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) show(el);
+    }
+  };
+  window.setInterval(sweep, 1500);
 }
 
 export function initGallery(): void {

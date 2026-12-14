@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Figure from '../components/Figure.astro';
 import images from '../data/images.json';
-import { buildSrcset } from '../lib/srcset';
+import { studyItems, type ManifestEntry } from '../lib/studies';
 import { portfolio, site } from '../config/site.config';
 import { graph, organizationSchema, websiteSchema, breadcrumbSchema, canonical } from '../lib/seo';
 import { getCollection } from 'astro:content';
@@ -13,56 +13,14 @@ const crumbs = [
   { label: 'Projects', href: '/projects/' },
 ];
 
-/**
- * The nine studies, in narrative order. `title` is the short name used on the
- * drop plates and the looping strip; `caption` is the full sentence used on the
- * wall and in the viewer's caption bar.
- */
-const studies = [
-  { key: 'living-room', title: 'Living space', caption: 'Living space with a fluted feature wall and a sculpted ring light', service: 'Interior design and execution', serviceHref: '/services/interior-design-and-execution/' },
-  { key: 'ceiling-lighting', title: 'Ceiling light', caption: 'Ceiling detail with concealed cove lighting', service: 'False ceiling and electrical', serviceHref: '/services/false-ceiling-and-electrical/' },
-  { key: 'modular-kitchen', title: 'Modular kitchen', caption: 'Modular kitchen with a stone island', service: 'Wooden and modular work', serviceHref: '/services/wooden-and-modular/' },
-  { key: 'office-interior', title: 'Workplace', caption: 'Open workplace with glazed meeting rooms', service: 'Commercial projects', serviceHref: '/services/commercial-projects/' },
-  { key: 'fluted-feature-wall', title: 'Fluted wall', caption: 'Fluted timber feature wall and console', service: 'Wall design and finishes', serviceHref: '/services/wall-design-and-finishes/' },
-  { key: 'epoxy-flooring', title: 'Epoxy floor', caption: 'Seamless metallic epoxy floor', service: 'Epoxy flooring', serviceHref: '/services/epoxy-flooring/' },
-  { key: 'glass-partition', title: 'Glass façade', caption: 'Glass office façade and partition', service: 'Aluminium and glass', serviceHref: '/services/aluminium-and-glass/' },
-  { key: 'stone-flooring', title: 'Stone floor', caption: 'Polished stone flooring in a lobby', service: 'Tiles and flooring', serviceHref: '/services/tiles-and-flooring/' },
-  { key: 'residential-exterior', title: 'Residence', caption: 'Residence at dusk', service: 'Residential projects', serviceHref: '/services/residential-projects/' },
-];
+// The nine studies live in src/lib/studies.ts — one description of keys,
+// captions and service links, tested without a browser and shared with the home
+// page's looping strip.
+const items = studyItems(images as Record<string, ManifestEntry>);
 
-type ManifestEntry = {
-  alt: string;
-  intrinsic: { width: number; height: number };
-  widths: number[];
-  sources: Record<string, { avif: string; webp: string; jpg: string }>;
-};
-
-/**
- * The carousel used to derive its 480w variant by string-replacing `-768.jpg`,
- * which silently breaks the day a filename changes. The manifest is the source
- * of truth: every width that exists on disk is listed here, nothing is guessed,
- * and the modern formats come along for free.
- */
-const items = studies.map((study) => {
-  const entry = (images as Record<string, ManifestEntry>)[study.key]!;
-  const widths = entry.widths;
-  const largest = widths[widths.length - 1] ?? 768;
-  const set = (ext: 'avif' | 'webp' | 'jpg'): string => buildSrcset(entry, ext);
-  return {
-    key: study.key,
-    title: study.title,
-    alt: entry.alt,
-    caption: `${study.caption} — Illustrative concept visual`,
-    service: study.service,
-    serviceHref: study.serviceHref,
-    avif: set('avif'),
-    webp: set('webp'),
-    jpg: set('jpg'),
-    src: entry.sources[String(largest)]!.jpg,
-    width: largest,
-    height: Math.round(largest / (entry.intrinsic.width / entry.intrinsic.height)),
-  };
-});
+// The viewer shows the caption *with* its concept label; the wall already
+// carries the label in the pill and in the fine print above each title.
+const viewerItems = items.map((item) => ({ ...item, caption: item.labelled }));
 
 const indexOf = (key: string): number => items.findIndex((item) => item.key === key);
 
@@ -136,7 +94,7 @@ const jsonLd = graph([
     contract; every `[data-gallery-open]` inside it opens the same nine studies,
     so no movement needs its own viewer.
   */}
-  <div class="gal" data-gallery data-items={JSON.stringify(items)}>
+  <div class="gal" data-gallery data-items={JSON.stringify(viewerItems)}>
 
     {/* 1 — drop: three plates fall in and settle. */}
     <section class="gal-drop" aria-label="Featured concept visuals" data-reveal>
@@ -195,7 +153,7 @@ const jsonLd = graph([
               </div>
               <div class="gal-card__body">
                 <p class="vintage-label" style="margin:0">Concept {String(i + 1).padStart(2, '0')}</p>
-                <h3 class="gal-card__title">{item.caption.replace(' — Illustrative concept visual', '')}</h3>
+                <h3 class="gal-card__title">{item.caption}</h3>
                 <a class="gal-card__more" href={item.serviceHref}>{item.service} →</a>
               </div>
             </li>
@@ -277,7 +235,7 @@ const jsonLd = graph([
               </div>
               <figcaption class="gal-slice__cap">
                 <span class="gal-drop__kicker">Concept {String(indexOf(item.key) + 1).padStart(2, '0')}</span>
-                {' '}{item.caption.replace(' — Illustrative concept visual', '')} ·{' '}
+                {' '}{item.caption} ·{' '}
                 <a href={item.serviceHref} class="gal-card__more" style="text-transform:none; letter-spacing:normal">
                   {item.service}
                 </a>

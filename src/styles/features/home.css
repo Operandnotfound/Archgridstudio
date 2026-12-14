@@ -1,14 +1,107 @@
-/* ---- Home service index (D-03) ------------------------------------------- */
+/* ---- Home page ----------------------------------------------------------
+   Four laws in the markup, four movements in the stylesheet.
+
+   Hero drop and gallery curtain are load/scroll reveals, so — exactly as in the
+   gallery — every hiding rule is written as `html.js[data-motion='full'] …`.
+   No JavaScript, reduced motion, or the "Reduce effects" toggle leaves the page
+   fully visible. Nothing in the hero changes opacity, so the LCP text and plate
+   paint on the first frame.
+   ------------------------------------------------------------------------- */
+
+/* ---- 1 · Hero drop ------------------------------------------------------- */
+
+/* The text column settles from a few pixels below its final position. Transform
+   only: an opacity fade on the h1 would move Largest Contentful Paint. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js[data-motion='full'] .hero__eyebrow,
+  html.js[data-motion='full'] .hero__title,
+  html.js[data-motion='full'] .hero__lead,
+  html.js[data-motion='full'] .hero__actions,
+  html.js[data-motion='full'] .hero__meta {
+    animation: hero-settle 620ms var(--ease-out) both;
+  }
+  html.js[data-motion='full'] .hero__eyebrow { animation-delay: 0ms; }
+  html.js[data-motion='full'] .hero__title { animation-delay: 70ms; }
+  html.js[data-motion='full'] .hero__lead { animation-delay: 140ms; }
+  html.js[data-motion='full'] .hero__actions { animation-delay: 210ms; }
+  html.js[data-motion='full'] .hero__meta { animation-delay: 280ms; }
+
+  /* The plate drops from above and settles with a 4px overshoot. The wrapper
+     carries the drop; `.hero__frame` keeps its own perspective tilt (which is
+     removed below 940px, where a combined keyframe would re-introduce it). */
+  html.js[data-motion='full'] .hero__drop {
+    animation: hero-plate-drop 900ms var(--ease-out) both;
+    animation-delay: 120ms;
+  }
+
+  /* Sliced layers. Three banded slabs sit on the plate and leave one after
+     another, so the picture arrives in slices rather than as a single flat
+     object. `display: none` everywhere else: no JavaScript, reduced motion or
+     the "Reduce effects" toggle means no slabs exist at all. */
+  html.js[data-motion='full'] .hero__slices { display: grid; }
+
+  /* One pass of light across the plate as it lands — the gradient sweep, used
+     once, as an arrival rather than a hover. */
+  html.js[data-motion='full'] .hero__frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 34%, rgb(217 180 95 / 0.22) 48%, rgb(246 241 231 / 0.14) 52%, transparent 66%);
+    transform: translateX(-120%);
+    animation: hero-plate-sweep 1100ms var(--ease-out) 700ms both;
+  }
+}
+
+@keyframes hero-settle {
+  from { transform: translate3d(0, 16px, 0); }
+  to { transform: none; }
+}
+
+@keyframes hero-plate-drop {
+  0% { transform: translate3d(0, -34px, 0) scale(1.015); }
+  68% { transform: translate3d(0, 5px, 0) scale(1); }
+  100% { transform: none; }
+}
+
+@keyframes hero-plate-sweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* A hover lift on the hero plate would promise a click it does not have: the
+   plate is an image, not a control. It stays still after it lands. */
+
+/* ---- 2 · Services, chunked ---------------------------------------------- */
+.service-clusters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--s-8) var(--s-7);
+}
+.service-cluster__head { margin-bottom: var(--s-4); }
+.service-cluster__title {
+  font-family: var(--font-vintage);
+  font-size: var(--f-1);
+  font-weight: 400;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+  margin: 0;
+}
+.service-cluster__blurb {
+  margin: var(--s-2) 0 0;
+  font-size: var(--f--1);
+  line-height: var(--lh-normal);
+  color: var(--c-text-faint);
+}
 .service-index {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 0;
   border-top: 1px solid var(--c-border);
 }
 .service-index__row {
+  position: relative; /* the anchor for the stretched link below */
   display: flex;
   align-items: baseline;
   gap: var(--s-4);
@@ -24,3 +117,166 @@
 }
 .service-index__link:hover,
 .service-index__link:focus-visible { color: var(--c-gold-light); border-bottom-color: var(--c-gold); }
+/* Fitts: the whole row is the target, not the word. The link stretches over the
+   row it sits in — which is `position: relative` — so the hit area stops at the
+   hairline instead of covering the page behind it. */
+.service-index__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* A sweep of gold crosses the row under the pointer. Two properties, both
+   composited, and it doubles as the affordance: this row is the target. */
+.service-index__row {
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--d-hover) var(--ease-out);
+}
+.service-index__row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(185 142 62 / 0), rgb(185 142 62 / 0.14), rgb(185 142 62 / 0));
+  transform: translateX(-100%);
+  transition: transform 520ms var(--ease-out);
+}
+.service-index__row:hover::before,
+.service-index__row:focus-within::before { transform: translateX(0); }
+.service-index__row:hover { border-bottom-color: rgb(217 180 95 / 0.45); }
+@media (prefers-reduced-motion: reduce) {
+  .service-index__row::before { display: none; }
+}
+html[data-motion='reduced'] .service-index__row::before { display: none; }
+
+/* ---- 3 · Gallery teaser ------------------------------------------------- */
+.home-gallery__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: var(--s-7);
+}
+
+/* The featured plate: a single, large, unmissable target (von Restorff), and
+   the only thing on the page at 21:9. Hovering zooms the picture inside it. */
+.home-gallery__plate {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-border);
+  box-shadow: var(--sh-lg);
+  text-decoration: none;
+  transition: border-color var(--d-hover) var(--ease-out);
+}
+.home-gallery__plate:hover,
+.home-gallery__plate:focus-visible { border-color: rgb(217 180 95 / 0.5); }
+.home-gallery__plate:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.home-gallery__plate .figure { border-radius: 0; }
+/* The disclosure sits at the top of the plate like a gallery slate; the study
+   caption owns the bottom edge, so the two never collide. */
+.home-gallery__plate .figure__label { top: var(--s-4); bottom: auto; }
+.home-gallery__plate .figure img { transition: transform 900ms var(--ease-out); }
+.home-gallery__plate:hover .figure img,
+.home-gallery__plate:focus-visible .figure img { transform: scale(1.04); }
+.home-gallery__plate .gal-sweep {
+  transform: translateX(-115%);
+  transition: transform 900ms var(--ease-out);
+}
+.home-gallery__plate:hover .gal-sweep,
+.home-gallery__plate:focus-visible .gal-sweep { transform: translateX(115%); }
+
+.home-gallery__cap {
+  position: absolute;
+  left: var(--s-4);
+  bottom: var(--s-4);
+  right: var(--s-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  background: rgb(11 11 12 / 0.72);
+  border: 1px solid rgb(217 180 95 / 0.28);
+  border-radius: var(--r-sm);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--c-text-muted);
+  font-size: var(--f--1);
+}
+.home-gallery__cap-title { color: var(--c-warm-white); font-size: var(--f-0); }
+
+/* The strip itself reuses the gallery's row, mask and loop verbatim; only the
+   breathing room above it is local. */
+.home-gallery__strip { margin-top: var(--s-6); }
+
+@media (max-width: 720px) {
+  /* 21:9 becomes a letterbox slot on a phone; 4:3 keeps the study legible. */
+  .home-gallery__plate .figure { aspect-ratio: 4 / 3; }
+  .home-gallery__cap { position: static; border-radius: 0; border: 0; border-top: 1px solid var(--c-border); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* ---- 4 · Curtain (shared by the featured plate and the closing CTA) ------ */
+.gal-curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  pointer-events: none;
+  z-index: var(--z-lift);
+}
+.gal-curtain i {
+  display: block;
+  background: linear-gradient(180deg, var(--c-bg-raised), var(--c-bg-sunken));
+  border-block-end: 1px solid rgb(217 180 95 / 0.45);
+  /* Declared on the resting state so the lift animates out of the armed state. */
+  transform: translateY(-101%);
+  transition: transform 1150ms var(--ease-out) calc(var(--k, 0) * 80ms);
+}
+/* On the closing card the blades are the only decoration on screen, and a dark
+   panel on a dark page reads as nothing at all: warm the surface, brighten the
+   leading edge and let each blade cast a short shadow as it clears. */
+.gal-curtain--cta i {
+  background: linear-gradient(180deg, #16130f, var(--c-bg-sunken));
+  border-block-end-color: rgb(217 180 95 / 0.7);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.55);
+}
+.gal-curtain--cta i { transition-duration: 950ms; transition-delay: calc(var(--k, 0) * 55ms); }
+@media (prefers-reduced-motion: no-preference) {
+  html.js[data-motion='full'] [data-reveal] .gal-curtain i { transform: translateY(0); }
+  html.js[data-motion='full'] [data-reveal].is-in .gal-curtain i { transform: translateY(-101%); }
+}
+
+/* The slabs themselves. Kept outside the media query so the base rule is the
+   hidden state; `display: grid` above is what arms them. */
+.hero__slices {
+  display: none;
+  position: absolute;
+  inset: 0;
+  grid-template-rows: repeat(3, 1fr);
+  pointer-events: none;
+}
+.hero__slices i {
+  display: block;
+  background: linear-gradient(180deg, var(--c-bg-raised), var(--c-bg-sunken));
+  border-block-end: 1px solid rgb(217 180 95 / 0.5);
+  box-shadow: 0 12px 26px rgb(0 0 0 / 0.45);
+  /* At rest each slab is nudged further left than the one above it, so the
+     plate reads as three offset bands with the picture showing at the seams. */
+  transform: translateX(calc(var(--k, 0) * -14px));
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* They leave while the plate is still dropping, not after it lands: the
+     picture must never sit behind a blank plate waiting its turn. */
+  html.js[data-motion='full'] .hero__slices i {
+    animation: hero-slice-out 820ms var(--ease-out) calc(80ms + var(--k, 0) * 80ms) both;
+  }
+}
+@keyframes hero-slice-out {
+  from { transform: translateX(calc(var(--k, 0) * -14px)); }
+  to { transform: translateX(-104%); }
+}

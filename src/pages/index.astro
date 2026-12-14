@@ -4,7 +4,9 @@ import ClosingBand from '../components/ClosingBand.astro';
 import Figure from '../components/Figure.astro';
 import Botanical from '../components/Botanical.astro';
 import Laurel from '../components/Laurel.astro';
-import { services, clusterFor } from '../data/services';
+import images from '../data/images.json';
+import { studyItems, type ManifestEntry } from '../lib/studies';
+import { services, clusters, clusterFor } from '../data/services';
 import { imageUrl } from '../lib/images';
 import { offeredServices, trust } from '../config/site.config';
 import { graph, organizationSchema, websiteSchema, localBusinessSchema } from '../lib/seo';
@@ -12,6 +14,24 @@ import { getCollection } from 'astro:content';
 
 const offeredSlugs = new Set(offeredServices().map((s) => s.slug));
 const spiralServices = services.filter((s) => offeredSlugs.has(s.slug));
+
+/**
+ * Miller's law: ten services are never shown as a flat wall. The same three
+ * clusters the hub and the enquiry form use, keeping only what this deployment
+ * offers — so the home page asks the reader to compare three groups, not ten
+ * items.
+ */
+const serviceGroups = clusters
+  .map((cluster) => ({
+    ...cluster,
+    items: cluster.slugs
+      .map((slug) => spiralServices.find((service) => service.slug === slug))
+      .filter((service): service is (typeof services)[number] => Boolean(service)),
+  }))
+  .filter((cluster) => cluster.items.length > 0);
+
+/** The looping strip reuses the nine studies the design gallery already owns. */
+const conceptStrip = studyItems(images as Record<string, ManifestEntry>);
 
 const insightEntries = (await getCollection('insights'))
   .sort((a, b) => b.data.published.getTime() - a.data.published.getTime())
@@ -33,12 +53,12 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
     <div class="container container--wide">
       <div class="hero__grid">
         <div>
-          <p class="eyebrow">Architecture · Interior Design · Execution</p>
+          <p class="eyebrow hero__eyebrow">Architecture · Interior Design · Execution</p>
           <h1 class="hero__title">
             Designing Spaces.<br />
             <em>Creating Experiences.</em>
           </h1>
-          <p class="lead">
+          <p class="lead hero__lead">
             Architecture, interior design and coordinated execution for
             residential and commercial environments. We bring together
             thoughtful planning, considered materials and practical project
@@ -55,10 +75,22 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
           </ul>
         </div>
 
-        <div class="hero__visual reveal">
+        <div class="hero__visual">
           <div class="hero__hologram" aria-hidden="true"></div>
-          <div class="hero__frame">
-            <Figure name="living-room" ratio="4-5" priority sizes="(max-width: 940px) 92vw, 44vw" />
+          {/* The plate drops and settles on load. The wrapper carries the drop so
+              the frame keeps its own tilt — and nothing in the hero fades, so
+              the LCP text and picture paint on the first frame. */}
+          <div class="hero__drop">
+            <div class="hero__frame">
+              <Figure name="living-room" ratio="4-5" priority sizes="(max-width: 940px) 92vw, 44vw" />
+              {/* Sliced layers: three slabs leave the plate in sequence, so the
+                  picture arrives in bands instead of as one flat reveal. Only
+                  armed under full motion — the rule that gives them a display
+                  lives inside the same media query as the animation. */}
+              <span class="hero__slices" aria-hidden="true">
+                <i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i>
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -174,24 +206,38 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
         <a class="btn btn--ghost" href="/services/">All services</a>
       </div>
 
-      <!-- D-03: this grid is the accessible index the spiral links to, so the
+      {/* D-03: this grid is the accessible index the spiral links to, so the
            ten services stay listed once — as titles, not as a second run of the
-           same summaries the spiral already shows. -->
-      <ul class="service-index" role="list">
-        {spiralServices.map((service) => (
-          <li class="service-index__row reveal">
-            <span class="card__index">{service.number}</span>
-            <a class="service-index__link" href={`/services/${service.slug}/`}>{service.title}</a>
-          </li>
+           same summaries the spiral already shows. Grouped the way the hub
+           groups them (Miller's law), with a sweep of gold on hover so a row
+           reads as a target (Fitts) before it is clicked. */}
+      <div class="service-clusters">
+        {serviceGroups.map((group) => (
+          <section class="service-cluster" aria-labelledby={`cluster-${group.id}`}>
+            <div class="service-cluster__head">
+              <h3 id={`cluster-${group.id}`} class="service-cluster__title">{group.label}</h3>
+              <p class="service-cluster__blurb">{group.blurb}</p>
+            </div>
+            <ul class="service-index" role="list">
+              {group.items.map((service) => (
+                <li class="service-index__row reveal">
+                  <span class="card__index">{service.number}</span>
+                  <a class="service-index__link" href={`/services/${service.slug}/`}>{service.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 
-  <!-- GALLERY TEASER -->
-  <section class="section section--sunk" aria-labelledby="gallery-title">
+  {/* GALLERY TEASER — one featured plate behind a lifting curtain, then the
+      nine studies looping forever beneath it. The same three movements the
+      gallery page owns, at teaser scale: sliced reveal, portfolio zoom, loop. */}
+  <section class="section section--sunk home-gallery" aria-labelledby="gallery-title" data-reveal>
     <div class="container container--wide">
-      <div style="display:flex; flex-wrap:wrap; gap:var(--s-4); justify-content:space-between; align-items:end; margin-bottom:var(--s-8)">
+      <div class="home-gallery__head">
         <div>
           <p class="eyebrow">Design Gallery</p>
           <h2 id="gallery-title" style="margin-top:var(--s-3)">Concept visuals</h2>
@@ -202,13 +248,36 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
         </div>
         <a class="btn btn--ghost" href="/projects/">Open the gallery</a>
       </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
-        <Figure name="ceiling-lighting" ratio="4-3" sizes="(max-width:720px) 46vw, 24vw" />
-        <Figure name="modular-kitchen" ratio="4-3" sizes="(max-width:720px) 46vw, 24vw" />
-        <Figure name="stone-flooring" ratio="4-3" sizes="(max-width:720px) 46vw, 24vw" />
-        <Figure name="residential-exterior" ratio="4-3" sizes="(max-width:720px) 46vw, 24vw" />
+
+      <a class="home-gallery__plate" href="/projects/">
+        <Figure name="living-room" ratio="21-9" sizes="(max-width: 720px) 92vw, 86vw" />
+        <span class="gal-sweep" aria-hidden="true"></span>
+        <span class="gal-curtain" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((k) => <i style={`--k:${k}`}></i>)}
+        </span>
+        <span class="home-gallery__cap">
+          <span class="vintage-label" style="margin:0">Featured study</span>
+          <span class="home-gallery__cap-title">Living space, fluted wall and ring light</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="gal-strip__viewport home-gallery__strip" data-marquee>
+      <div class="gal-strip__row" data-marquee-row>
+        {conceptStrip.map((item) => (
+          <figure class="gal-strip__cell">
+            {/* Eager: a horizontally transformed row never registers with lazy
+                loading, and the strip is the first thing in this section. */}
+            <Figure name={item.key} ratio="3-2" sizes="(max-width: 720px) 60vw, 300px" loading="eager" />
+            <figcaption>{item.title}</figcaption>
+          </figure>
+        ))}
       </div>
     </div>
+
+    <p class="container container--wide text-faint" style="font-size:var(--f--1); margin-top:var(--s-5)">
+      Nine studies, looping. Every one is an <strong>illustrative concept visual</strong>.
+    </p>
   </section>
 
   <!-- PROCESS TEASER -->
@@ -227,7 +296,9 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
             <a class="btn btn--ghost" href="/process/">See the full process</a>
           </div>
         </div>
-        <ol class="timeline" role="list">
+        {/* `data-thread` lights the gold thread as the list is scrolled: the
+            goal-gradient effect, and the same treatment the process page uses. */}
+        <ol class="timeline" role="list" data-thread>
           {[
             ['Consultation and brief', 'Priorities, constraints and budget bands, written down.'],
             ['Site visit and assessment', 'Measured survey and honest condition report.'],
@@ -357,7 +428,12 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
   <!-- CTA -->
   <section class="section" aria-labelledby="cta-title">
     <div class="container">
-      <div class="manuscript glass glass--pad paper-grain" style="text-align:center; position:relative; overflow:hidden">
+      <div class="manuscript glass glass--pad paper-grain" data-reveal style="text-align:center; position:relative; overflow:hidden">
+        {/* Peak–end: the last thing on the page gets the same curtain lift the
+            gallery uses, so the page closes on the studio's signature. */}
+        <span class="gal-curtain gal-curtain--cta" aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5, 6].map((k) => <i style={`--k:${k}`}></i>)}
+        </span>
         <span class="gold-flecks" aria-hidden="true">
           <i style="left:12%; top:70%"></i><i style="left:34%; top:80%; animation-delay:2s"></i>
           <i style="left:58%; top:74%; animation-delay:4s"></i><i style="left:78%; top:82%; animation-delay:6s"></i>
