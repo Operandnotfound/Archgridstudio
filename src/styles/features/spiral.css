@@ -32,7 +32,6 @@
     transform var(--d-slow) var(--ease-out),
     opacity var(--d-base) var(--ease-out),
     visibility var(--d-base);
-  will-change: transform, opacity;
 }
 .spiral__station[data-state='active'] {
   opacity: 1;
@@ -40,13 +39,13 @@
   transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
 }
 .spiral__station[data-state='prev'] {
-  opacity: 0.28;
+  opacity: 0.18;
   visibility: visible;
   transform: translate3d(-46%, 0, -260px) scale(0.82) rotateY(16deg);
   pointer-events: none;
 }
 .spiral__station[data-state='next'] {
-  opacity: 0.28;
+  opacity: 0.18;
   visibility: visible;
   transform: translate3d(46%, 0, -260px) scale(0.82) rotateY(-16deg);
   pointer-events: none;
@@ -100,9 +99,11 @@
 /* Fallback: vertical list */
 .spiral-list { display: none; }
 html[data-tier='0'] .spiral,
-html[data-motion='reduced'] .spiral { display: none; }
+html[data-motion='reduced'] .spiral,
+html[data-spiral='static'] .spiral { display: none; }
 html[data-tier='0'] .spiral-list,
-html[data-motion='reduced'] .spiral-list { display: grid; }
+html[data-motion='reduced'] .spiral-list,
+html[data-spiral='static'] .spiral-list { display: grid; }
 .spiral-list { gap: var(--s-5); }
 .spiral__skip-wrap { margin-top: var(--s-4); text-align: center; }
 .spiral__skip {

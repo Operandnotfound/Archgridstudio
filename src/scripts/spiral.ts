@@ -24,14 +24,21 @@ function spiralPoint(i: number, n: number): { x: number; y: number; z: number; r
 }
 
 export async function initSpiral(): Promise<void> {
-  const root = document.querySelector<HTMLElement>('[data-spiral]');
+  const root = document.querySelector<HTMLElement>('section[data-spiral]');
   if (!root) return;
+  const goStatic = (): void => {
+    // The section and its list are swapped by CSS, so the decision has to reach
+    // the document root: `data-static` on the section could not reveal a sibling.
+    document.documentElement.dataset.spiral = 'static';
+    root.dataset.static = 'true';
+  };
+
   if (document.documentElement.dataset.motion === 'reduced') return;
   if (document.documentElement.dataset.tier === '0') return;
   if (typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 720px)').matches) {
     // Small screens keep the static list: pinning ten panels on a phone hurts
     // more than it impresses. The list is fully navigable.
-    root.dataset.static = 'true';
+    goStatic();
     return;
   }
 
@@ -44,6 +51,7 @@ export async function initSpiral(): Promise<void> {
     ({ gsap } = await import('gsap'));
     ({ ScrollTrigger } = await import('gsap/ScrollTrigger'));
   } catch {
+    goStatic();
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
@@ -105,7 +113,12 @@ export async function initSpiral(): Promise<void> {
       start: 'top top',
       end: () => `+=${window.innerHeight * (total - 1) * 0.9}`,
       scrub: 0.6,
-      pin: stage ?? root,
+      // Pin the SECTION. The stage lives inside `.spiral__pin`, which is
+      // `height: 100svh; overflow: clip` — a pin-spacer created in there is
+      // clipped away, so the section had no extra scroll length, the pin ended
+      // immediately and the page scrolled straight past it. Pinning the section
+      // puts the spacer in normal flow, where it belongs.
+      pin: root,
       pinSpacing: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
@@ -132,14 +145,11 @@ export async function initSpiral(): Promise<void> {
     ease: 'none',
   });
 
-  stations.forEach((station, i) => {
-    scrub.fromTo(
-      station,
-      { z: -700, rotateY: i % 2 === 0 ? 18 : -18, opacity: 0 },
-      { z: 0, rotateY: 0, opacity: 1, ease: 'none' },
-      i * 0.08,
-    );
-  });
+  // The stations' transform and opacity belong to CSS (`[data-state]`), which
+  // paints exactly one active card, one neighbour on each side and hides the
+  // rest. GSAP used to write inline transforms onto the same elements at the
+  // same time, so the two fought every frame: cards ghosted and stacked.
+  // The camera (stage rotate/z) is the only thing the timeline animates here.
 
   // T-01: the pin length is measured in pixels. A rotation, a resize or a font
   // swap changes both the viewport and the layout, so re-measure instead of
@@ -159,6 +169,20 @@ export async function initSpiral(): Promise<void> {
   if (document.fonts && 'ready' in document.fonts) {
     void document.fonts.ready.then(refresh).catch(() => undefined);
   }
+
+  // Pinning can be declined (an odd ancestor, a browser quirk, a failed
+  // refresh). If the trigger has no pinned element, the section would scroll
+  // past as ten stacked cards — the exact bug this rewrite fixes. Detect it and
+  // hand over to the list rather than shipping a dead section.
+  window.requestAnimationFrame(() => {
+    const created = ScrollTrigger.getAll().find((t) => (t.vars as { id?: string }).id === 'spiral');
+    const pinned = (created as unknown as { pin?: Element } | undefined)?.pin;
+    if (!pinned) {
+      goStatic();
+      return;
+    }
+    document.documentElement.dataset.spiral = 'live';
+  });
 
   prevBtn?.addEventListener('click', () => goTo(index - 1));
   nextBtn?.addEventListener('click', () => goTo(index + 1));

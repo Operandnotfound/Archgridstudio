@@ -113,7 +113,7 @@ const run = (): void => {
   initWebGL();
 
   // The Action Spiral pulls GSAP only on pages that contain one.
-  if (document.querySelector('[data-spiral]')) {
+  if (document.querySelector('section[data-spiral]')) {
     void import('./spiral').then((m) => m.initSpiral());
   }
 
