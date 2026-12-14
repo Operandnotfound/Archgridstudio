@@ -126,3 +126,26 @@ Commits on `main`: `7fe3348` (responsive), `88de42a` (gallery), `8d42eff`
 
 Still owed for T-01: a `gsap.matchMedia` rebuild and `ScrollTrigger.refresh()`
 after fonts and images settle, so rotation does not leave a stale pin.
+
+---
+
+## R3 — visual regressions from the owner's screenshots (2026-12-13)
+
+Four screenshots at 1512 px and 1568 px wide, reduced-effects tier
+(`data-tier="0"`). Each row is a defect the gates could not see, with the fix.
+
+| ID | What the screenshot shows | Cause in source | Fix | Severity |
+| --- | --- | --- | --- | --- |
+| V-01 | Header's right-hand button cut in half at 1512 px | brand ~224 + nav ~785 + two buttons ~434 + gaps ~72 = ~1515 px needed, against 1432 px of container: nothing in the header could shrink, and the ghost CTA only disappeared below 1080 px | nav padding is fluid `clamp(8px, .65vw, 16px)`; ghost CTA hidden below 1600 px viewport; drawer nav below 1320 px instead of 1080 px | blocker |
+| V-02 | "SERVICES" lifted above the nav row, its caret left behind below it | the caret `<svg>` had no `flex: none` and the link was inline, so the label and the caret broke onto two lines and the flex row centred the taller box | `.nav__link` is `inline-flex` with `white-space: nowrap` and a 5 px gap; inline `margin-left` removed from the markup | major |
+| V-03 | Gallery card 21/9 with ~300 px of empty card under the images and a raw OS scrollbar inside the border | reduced tier makes the track `position: static`, but the viewport kept `aspect-ratio: 21 / 9` from the JS-track design | tier-0 viewport is `aspect-ratio: auto` with `padding-block`, a themed 6 px scrollbar, `overscroll-behavior-x: contain` and snap | blocker |
+| V-04 | Captions clipped mid-word ("Illustrative concept visu…") | `.gallery__cap` was one unwrapped line wider than the card | `max-width: calc(100% - var(--s-6))`, `line-height: 1.35` | minor |
+| V-05 | Last carousel dots hidden under the floating chat button | hint row had no clearance from the fixed FAB | hint row wraps and reserves `clamp(0px, 5vw, 76px)` at its end | minor |
+| V-06 | ~140 px of nothing between the header and the breadcrumb | page-hero top padding was `header-h + clamp(3rem, 8vw, 7rem)` | `header-h + clamp(1.75rem, 4.5vw, 4.5rem)` | minor |
+
+Verification: `npm run verify` exit 0 (contract 22/22, 0 errors). The four new
+conditions (`nav-multiline`, `header-clipped`, `gallery-letterbox`, plus the
+existing `overflow`/`clipped-text`) are now measured by
+`scripts/width-sweep.mjs` — **the sweep itself is NOT RUN here** (no Chromium
+binary in this workspace), so V-01 and V-03 are fixed by construction and gated
+by code, not yet re-photographed.

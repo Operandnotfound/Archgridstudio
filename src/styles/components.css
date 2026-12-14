@@ -183,7 +183,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s-5);
+  gap: clamp(var(--s-2), 1.1vw, var(--s-5));
+  min-width: 0;
   width: 100%;
   max-width: var(--container-wide);
   margin-inline: auto;
@@ -216,10 +217,14 @@
   text-transform: none;
 }
 
-.nav { display: flex; align-items: center; gap: var(--s-1); }
+.nav { display: flex; align-items: center; gap: 0; min-width: 0; flex: 0 1 auto; }
 .nav__link {
   position: relative;
-  padding: var(--s-3) var(--s-4);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  padding: var(--s-3) clamp(8px, 0.65vw, var(--s-4));
   font-size: var(--f-0);
   letter-spacing: var(--ls-wide);
   text-transform: uppercase;
@@ -238,12 +243,14 @@
   transform-origin: left;
   transition: transform var(--d-base) var(--ease-out);
 }
+.nav__link svg { flex: none; }
 .nav__link:hover { color: var(--c-warm-white); }
 .nav__link:hover::after,
 .nav__link[aria-current='page']::after { transform: scaleX(1); }
 .nav__link[aria-current='page'] { color: var(--c-warm-white); }
 
-.header__actions { display: flex; align-items: center; gap: var(--s-3); }
+.header__actions { display: flex; align-items: center; gap: var(--s-3); flex: none; }
+.header__actions .btn { white-space: nowrap; }
 
 /* Services dropdown (CSS + JS-enhanced, keyboard operable) */
 .has-menu { position: relative; }
@@ -320,7 +327,17 @@
 }
 .mobile-nav__list a[aria-current='page'] { color: var(--c-gold-light); }
 
-@media (max-width: 1080px) {
+/* One CTA in the header until there is room for two without clipping the
+   right edge. Measured need at this size: brand ~224 + nav ~700 + two buttons
+   ~434 + gaps ~72 = ~1430, against a 1560 px container minus gutters = 1480.
+   Below 1600 px viewport that budget is not there — the 1512 px case cut
+   "Discuss Your Project" in half. */
+@media (max-width: 1599px) {
+  .header__actions .btn--ghost { display: none; }
+}
+/* The seven-item row needs ~1200 px of content; below that the drawer is the
+   honest answer rather than a squeezed, wrapping nav. */
+@media (max-width: 1320px) {
   .nav, .header__actions .btn--ghost { display: none; }
   .nav-toggle { display: inline-flex; }
 }
@@ -566,7 +583,7 @@
 /* ---- Page hero ----------------------------------------------------------- */
 .page-hero {
   position: relative;
-  padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem));
+  padding-top: calc(var(--header-h) + clamp(1.75rem, 4.5vw, 4.5rem));
   padding-bottom: clamp(2.5rem, 6vw, 5rem);
   overflow: clip;
 }

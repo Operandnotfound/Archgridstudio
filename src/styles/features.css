@@ -245,17 +245,40 @@ html[data-motion='reduced'] .spiral__skip-wrap { display: none; }
 .gallery__item:hover, .gallery__item:focus-within { border-color: var(--c-gold); box-shadow: var(--sh-gold); }
 .gallery__cap {
   position: absolute; left: var(--s-3); bottom: var(--s-3);
+  max-width: calc(100% - var(--s-6));
   font-family: var(--font-vintage); font-size: var(--f--1); color: var(--c-gold-light);
+  line-height: 1.35;
   background: rgb(11 11 12 / 0.72); padding: 2px var(--s-2); border-radius: var(--r-xs);
 }
-.gallery__hint { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); margin-top: var(--s-4); font-size: var(--f--1); color: var(--c-text-faint); }
+.gallery__hint {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: var(--s-3) var(--s-4); margin-top: var(--s-4);
+  /* the chat button is fixed bottom-right; keep the dots clear of it */
+  padding-inline-end: clamp(0px, 5vw, 76px);
+  font-size: var(--f--1); color: var(--c-text-faint);
+}
 .gallery__dots { display: flex; gap: var(--s-2); }
 .gallery__dot { width: 8px; height: 8px; border-radius: 50%; background: rgb(246 241 231 / 0.2); border: 0; padding: 0; cursor: pointer; }
 .gallery__dot[aria-current='true'] { background: var(--c-gold-light); }
 
-/* CSS fallback when WebGL is off: horizontal snap scroll instead of JS track */
-html[data-tier='0'] .gallery__viewport { overflow-x: auto; scroll-snap-type: x mandatory; }
-html[data-tier='0'] .gallery__track { position: static; transform: none !important; }
+/* CSS fallback when WebGL is off: horizontal snap scroll instead of JS track.
+   The card must size itself to the strip here — a fixed 21/9 box around static
+   content is what produced the empty card and the stray scrollbar. */
+html[data-tier='0'] .gallery__viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  aspect-ratio: auto;
+  padding-block: var(--s-5);
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-gold) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+html[data-tier='0'] .gallery__viewport::-webkit-scrollbar { height: 6px; }
+html[data-tier='0'] .gallery__viewport::-webkit-scrollbar-track { background: transparent; }
+html[data-tier='0'] .gallery__viewport::-webkit-scrollbar-thumb { background: rgb(185 142 62 / 0.5); border-radius: 999px; }
+html[data-tier='0'] .gallery__track { position: static; transform: none !important; padding-inline: var(--s-3); }
 html[data-tier='0'] .gallery__item { scroll-snap-align: center; }
 
 /* ---- Lightbox ------------------------------------------------------------ */
