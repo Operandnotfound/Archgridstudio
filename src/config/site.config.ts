@@ -30,6 +30,8 @@ export interface ServiceArea {
   verified: boolean;
 }
 
+import { telHref, waHref } from '../lib/contact';
+
 export const site = {
   brand: 'ARCHGRID STUDIO',
   tagline: 'Designing Spaces. Creating Experiences.',
@@ -127,14 +129,13 @@ export const offeredServices = (): ServiceConfig[] => services.filter((s) => s.o
 export const contactChannels = () => {
   const channels: Array<{ kind: 'phone' | 'whatsapp' | 'email'; label: string; href: string }> = [];
   if (isVerified(site.phone)) {
-    channels.push({ kind: 'phone', label: site.phone.value, href: `tel:${site.phone.value.replace(/[^\d+]/g, '')}` });
+    channels.push({ kind: 'phone', label: site.phone.value, href: telHref(site.phone.value) });
   }
   if (isVerified(site.whatsapp)) {
-    const digits = site.whatsapp.value.replace(/\D/g, '');
     channels.push({
       kind: 'whatsapp',
       label: 'WhatsApp',
-      href: `https://wa.me/${digits}?text=${encodeURIComponent('Hello ARCHGRID STUDIO, I would like to discuss a project.')}`,
+      href: waHref(site.whatsapp.value, 'Hello ARCHGRID STUDIO, I would like to discuss a project.'),
     });
   }
   if (isVerified(site.email)) {
