@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClosingBand from '../../components/ClosingBand.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Figure from '../../components/Figure.astro';
 import { getCollection } from 'astro:content';
@@ -78,4 +79,11 @@ const jsonLd = graph([
       </div>
     </div>
   </section>
+  <ClosingBand
+    eyebrow="Then what"
+    heading="Read one, then send one question."
+    body="Most enquiries begin with a single sticking point — a floor, a ceiling, a wall that will not behave."
+    secondaryHref="/contact/"
+    secondaryLabel="Ask it"
+  />
 </BaseLayout>

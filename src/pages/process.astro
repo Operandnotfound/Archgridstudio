@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingBand from '../components/ClosingBand.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Figure from '../components/Figure.astro';
 import Botanical from '../components/Botanical.astro';
@@ -228,6 +229,13 @@ const jsonLd = graph([
       </div>
     </div>
   </section>
+  <ClosingBand
+    eyebrow="Start here"
+    heading="Begin with the brief you already have."
+    body="It does not need to be finished. Half a page and a few photographs is a real starting point for step one."
+    secondaryHref="/services/"
+    secondaryLabel="Ten services"
+  />
 </BaseLayout>
 
 <style>

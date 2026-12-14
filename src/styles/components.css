@@ -260,16 +260,27 @@
   top: calc(100% + var(--s-2));
   left: 50%;
   translate: -50% 0;
+  width: max-content;
+  max-width: min(calc(100vw - var(--s-6)), 640px);
+  padding: var(--s-5);
   min-width: min(320px, calc(100vw - var(--s-6)));
-  padding: var(--s-3);
   list-style: none;
   margin: 0;
   display: none;
-  column-count: 2;
-  column-gap: var(--s-3);
+  grid-template-columns: repeat(3, minmax(150px, 1fr));
+  gap: var(--s-5) var(--s-6);
 }
-.menu[data-open='true'] { display: block; }
-.menu li { break-inside: avoid; }
+.menu[data-open='true'] { display: grid; }
+.menu__group { min-width: 0; }
+.menu__label {
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-body);
+  font-size: var(--f--1);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+.menu__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .menu a {
   display: block;
   padding: var(--s-2) var(--s-3);
@@ -728,3 +739,35 @@ body[data-consent='pending'] .chat-launcher { bottom: calc(var(--s-4) + 168px); 
 }
 .badge--gold { border-color: rgb(217 180 95 / 0.45); color: var(--c-gold-light); }
 .badge--verd { border-color: rgb(79 127 115 / 0.5); color: #8fc4b6; }
+
+/* ---- Closing band (peak–end) --------------------------------------------- */
+.closing {
+  position: relative;
+  margin-top: var(--space-section);
+  border-top: 1px solid var(--c-border);
+  background:
+    radial-gradient(circle at 18% 0%, rgb(185 142 62 / 0.09), transparent 58%),
+    var(--c-bg-sunken);
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  overflow: clip;
+}
+.closing__inner { max-width: 64ch; }
+.closing__title {
+  margin-top: var(--s-4);
+  font-size: clamp(2rem, 4.6vw, var(--f-7));
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+.closing__body {
+  margin-top: var(--s-4);
+  max-width: 52ch;
+  font-size: var(--f-2);
+  line-height: var(--lh-relaxed);
+  color: var(--c-text-muted);
+}
+.closing__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-7); }
+/* the band already ends the page; the footer should not add a second gap */
+main:has(.closing) + .site-footer { margin-top: 0; }
+@media (max-width: 720px) {
+  .closing__actions .btn { flex: 1 1 auto; justify-content: center; }
+}

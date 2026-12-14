@@ -1,0 +1,44 @@
+---
+/**
+ * The last thing on a page (peak–end rule).
+ *
+ * One heading, one primary action, at most one secondary. The copy is passed
+ * in per page so the block never reads as boilerplate and never trips the
+ * duplicate-paragraph check.
+ */
+interface Props {
+  heading: string;
+  body: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  eyebrow?: string;
+}
+
+const {
+  heading,
+  body,
+  ctaHref = '/contact/',
+  ctaLabel = 'Discuss Your Project',
+  secondaryHref,
+  secondaryLabel,
+  eyebrow = 'Next step',
+} = Astro.props;
+---
+
+<section class="closing" aria-labelledby="closing-heading">
+  <div class="container container--wide">
+    <div class="closing__inner">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id="closing-heading" class="closing__title">{heading}</h2>
+      <p class="closing__body">{body}</p>
+      <div class="closing__actions">
+        <a class="btn btn--primary btn--lg" href={ctaHref}>{ctaLabel}</a>
+        {secondaryHref && secondaryLabel && (
+          <a class="btn btn--ghost btn--lg" href={secondaryHref}>{secondaryLabel}</a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

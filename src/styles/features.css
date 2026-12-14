@@ -1062,3 +1062,13 @@ html[data-reduce-effects='true'] .bloom__leaf {
 }
 .service-index__link:hover,
 .service-index__link:focus-visible { color: var(--c-gold-light); border-bottom-color: var(--c-gold); }
+
+/* ---- Hover life (aesthetic–usability) ------------------------------------ */
+.figure img { transition: transform 700ms var(--ease-out), filter 700ms var(--ease-out); }
+.card:hover .figure img,
+.card:focus-within .figure img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .figure img, .card:hover .figure img, .card:focus-within .figure img { transition: none; transform: none; }
+}
+html[data-motion='reduced'] .card:hover .figure img,
+html[data-motion='reduced'] .card:focus-within .figure img { transform: none; }

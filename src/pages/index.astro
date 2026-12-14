@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingBand from '../components/ClosingBand.astro';
 import Figure from '../components/Figure.astro';
 import Botanical from '../components/Botanical.astro';
 import Laurel from '../components/Laurel.astro';
@@ -374,6 +375,13 @@ const testimonials = trust.testimonials.filter((t) => t.verified && t.permission
       </div>
     </div>
   </section>
+  <ClosingBand
+    eyebrow="Next step"
+    heading="Tell us about the space."
+    body="One short brief is enough to start. We reply with the questions we still need answered and a written next step."
+    secondaryHref="/process/"
+    secondaryLabel="See the eight steps"
+  />
 </BaseLayout>
 
 <style>
